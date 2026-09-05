@@ -1,150 +1,464 @@
-Mutation Setup Test
+# Mutation Setup Test
 
-This directory contains the initial Mininet proof-of-concept for the network segmentation verification project.
+This directory contains the initial **Mininet proof-of-concept** for the network segmentation verification project.
 
 The purpose of this test is to confirm that a network can be:
 
-* Defined using JSON configuration files
-* Built automatically in Mininet
-* Mutated by changing the configuration
-* Probed to observe changes in reachability
-* Cleanly torn down between runs
+- Defined using JSON configuration files
+- Built automatically in Mininet
+- Mutated by changing the configuration
+- Probed to observe changes in reachability
+- Cleanly torn down between runs
 
-Topology
+---
 
-Baseline topology:
+## Topology
 
+The baseline network consists of two client hosts, a router, and a server separated across two subnets.
+
+```text
 client1 ----\
              s1 ---- router1 ---- s2 ---- server1
 client2 ----/
+```
 
-IP addressing:
+### IP Addressing
 
-client1:            192.168.10.10/24
-client2:            192.168.10.11/24
-router1-eth0:       192.168.10.1/24
-router1-eth1:       192.168.20.1/24
-server1:            192.168.20.10/24
+| Node / Interface | IP Address |
+| --- | --- |
+| `client1` | `192.168.10.10/24` |
+| `client2` | `192.168.10.11/24` |
+| `router1-eth0` | `192.168.10.1/24` |
+| `router1-eth1` | `192.168.20.1/24` |
+| `server1` | `192.168.20.10/24` |
 
-The router forwards traffic between the 192.168.10.0/24 and 192.168.20.0/24 networks.
+The router forwards traffic between:
 
-Files
+- `192.168.10.0/24` — Client network
+- `192.168.20.0/24` — Server network
 
-build_network.py
-network.json
-links.json
-policies.json
+---
 
-network.json defines the nodes and IP addressing.
+## Files
 
-links.json defines how nodes are connected.
+The test consists of four primary files:
 
-policies.json contains the initial example reachability policy.
+```text
+mutation-setup-test/
+├── build_network.py
+├── links.json
+├── network.json
+├── policies.json
+└── README.md
+```
 
-build_network.py reads the JSON files and creates the Mininet network.
+### `network.json`
 
-Run the Baseline Network
+Defines the network nodes, node types, IP addresses, and default routes.
 
-From this directory, run:
+### `links.json`
 
+Defines the physical/logical connections between hosts, switches, and the router.
+
+### `policies.json`
+
+Contains the initial example intended reachability policy.
+
+### `build_network.py`
+
+Parses the JSON configuration files and dynamically instantiates the network in Mininet.
+
+---
+
+# Running the Baseline Test
+
+## 1. Start the Network
+
+From the `mutation-setup-test` directory, run:
+
+```bash
 sudo python3 build_network.py
+```
 
-This will build the topology and open the Mininet CLI.
+The script will build the topology and open the Mininet CLI.
 
-Check the generated topology:
+You should eventually see:
 
+```text
+mininet>
+```
+
+---
+
+## 2. Verify the Topology
+
+Inside Mininet, run:
+
+```text
 mininet> net
+```
 
-Test basic end-to-end connectivity:
+The topology should contain:
 
+```text
+client1 -> s1
+client2 -> s1
+
+s1 -> router1
+
+router1 -> s2
+
+s2 -> server1
+```
+
+The complete logical path between `client1` and `server1` should therefore be:
+
+```text
+client1
+   |
+   v
+  s1
+   |
+   v
+router1
+   |
+   v
+  s2
+   |
+   v
+server1
+```
+
+---
+
+## 3. Verify End-to-End Connectivity
+
+From `client1`, ping `server1`:
+
+```text
 mininet> client1 ping -c 3 192.168.20.10
+```
 
-The baseline network should successfully reach server1.
+The baseline configuration should successfully reach the server.
 
-You can also test from client2:
+A successful test should report:
 
+```text
+0% packet loss
+```
+
+You can also test from `client2`:
+
+```text
 mininet> client2 ping -c 3 192.168.20.10
+```
 
-Run an Application-Level Test
+This should also succeed.
 
-Start a simple HTTP server on server1:
+---
 
+# Application-Level Reachability Test
+
+ICMP connectivity confirms that routing works, but the network can also be tested using actual application traffic.
+
+## 1. Start an HTTP Server
+
+Inside Mininet, start a Python HTTP server on `server1`:
+
+```text
 mininet> server1 python3 -m http.server 8000 &
+```
 
-Then access it from client1:
+This starts an HTTP service listening on:
 
+```text
+192.168.20.10:8000
+```
+
+---
+
+## 2. Connect From Client1
+
+Run:
+
+```text
 mininet> client1 curl http://192.168.20.10:8000
+```
 
-The request should succeed and return the HTTP server’s directory listing.
+The request should succeed and return the HTTP server's directory listing.
 
-You can also verify the port using Nmap:
+This demonstrates that actual TCP application traffic can traverse the simulated network.
 
+---
+
+## 3. Verify the Service With Nmap
+
+The service can also be detected using an active network probe:
+
+```text
 mininet> client1 nmap -Pn -n -p 8000 192.168.20.10
+```
 
-Expected result:
+The expected result should include:
 
-8000/tcp open
+```text
+PORT      STATE   SERVICE
+8000/tcp  open    http-alt
+```
 
-Test a Mutation
+This demonstrates that Mininet hosts can run real network-security tools such as Nmap against other simulated hosts.
 
-The initial mutation test changes the connection for server1 in links.json.
+---
 
-Baseline:
+# Mutation Test
 
+The initial mutation test demonstrates that the network can be intentionally misconfigured by modifying its declarative JSON configuration.
+
+No changes to `build_network.py` are required.
+
+## Baseline Configuration
+
+In the baseline topology:
+
+```text
 server1 -> s2
+```
 
-Mutation:
+This correctly places `server1` on the server-side network.
 
+The logical topology is:
+
+```text
+client1 ----\
+             s1 ---- router1 ---- s2 ---- server1
+client2 ----/
+```
+
+---
+
+## Inject the Mutation
+
+Modify `links.json` so that `server1` connects to `s1` instead of `s2`.
+
+Change:
+
+```text
+server1 -> s2
+```
+
+to:
+
+```text
 server1 -> s1
+```
 
-Leave the server IP address as:
+**Do not change the IP address of `server1`.**
 
+It should remain:
+
+```text
 192.168.20.10/24
+```
 
-This intentionally places the server on the wrong side of the topology while keeping its original Layer 3 configuration.
+The resulting topology is intentionally incorrect:
+
+```text
+client1 ----\
+             s1 ---- router1 ---- s2
+client2 ----/ |
+              |
+           server1
+       192.168.20.10/24
+```
+
+The server is now physically/logically attached to the wrong portion of the network while retaining its original Layer 3 configuration.
+
+---
+
+## Run the Mutated Network
+
+Start the network again:
+
+```bash
+sudo python3 build_network.py
+```
+
+Then test the same path:
+
+```text
+mininet> client1 ping -c 3 192.168.20.10
+```
+
+The connection should now **fail**.
+
+The test procedure has not changed.
+
+Only the network configuration has changed.
+
+---
+
+## Restore the Baseline
+
+Restore the `server1` link in `links.json`:
+
+```text
+server1 -> s2
+```
 
 Run the network again:
 
+```bash
 sudo python3 build_network.py
+```
 
-Then test connectivity:
+Then repeat:
 
+```text
 mininet> client1 ping -c 3 192.168.20.10
+```
 
-The connection should now fail.
+Connectivity should return.
 
-Restore server1 to s2, rebuild the network, and the connection should work again.
+---
 
-This demonstrates the core mutation workflow:
+# Mutation Workflow
 
-Baseline configuration
-        |
-        v
-Apply configuration mutation
-        |
-        v
-Build network with the same Mininet builder
-        |
-        v
-Probe network behavior
-        |
-        v
-Observe changed reachability
+This proof-of-concept demonstrates the basic workflow intended for the automated mutation-testing system:
 
-Exit and Cleanup
+```text
+Baseline Network Configuration
+            |
+            v
+     Apply Mutation
+            |
+            v
+   Build Mininet Network
+            |
+            v
+     Active Probing
+            |
+            v
+   Observed Reachability
+            |
+            v
+Compare With Intended Policy
+            |
+            v
+     Detection Result
+```
+
+The important distinction is that the **same generic network builder** is used for every test.
+
+The network itself is described declaratively.
+
+Future mutations can therefore modify the network model rather than requiring custom Mininet code for every test case.
+
+---
+
+# Exit and Cleanup
 
 Exit Mininet normally with:
 
+```text
 mininet> exit
+```
 
-The Python script should stop and remove the network automatically.
+`build_network.py` should automatically stop and remove the Mininet topology.
 
-If Mininet leaves behind stale interfaces, switches, or namespaces after a crash, run:
+If the program crashes or Mininet leaves stale interfaces, switches, or namespaces behind, run:
 
+```bash
 sudo mn -c
+```
 
-What This Test Proves
+This performs a full Mininet cleanup.
 
-This proof-of-concept shows that network behavior can be changed entirely through declarative configuration without modifying the Mininet builder itself.
+---
 
-That allows future mutation classes to automatically modify Layer 2-4 network configuration, rebuild the testbed, probe the resulting network, compare observed behavior against intended policy, and record whether the mutation was detected.
+# What This Test Proves
+
+This proof-of-concept validates several important assumptions for the larger project.
+
+### Declarative Network Construction
+
+Network topology and addressing can be stored separately from the Mininet implementation using JSON configuration files.
+
+### Repeatable Network Generation
+
+The same Python builder can repeatedly generate the baseline network from those configuration files.
+
+### Configuration-Based Mutation
+
+A network fault can be introduced by modifying configuration data without modifying the network-building code.
+
+### Observable Behavioral Changes
+
+The injected mutation produces a measurable change in network reachability.
+
+### Real Active Probing
+
+Simulated hosts can run real networking tools such as:
+
+- `ping`
+- `curl`
+- `nmap`
+
+This allows the eventual verifier to observe network behavior rather than relying exclusively on configuration analysis.
+
+### Automated Mutation Testing
+
+Because the topology is declarative, future mutation classes can automatically generate large numbers of modified configurations.
+
+---
+
+# Future Architecture
+
+This proof-of-concept provides the foundation for the larger verification system:
+
+```text
+Network Configuration
+        |
+        v
+ Intended Policy
+        |
+        +-------------------+
+        |                   |
+        v                   v
+Mutation Generator      Expected
+        |              Reachability
+        v                   |
+  Mininet Testbed           |
+        |                   |
+        v                   |
+  Active Prober             |
+        |                   |
+        v                   |
+Observed Reachability       |
+        |                   |
+        +---------+---------+
+                  |
+                  v
+          Differencing Engine
+                  |
+                  v
+          Detection Result
+```
+
+Future development can extend this architecture to support:
+
+- Automated Layer 2–4 mutation generation
+- VLAN and switch-port mutations
+- Routing and gateway mutations
+- Firewall and ACL mutations
+- mDNS reflection
+- UPnP pinholes
+- IGMP leakage
+- Hairpin NAT
+- Standardized probe devices
+- Multiple standardized network configurations
+- Sequential batch execution
+- Detection-rate measurement
+- False-positive measurement
+- Time-to-detect measurement
+
+The final evaluation is intended to apply multiple classes of realistic Layer 2–4 network misconfigurations across standardized Mininet testbeds and determine whether the verifier correctly identifies the resulting differences between **intended** and **observed** network reachability.
