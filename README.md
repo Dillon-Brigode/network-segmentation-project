@@ -1,1 +1,81 @@
+# Network segmentation lab
 
+Build Mininet networks from JSON, run traffic between Linux hosts, and explore
+how topology and policy changes affect reachability.
+
+## Examples
+
+| Example | Topology | Policy behavior |
+| --- | --- | --- |
+| [Small mutation test](examples/mutation-setup-test/README.md) | Three endpoint hosts, two switches, one router | Routed subnets without firewall enforcement |
+| [Large network](config/large%20network/README.md) | 15 endpoint hosts, four switches, one router | Four VLANs with stateful IPv4 inter-VLAN rules |
+
+Both examples use `examples/mutation-setup-test/build_network.py`. The builder
+reads `network.json`, `links.json`, and optional `policies.json` from the current
+working directory. Start it from the configuration directory you want to use.
+
+## Requirements and startup
+
+Use a Linux environment with Python 3, Mininet (importable by the Python used
+with sudo), Open vSwitch, iproute2, and ping. The large example also requires
+iptables and kernel support for VLANs and connection tracking. HTTP probes
+use curl; the small example's optional port scan uses Nmap.
+
+From the repository root, choose one example:
+
+```bash
+cd examples/mutation-setup-test
+sudo python3 build_network.py
+```
+
+Or, from the repository root:
+
+```bash
+cd "config/large network"
+sudo python3 ../../examples/mutation-setup-test/build_network.py
+```
+
+Follow the corresponding guide for probes and service startup. Services are
+started manually; `role` and `services` metadata are not executed by the builder.
+
+## Configuration and policy
+
+- `network.json`: nodes, IP addresses, and default gateways.
+- `links.json`: connections, optional port numbers, access/trunk VLAN settings,
+  and router VLAN subinterfaces.
+- `policies.json`: host rules and optional VLAN rules. Setting
+  `inter_vlan_default_action` opts into firewall enforcement.
+
+Enforcement currently supports one router and IPv4 traffic forwarded between
+its configured VLAN interfaces. Established/related traffic is accepted;
+new traffic checks host rules, then VLAN rules, then the default action.
+Same-VLAN traffic and traffic addressed to the router itself are outside these
+forwarding rules. The large-network guide documents the schema and expected
+allowed/blocked paths. Restart the network after changing configuration.
+
+## Tests
+
+From the repository root:
+
+```bash
+python3 -B -m unittest discover -s examples/mutation-setup-test -p 'test_*.py' -v
+```
+
+These tests check policy compilation, precedence, state handling, validation,
+and opt-in behavior without requiring Mininet or root. They do not start a
+network or verify live packet forwarding. Use the example guides for live tests;
+the large network intentionally blocks some pings.
+
+## Shutdown
+
+Stop services using the process handles shown in each example, then enter
+`exit` at the Mininet CLI. The builder calls `net.stop()` on CLI exit and on
+errors during startup/configuration inside its cleanup block.
+
+After a crash, run `sudo mn -c` from the normal shell if resources remain.
+This cleanup affects Mininet resources system-wide, so do not use it while
+another Mininet experiment needs to remain running.
+
+Automated permutation generation and comparison against an independent intended
+policy are future work. Keep that intended policy separate when mutating the
+configuration used to install firewall rules.

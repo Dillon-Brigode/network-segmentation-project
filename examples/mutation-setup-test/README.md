@@ -41,11 +41,13 @@ The router forwards traffic between:
 
 ## Files
 
-The test consists of four primary files:
+The example includes the shared builder, policy compiler, and tests:
 
 ```text
 mutation-setup-test/
 ├── build_network.py
+├── network_policy.py
+├── test_network_policy.py
 ├── links.json
 ├── network.json
 ├── policies.json
@@ -62,17 +64,56 @@ Defines the physical/logical connections between hosts, switches, and the router
 
 ### `policies.json`
 
-Contains the initial example intended reachability policy.
+Contains the initial example intended reachability policy. This small example
+does not set `inter_vlan_default_action`, so its policy is not enforced. Its
+TCP 80 policy is separate from the manual TCP 8000 HTTP probe below.
 
 ### `build_network.py`
 
 Parses the JSON configuration files and dynamically instantiates the network in Mininet.
+
+The builder reads configuration from the current working directory. It also
+supports explicit link port numbers, switch access/trunk VLAN settings, router
+VLAN subinterfaces, and optional firewall enforcement. These are used by the
+[large-network example](../../config/large%20network/README.md); this small
+example retains its original untagged links and routed connectivity.
+
+### `network_policy.py`
+
+Compiles opt-in policy into iptables commands for one router. Set
+`inter_vlan_default_action` to `allow` or `deny` in `policies.json` to enable
+enforcement; at least two router VLAN interfaces must be defined in `links.json`.
+Adding `vlan_policies` without the default action is an error.
+
+For new connections, host-specific `policies` take precedence over
+`vlan_policies`, then the default action applies. Within each list, the first
+matching rule wins. Established/related traffic is accepted and invalid tracked
+traffic is dropped before evaluating those lists. Enforcement covers IPv4
+forwarding between distinct configured VLAN interfaces, not same-VLAN traffic
+or traffic to the router itself. See the large example for policy details.
+
+### `test_network_policy.py`
+
+Tests policy compilation, host/VLAN precedence, stateful replies, invalid rules,
+and opt-in behavior using the large configuration as a fixture. From the
+repository root, run:
+
+```bash
+python3 -B -m unittest discover -s examples/mutation-setup-test -p 'test_*.py' -v
+```
+
+These tests need only Python's standard library. They do not start Mininet or
+verify live firewall behavior.
 
 ---
 
 # Running the Baseline Test
 
 ## 1. Start the Network
+
+Use Linux with Python 3, Mininet, Open vSwitch, iproute2, and ping installed.
+The application examples additionally use curl and optionally Nmap. VLAN policy
+enforcement in the large example also requires iptables.
 
 From the `mutation-setup-test` directory, run:
 
@@ -166,7 +207,7 @@ ICMP connectivity confirms that routing works, but the network can also be teste
 Inside Mininet, start a Python HTTP server on `server1`:
 
 ```text
-mininet> server1 python3 -m http.server 8000 &
+mininet> py http_service = net['server1'].popen(['python3', '-m', 'http.server', '8000', '--bind', '192.168.20.10'])
 ```
 
 This starts an HTTP service listening on:
@@ -357,6 +398,13 @@ Future mutations can therefore modify the network model rather than requiring cu
 
 # Exit and Cleanup
 
+If you started the HTTP service above, stop it first:
+
+```text
+mininet> py http_service.terminate()
+mininet> py http_service.wait(timeout=5)
+```
+
 Exit Mininet normally with:
 
 ```text
@@ -371,7 +419,8 @@ If the program crashes or Mininet leaves stale interfaces, switches, or namespac
 sudo mn -c
 ```
 
-This performs a full Mininet cleanup.
+This performs a full Mininet cleanup. It affects Mininet resources system-wide;
+do not run it while another experiment needs to stay running.
 
 ---
 
