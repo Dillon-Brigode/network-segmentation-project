@@ -8,17 +8,18 @@ how topology and policy changes affect reachability.
 | Example | Topology | Policy behavior |
 | --- | --- | --- |
 | [Small mutation test](examples/mutation-setup-test/README.md) | Three endpoint hosts, two switches, one router | Routed subnets without firewall enforcement |
+| [Medium network](config/medium%20network/README.md) | 10 endpoint hosts, two switches, one router | Four VLANs over two multi-VLAN trunks, stateful IPv4 rules |
 | [Large network](config/large%20network/README.md) | 15 endpoint hosts, four switches, one router | Four VLANs with stateful IPv4 inter-VLAN rules |
 
-Both examples use `examples/mutation-setup-test/build_network.py`. The builder
+All examples use `examples/mutation-setup-test/build_network.py`. The builder
 reads `network.json`, `links.json`, and optional `policies.json` from the current
 working directory. Start it from the configuration directory you want to use.
 
 ## Requirements and startup
 
 Use a Linux environment with Python 3, Mininet (importable by the Python used
-with sudo), Open vSwitch, iproute2, and ping. The large example also requires
-iptables and kernel support for VLANs and connection tracking. HTTP probes
+with sudo), Open vSwitch, iproute2, and ping. The medium and large examples also
+require iptables and kernel support for VLANs and connection tracking. HTTP probes
 use curl; the small example's optional port scan uses Nmap.
 
 From the repository root, choose one example:
@@ -28,7 +29,12 @@ cd examples/mutation-setup-test
 sudo python3 build_network.py
 ```
 
-Or, from the repository root:
+Or, from the repository root, pick a configuration directory:
+
+```bash
+cd "config/medium network"
+sudo python3 ../../examples/mutation-setup-test/build_network.py
+```
 
 ```bash
 cd "config/large network"
@@ -64,7 +70,7 @@ python3 -B -m unittest discover -s examples/mutation-setup-test -p 'test_*.py' -
 These tests check policy compilation, precedence, state handling, validation,
 and opt-in behavior without requiring Mininet or root. They do not start a
 network or verify live packet forwarding. Use the example guides for live tests;
-the large network intentionally blocks some pings.
+the medium and large networks intentionally block some pings.
 
 ## Shutdown
 
