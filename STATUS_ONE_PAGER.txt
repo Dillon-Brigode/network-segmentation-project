@@ -1,0 +1,243 @@
+# NETWORK SEGMENTATION LAB
+PROJECT UPDATE
+
+Names: [Name 1] and [Name 2]
+Working project title: Network Segmentation Lab (Netfish)
+
+============================================================
+1. MILESTONES
+============================================================
+
+1. Define network topology and policies with JSON files. [COMPLETED]
+2. Build the topology automatically with Mininet. [COMPLETED]
+3. Compile and test routing and firewall policy rules. [COMPLETED]
+4. Run live reachability tests after configuration mutations. [IN PROGRESS]
+5. Automate mutation generation and compare actual behavior with intended policy. [PLANNED]
+
+============================================================
+2. ACCOMPLISHED SINCE THE LAST UPDATE
+============================================================
+
+- Created a reusable JSON-based network configuration for hosts, switches,
+  links, and policies.
+- Built a Mininet proof of concept that can start and cleanly stop the test
+  network.
+- Added a policy compiler for host rules, VLAN rules, default actions, and
+  stateful replies.
+- Added tests for rule precedence, invalid policy rejection, opt-in enforcement,
+  and connection state.
+- Current automated result: 3 tests passed using Python's standard library.
+
+============================================================
+3. OPEN PROBLEMS
+============================================================
+
+- Live Mininet and iptables behavior still needs to be verified on the target
+  Linux environment.
+- The small example policy is not enforced unless a default VLAN action is
+  enabled.
+- Automated generation of configuration mutations has not been implemented.
+- The project needs an independent intended-policy comparison so that each
+  mutation can be judged automatically.
+- Open question: Which mutations and network behaviors should be required for
+  the final demonstration?
+
+============================================================
+4. ACTION ITEMS
+============================================================
+
+- Run the large-network example and record allowed and blocked traffic results.
+- Add a small mutation runner that changes one configuration value at a time.
+- Define expected reachability for each mutation.
+- Compare observed results with expected results and report mismatches.
+- Replace the name placeholders before submitting the update.
+
+============================================================
+5. COPYABLE CODE SNIPPETS
+============================================================
+
+Code 1: Defines an allow policy for TCP port 80
+
+{
+  "source": "client1",
+  "destination": "server1",
+  "protocol": "tcp",
+  "port": 80,
+  "action": "allow"
+}
+
+
+Code 2: Runs the automated policy tests
+
+python3 -B -m unittest discover \
+  -s examples/mutation-setup-test -p 'test_*.py' -v
+
+
+Code 3: Checks live connectivity in Mininet
+
+mininet> client1 ping -c 3 192.168.20.10
+
+
+============================================================
+APPENDIX: HOW THE PYTHON TESTBENCH WORKS
+============================================================
+
+The testbench has three layers:
+
+1. JSON configuration describes devices, IP addresses, links, VLANs, and
+   policies.
+2. build_network.py reads that configuration and creates the Mininet network.
+3. test_network_policy.py checks the policy compiler without needing to start
+   Mininet.
+
+Code 4: Places a device in a VLAN access port
+
+{
+  "node1": "client1",
+  "node2": "s1",
+  "node2_interface": "s1-eth1",
+  "node2_switch_port": {
+    "mode": "access",
+    "vlan": 10
+  }
+}
+
+Explanation: client1 sends normal untagged traffic. The switch places that
+traffic into VLAN 10 because its port is configured as an access port.
+
+Code 5: Connects a switch trunk to a router VLAN interface
+
+{
+  "node1": "router1",
+  "node2": "s1",
+  "node1_interface": "router1-eth0",
+  "node2_interface": "s1-eth24",
+  "node2_switch_port": {
+    "mode": "trunk",
+    "allowed_vlans": [10]
+  },
+  "node1_vlan_interfaces": [
+    {
+      "vlan": 10,
+      "ip": "192.168.10.1/24"
+    }
+  ]
+}
+
+Explanation: the trunk carries VLAN 10 between the switch and router. The
+router receives a logical interface named router1-eth0.10 with gateway address
+192.168.10.1. A separate VLAN uses a separate router interface and subnet.
+
+Code 6: Loads the network configuration in Python
+
+def load_json(filename):
+    with open(filename, "r") as file:
+        return json.load(file)
+
+network_config = load_json("network.json")
+link_config = load_json("links.json")
+policy_config = load_json("policies.json")
+
+Explanation: the same Python builder can create different networks because the
+topology is data in JSON files instead of being hard-coded.
+
+Code 7: Creates Mininet devices from JSON
+
+for node in network_config["nodes"]:
+    if node["type"] == "host":
+        nodes[node["name"]] = net.addHost(
+            node["name"],
+            ip=node.get("ip"),
+            defaultRoute=node.get("default_route")
+        )
+    elif node["type"] == "switch":
+        nodes[node["name"]] = net.addSwitch(node["name"])
+
+Explanation: each JSON node becomes a Mininet host or switch. Hosts receive
+their IP address and default gateway from the device configuration.
+
+Code 8: Creates communication links
+
+for link in link_config["links"]:
+    net.addLink(
+        nodes[link["node1"]],
+        nodes[link["node2"]],
+        port1=link.get("node1_port"),
+        port2=link.get("node2_port"),
+        intfName1=link.get("node1_interface"),
+        intfName2=link.get("node2_interface")
+    )
+
+Explanation: links connect clients to access ports, switches to trunks, and
+trunks to router interfaces. Explicit port numbers make the topology stable
+and predictable between test runs.
+
+Code 9: Applies an access VLAN to an Open vSwitch port
+
+settings = ["tag=10", "trunks=[]"]
+node.cmd(
+    "ovs-vsctl", "set", "Port", "s1-eth1",
+    "vlan_mode=access", *settings
+)
+
+Explanation: the switch tags traffic internally as VLAN 10. The endpoint does
+not need to understand VLAN tagging; the switch handles it at the port.
+
+Code 10: Creates a router VLAN subinterface
+
+node.cmd("ip", "link", "add", "link", "router1-eth0",
+         "name", "router1-eth0.10", "type", "vlan", "id", "10")
+node.cmd("ip", "address", "add", "192.168.10.1/24",
+         "dev", "router1-eth0.10")
+
+Explanation: the router uses a logical subinterface as the gateway for VLAN
+10. Routing between VLAN 10 and VLAN 20 passes through the router, where the
+firewall policy can inspect it.
+
+Code 11: Compiles policy before the network starts
+
+policy_router, policy_commands = compile_policy(
+    network_config, link_config, policy_config
+)
+
+net.start()
+for command in policy_commands:
+    checked_command(nodes[policy_router], *command)
+
+Explanation: policies are converted into iptables commands before the Mininet
+CLI opens. If a policy is invalid, the compiler raises an error instead of
+starting an incorrectly configured network.
+
+Code 12: Sets up the Python policy testbench
+
+class PolicyTests(unittest.TestCase):
+    def setUp(self):
+        folder = ROOT / "config" / "large network"
+        self.network = json.loads((folder / "network.json").read_text())
+        self.links = json.loads((folder / "links.json").read_text())
+        self.policy = json.loads((folder / "policies.json").read_text())
+
+    def compile(self, policy=None):
+        return compile_policy(
+            self.network, self.links,
+            self.policy if policy is None else policy
+        )
+
+Explanation: setUp loads a fresh copy of the large network configuration for
+each test. The compile helper sends that data to the policy compiler without
+starting Mininet, which makes the tests quick and repeatable.
+
+Code 13: Tests a policy decision without sending live traffic
+
+router, commands = self.compile(policy)
+rules = [command[4:] for command in commands
+         if command[2:4] == ["-A", "NETFISH_VLAN"]]
+
+Explanation: the test reads the generated firewall rules and checks whether
+sample packets would be accepted or dropped. This verifies policy logic such
+as host precedence, default actions, and stateful replies independently from
+the live network.
+
+Testbench summary: JSON describes the lab, Mininet creates the lab, iptables
+enforces the policy, and unittest checks the generated policy logic. The live
+Mininet commands verify that the running network behaves as expected.

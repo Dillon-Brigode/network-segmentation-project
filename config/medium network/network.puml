@@ -1,0 +1,57 @@
+@startuml medium-network
+title Medium network - thirteen-device home lab
+
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultTextAlignment center
+
+legend right
+  Access links are labeled with the switch port and VLAN.
+  Each switch trunk carries both VLANs shown for that switch.
+endlegend
+
+rectangle "router1\nrouter-on-a-stick\neth0: VLAN 10 / 192.168.1.1\neth0: VLAN 20 / 192.168.2.1\neth1: VLAN 30 / 192.168.3.1\neth1: VLAN 40 / 192.168.4.1" as router
+
+package "s1 - trusted and services" as switch1 {
+  package "VLAN 10 - Trusted\n192.168.1.0/24" as vlan10 {
+    rectangle "laptop1\n192.168.1.10\nhousehold laptop" as laptop1
+    rectangle "desktop1\n192.168.1.11\nhousehold desktop" as desktop1
+    rectangle "phone1\n192.168.1.12\nhousehold phone" as phone1
+  }
+  package "VLAN 20 - Services\n192.168.2.0/24" as vlan20 {
+    rectangle "nas1\n192.168.2.10\nHTTP :8000" as nas1
+    rectangle "media1\n192.168.2.11\nHTTP :8200" as media1
+    rectangle "printer1\n192.168.2.12\nTCP echo :9100" as printer1
+  }
+  rectangle "s1\nswitch" as s1
+}
+
+package "s2 - IoT and guest" as switch2 {
+  package "VLAN 30 - IoT\n192.168.3.0/24" as vlan30 {
+    rectangle "thermo1\n192.168.3.10\nUDP echo :9999" as thermo1
+    rectangle "doorbell1\n192.168.3.11\nHTTP :8081" as doorbell1
+  }
+  package "VLAN 40 - Guest\n192.168.4.0/24" as vlan40 {
+    rectangle "guest1\n192.168.4.10\nguest device" as guest1
+    rectangle "guest2\n192.168.4.11\nrestricted guest" as guest2
+  }
+  rectangle "s2\nswitch" as s2
+}
+
+laptop1 -- s1 : eth0 - eth1\naccess VLAN 10
+desktop1 -- s1 : eth0 - eth2\naccess VLAN 10
+phone1 -- s1 : eth0 - eth3\naccess VLAN 10
+nas1 -- s1 : eth0 - eth4\naccess VLAN 20
+media1 -- s1 : eth0 - eth5\naccess VLAN 20
+printer1 -- s1 : eth0 - eth6\naccess VLAN 20
+s1 -- router : s1-eth8 - router1-eth0\ntrunk VLANs 10, 20
+
+thermo1 -- s2 : eth0 - eth1\naccess VLAN 30
+doorbell1 -- s2 : eth0 - eth2\naccess VLAN 30
+guest1 -- s2 : eth0 - eth3\naccess VLAN 40
+guest2 -- s2 : eth0 - eth4\naccess VLAN 40
+s2 -- router : s2-eth8 - router1-eth1\ntrunk VLANs 30, 40
+
+@enduml

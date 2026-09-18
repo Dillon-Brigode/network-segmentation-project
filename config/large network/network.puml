@@ -1,0 +1,71 @@
+@startuml large-network
+title Large network - twenty-device office lab
+
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultTextAlignment center
+
+legend right
+  Access links are labeled with the switch port and VLAN.
+  Trunks are labeled with the allowed VLAN and router gateway.
+endlegend
+
+rectangle "router1\nrouter-on-a-stick\nVLAN 10: 192.168.10.1/24\nVLAN 20: 192.168.20.1/24\nVLAN 30: 192.168.30.1/24\nVLAN 40: 192.168.40.1/24" as router
+
+package "VLAN 10 - Clients\n192.168.10.0/24" as vlan10 {
+  rectangle "client1\n192.168.10.10\nworkstation" as client1
+  rectangle "client2\n192.168.10.11\nworkstation" as client2
+  rectangle "client3\n192.168.10.12\nworkstation" as client3
+  rectangle "client4\n192.168.10.13\nworkstation" as client4
+  rectangle "client5\n192.168.10.14\nworkstation" as client5
+  rectangle "client6\n192.168.10.15\nworkstation" as client6
+  rectangle "s1\nswitch" as s1
+}
+
+package "VLAN 20 - Servers\n192.168.20.0/24" as vlan20 {
+  rectangle "web1\n192.168.20.10\nHTTP :80" as web1
+  rectangle "api1\n192.168.20.11\nHTTP :8080" as api1
+  rectangle "files1\n192.168.20.12\nHTTP :8000" as files1
+  rectangle "echo1\n192.168.20.13\nTCP echo :9000" as echo1
+  rectangle "s2\nswitch" as s2
+}
+
+package "VLAN 30 - Management\n192.168.30.0/24" as vlan30 {
+  rectangle "admin1\n192.168.30.10\nadmin workstation" as admin1
+  rectangle "monitor1\n192.168.30.11\nHTTP :9090" as monitor1
+  rectangle "s3\nswitch" as s3
+}
+
+package "VLAN 40 - IoT\n192.168.40.0/24" as vlan40 {
+  rectangle "sensor1\n192.168.40.10\nUDP echo :9999" as sensor1
+  rectangle "camera1\n192.168.40.11\nHTTP :8081" as camera1
+  rectangle "iot1\n192.168.40.12\nIoT client" as iot1
+  rectangle "s4\nswitch" as s4
+}
+
+client1 -- s1 : eth0 - eth1\naccess VLAN 10
+client2 -- s1 : eth0 - eth2\naccess VLAN 10
+client3 -- s1 : eth0 - eth3\naccess VLAN 10
+client4 -- s1 : eth0 - eth4\naccess VLAN 10
+client5 -- s1 : eth0 - eth5\naccess VLAN 10
+client6 -- s1 : eth0 - eth6\naccess VLAN 10
+s1 -- router : s1-eth24 - router1-eth0\ntrunk VLAN 10
+
+web1 -- s2 : eth0 - eth1\naccess VLAN 20
+api1 -- s2 : eth0 - eth2\naccess VLAN 20
+files1 -- s2 : eth0 - eth3\naccess VLAN 20
+echo1 -- s2 : eth0 - eth4\naccess VLAN 20
+s2 -- router : s2-eth24 - router1-eth1\ntrunk VLAN 20
+
+admin1 -- s3 : eth0 - eth1\naccess VLAN 30
+monitor1 -- s3 : eth0 - eth2\naccess VLAN 30
+s3 -- router : s3-eth24 - router1-eth2\ntrunk VLAN 30
+
+sensor1 -- s4 : eth0 - eth1\naccess VLAN 40
+camera1 -- s4 : eth0 - eth2\naccess VLAN 40
+iot1 -- s4 : eth0 - eth3\naccess VLAN 40
+s4 -- router : s4-eth24 - router1-eth3\ntrunk VLAN 40
+
+@enduml
