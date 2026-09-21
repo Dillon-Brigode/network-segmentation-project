@@ -1,0 +1,45 @@
+@startuml small-network
+title Small network - ten-device small office
+
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultTextAlignment center
+
+legend right
+  Access links are labeled with the switch port and VLAN.
+  The single trunk carries all three VLANs to the router.
+endlegend
+
+rectangle "router1\nrouter-on-a-stick\neth0: VLAN 10 / 192.168.1.1\neth0: VLAN 20 / 192.168.2.1\neth0: VLAN 30 / 192.168.3.1" as router
+
+package "s1 - all segments" as switch1 {
+  package "VLAN 10 - Staff\n192.168.1.0/24" as vlan10 {
+    rectangle "laptop1\n192.168.1.10\noffice laptop" as laptop1
+    rectangle "desktop1\n192.168.1.11\noffice desktop" as desktop1
+    rectangle "phone1\n192.168.1.12\noffice phone" as phone1
+  }
+  package "VLAN 20 - Services\n192.168.2.0/24" as vlan20 {
+    rectangle "nas1\n192.168.2.10\nHTTP :8000" as nas1
+    rectangle "printer1\n192.168.2.11\nTCP echo :9100" as printer1
+  }
+  package "VLAN 30 - IoT and guest\n192.168.3.0/24" as vlan30 {
+    rectangle "camera1\n192.168.3.10\nHTTP :8081" as camera1
+    rectangle "sensor1\n192.168.3.11\nUDP echo :9999" as sensor1
+    rectangle "guest1\n192.168.3.12\nguest device" as guest1
+  }
+  rectangle "s1\nswitch" as s1
+}
+
+laptop1 -- s1 : eth0 - eth1\naccess VLAN 10
+desktop1 -- s1 : eth0 - eth2\naccess VLAN 10
+phone1 -- s1 : eth0 - eth3\naccess VLAN 10
+nas1 -- s1 : eth0 - eth4\naccess VLAN 20
+printer1 -- s1 : eth0 - eth5\naccess VLAN 20
+camera1 -- s1 : eth0 - eth6\naccess VLAN 30
+sensor1 -- s1 : eth0 - eth7\naccess VLAN 30
+guest1 -- s1 : eth0 - eth8\naccess VLAN 30
+s1 -- router : s1-eth24 - router1-eth0\ntrunk VLANs 10, 20, 30
+
+@enduml

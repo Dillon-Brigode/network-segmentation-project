@@ -8,6 +8,7 @@ how topology and policy changes affect reachability.
 | Example | Topology | Policy behavior |
 | --- | --- | --- |
 | [Small mutation test](examples/mutation-setup-test/README.md) | Three endpoint hosts, two switches, one router | Routed subnets without firewall enforcement |
+| [Small office](config/small%20network/README.md) | 8 endpoint hosts, one switch, one router | One VLAN trunk carrying three VLANs, stateful IPv4 rules |
 | [Medium network](config/medium%20network/README.md) | 10 endpoint hosts, two switches, one router | Four VLANs over two multi-VLAN trunks, stateful IPv4 rules |
 | [Large network](config/large%20network/README.md) | 15 endpoint hosts, four switches, one router | Four VLANs with stateful IPv4 inter-VLAN rules |
 
