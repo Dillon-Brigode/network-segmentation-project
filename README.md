@@ -83,6 +83,22 @@ After a crash, run `sudo mn -c` from the normal shell if resources remain.
 This cleanup affects Mininet resources system-wide, so do not use it while
 another Mininet experiment needs to remain running.
 
-Automated permutation generation and comparison against an independent intended
-policy are future work. Keep that intended policy separate when mutating the
-configuration used to install firewall rules.
+## Permutation engine
+
+The repository now includes a configuration permutation engine in
+[`permutation_engine/`](permutation_engine/README.md). It discovers topology,
+VLAN, addressing, service, and firewall objects from any valid configuration and
+generates validated mutation patches without modifying the baseline files.
+
+Generate a manifest from the repository root with:
+
+```bash
+python3 -m permutation_engine generate \
+  "config/medium network" \
+  -o /tmp/medium-mutations.json
+```
+
+See the permutation engine README for rule definitions, patch format, validation,
+and application commands. Keep the intended policy separate from the mutated
+configuration when the mutations are later executed and compared against
+observed reachability.
