@@ -11,6 +11,7 @@ how topology and policy changes affect reachability.
 | [Small office](config/small%20network/README.md) | 8 endpoint hosts, one switch, one router | One VLAN trunk carrying three VLANs, stateful IPv4 rules |
 | [Medium network](config/medium%20network/README.md) | 10 endpoint hosts, two switches, one router | Four VLANs over two multi-VLAN trunks, stateful IPv4 rules |
 | [Large network](config/large%20network/README.md) | 15 endpoint hosts, four switches, one router | Four VLANs with stateful IPv4 inter-VLAN rules |
+| [Super large network](config/super%20large%20network/README.md) | 1,000 endpoint hosts across 10 sites, 61 switches, one router | 50 VLANs with stateful IPv4 inter-VLAN rules |
 
 All examples use `examples/mutation-setup-test/build_network.py`. The builder
 reads `network.json`, `links.json`, and optional `policies.json` from the current
@@ -44,6 +45,10 @@ sudo python3 ../../examples/mutation-setup-test/build_network.py
 
 Follow the corresponding guide for probes and service startup. Services are
 started manually; `role` and `services` metadata are not executed by the builder.
+
+The [1,000-host guide](config/super%20large%20network/README.md) covers full-lab
+startup, smaller generated sizes, and bounded scanner runs. The current scanner
+limits each plan to 32 VLANs and 256 targets; select subsets for the larger lab.
 
 ## Configuration and policy
 
