@@ -107,3 +107,14 @@ See the permutation engine README for rule definitions, patch format, validation
 and application commands. Keep the intended policy separate from the mutated
 configuration when the mutations are later executed and compared against
 observed reachability.
+
+## Verifier
+
+The [`verifier/`](verifier/README.md) package compares saved scanner plans,
+local service controls, and cross-VLAN TCP observations against preserved intent.
+It reports policy mismatches, missing probes, and coverage in JSON and CSV:
+
+```bash
+python3 -m verifier.experiment /tmp/scanner-run \
+  --intent "config/small network" -o /tmp/verification
+```
