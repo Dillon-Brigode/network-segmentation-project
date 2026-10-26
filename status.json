@@ -1,6 +1,6 @@
 {
   "configuration": "large",
-  "state": "checking_ovs",
+  "state": "running_live_batch",
   "started_at": "2026-10-26T21:06:30.075790+00:00",
   "source_sha": "96e5e280008461723b2f590d4a429b2a268768e9",
   "run_url": "https://github.com/Dillon-Brigode/network-segmentation-project/actions/runs/40401172047",
@@ -18,6 +18,23 @@
     "runner_os": "Linux",
     "recorded_at": "2026-10-26T21:06:30.075938+00:00"
   },
-  "updated_at": "2026-10-26T21:06:52.272519+00:00",
-  "last_exit_code": 0
+  "updated_at": "2026-10-26T21:06:53.658968+00:00",
+  "last_exit_code": 0,
+  "batch_command": [
+    "sudo",
+    "/usr/bin/python3",
+    "-B",
+    "batch config/run_batch.py",
+    "batch",
+    "/home/runner/work/network-segmentation-project/network-segmentation-project/config/large network",
+    "--max-per-rule",
+    "1",
+    "--max-live-hosts",
+    "1000",
+    "--min-free-mib",
+    "2048",
+    "-o",
+    "/home/runner/work/_temp/netfish-large/batch"
+  ],
+  "mutation_selection": "One accepted mutation per applicable rule"
 }
