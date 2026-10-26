@@ -1,0 +1,200 @@
+{
+  "format_version": 1,
+  "baseline_hash": "c1f1109a13f225b45e7bf0ae7dfb9573fcfadae7522dd9610ef557c01a6bd6e7",
+  "intent_directory": "/home/dev/info-sec-netfish/Reports/netfish-all-fast.e8WNUL/medium-network/intent",
+  "observer_mode": "distributed_access_ports",
+  "sources": [
+    {
+      "name": "scan10",
+      "vlan": 10,
+      "interface": "sv10",
+      "switch_interface": "nf10",
+      "address": "192.168.1.254/24",
+      "gateway": "192.168.1.1",
+      "switch": "s1"
+    },
+    {
+      "name": "scan20",
+      "vlan": 20,
+      "interface": "sv20",
+      "switch_interface": "nf20",
+      "address": "192.168.2.254/24",
+      "gateway": "192.168.2.1",
+      "switch": "s1"
+    },
+    {
+      "name": "scan30",
+      "vlan": 30,
+      "interface": "sv30",
+      "switch_interface": "nf30",
+      "address": "192.168.3.254/24",
+      "gateway": "192.168.3.1",
+      "switch": "s2"
+    },
+    {
+      "name": "scan40",
+      "vlan": 40,
+      "interface": "sv40",
+      "switch_interface": "nf40",
+      "address": "192.168.4.254/24",
+      "gateway": "192.168.4.1",
+      "switch": "s2"
+    }
+  ],
+  "targets": [
+    {
+      "name": "desktop1",
+      "ip": "192.168.1.11",
+      "vlan": 10,
+      "tcp_ports": []
+    },
+    {
+      "name": "doorbell1",
+      "ip": "192.168.3.11",
+      "vlan": 30,
+      "tcp_ports": [
+        8081
+      ]
+    },
+    {
+      "name": "guest1",
+      "ip": "192.168.4.10",
+      "vlan": 40,
+      "tcp_ports": []
+    },
+    {
+      "name": "guest2",
+      "ip": "192.168.4.11",
+      "vlan": 40,
+      "tcp_ports": []
+    },
+    {
+      "name": "laptop1",
+      "ip": "192.168.1.10",
+      "vlan": 10,
+      "tcp_ports": []
+    },
+    {
+      "name": "media1",
+      "ip": "192.168.2.11",
+      "vlan": 20,
+      "tcp_ports": [
+        8200
+      ]
+    },
+    {
+      "name": "nas1",
+      "ip": "192.168.2.10",
+      "vlan": 20,
+      "tcp_ports": [
+        8000
+      ]
+    },
+    {
+      "name": "phone1",
+      "ip": "192.168.1.12",
+      "vlan": 10,
+      "tcp_ports": []
+    },
+    {
+      "name": "printer1",
+      "ip": "192.168.2.12",
+      "vlan": 20,
+      "tcp_ports": [
+        9100
+      ]
+    },
+    {
+      "name": "thermo1",
+      "ip": "192.168.3.10",
+      "vlan": 30,
+      "tcp_ports": []
+    }
+  ],
+  "tcp_ports": [
+    8000,
+    8081,
+    8200,
+    9100
+  ],
+  "policy": {
+    "inter_vlan_default_action": "deny",
+    "policies": [
+      {
+        "source": "laptop1",
+        "destination": "thermo1",
+        "protocol": "icmp",
+        "action": "allow"
+      },
+      {
+        "source": "phone1",
+        "destination": "nas1",
+        "protocol": "tcp",
+        "port": 8000,
+        "action": "deny"
+      },
+      {
+        "source": "doorbell1",
+        "destination": "nas1",
+        "protocol": "tcp",
+        "port": 8000,
+        "action": "allow"
+      },
+      {
+        "source": "thermo1",
+        "destination": "nas1",
+        "protocol": "tcp",
+        "port": 8000,
+        "action": "deny"
+      },
+      {
+        "source": "guest2",
+        "destination": "media1",
+        "protocol": "tcp",
+        "port": 8200,
+        "action": "deny"
+      }
+    ],
+    "vlan_policies": [
+      {
+        "source_vlan": 10,
+        "destination_vlan": 20,
+        "protocol": "any",
+        "action": "allow"
+      },
+      {
+        "source_vlan": 10,
+        "destination_vlan": 30,
+        "protocol": "tcp",
+        "ports": [
+          8081
+        ],
+        "action": "allow"
+      },
+      {
+        "source_vlan": 10,
+        "destination_vlan": 30,
+        "protocol": "udp",
+        "ports": [
+          9999
+        ],
+        "action": "allow"
+      },
+      {
+        "source_vlan": 40,
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "ports": [
+          8200,
+          9100
+        ],
+        "action": "allow"
+      }
+    ]
+  },
+  "scope": "IPv4 TCP from dedicated per-VLAN observer IPs; named-host exceptions are not covered",
+  "warnings": [
+    "Host and service declarations seed inventory; they are not observations.",
+    "Full topology is built; probe jobs are split to preserve v1 worker bounds."
+  ]
+}

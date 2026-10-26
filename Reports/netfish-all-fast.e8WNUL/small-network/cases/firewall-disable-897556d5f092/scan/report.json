@@ -1,0 +1,137 @@
+{
+  "format_version": 1,
+  "baseline_hash": "fabe4853689913a0464990300196ff26e93dbfdd076697823ec27da9171859eb",
+  "scope": "IPv4 TCP from dedicated per-VLAN observer IPs; named-host exceptions are not covered",
+  "summary": {
+    "expected_reachability": 4,
+    "unexpected_reachability": 2
+  },
+  "records": [
+    {
+      "source": "scan10",
+      "source_vlan": 10,
+      "destination": "192.168.3.10",
+      "destination_vlan": 30,
+      "protocol": "tcp",
+      "port": 8081,
+      "observed_at": "2026-10-26T22:05:54.418+00:00",
+      "outcome": "connected",
+      "duration_ms": 1.123,
+      "expected": "allow",
+      "local_service_observed": true,
+      "verdict": "expected_reachability"
+    },
+    {
+      "source": "scan10",
+      "source_vlan": 10,
+      "destination": "192.168.2.10",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 8000,
+      "observed_at": "2026-10-26T22:05:54.469+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.118,
+      "expected": "allow",
+      "local_service_observed": true,
+      "verdict": "expected_reachability"
+    },
+    {
+      "source": "scan10",
+      "source_vlan": 10,
+      "destination": "192.168.2.11",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 9100,
+      "observed_at": "2026-10-26T22:05:54.519+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.15,
+      "expected": "allow",
+      "local_service_observed": true,
+      "verdict": "expected_reachability"
+    },
+    {
+      "source": "scan20",
+      "source_vlan": 20,
+      "destination": "192.168.3.10",
+      "destination_vlan": 30,
+      "protocol": "tcp",
+      "port": 8081,
+      "observed_at": "2026-10-26T22:05:54.418+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.897,
+      "expected": "deny",
+      "local_service_observed": true,
+      "verdict": "unexpected_reachability"
+    },
+    {
+      "source": "scan30",
+      "source_vlan": 30,
+      "destination": "192.168.2.10",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 8000,
+      "observed_at": "2026-10-26T22:05:54.418+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.925,
+      "expected": "deny",
+      "local_service_observed": true,
+      "verdict": "unexpected_reachability"
+    },
+    {
+      "source": "scan30",
+      "source_vlan": 30,
+      "destination": "192.168.2.11",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 9100,
+      "observed_at": "2026-10-26T22:05:54.469+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.391,
+      "expected": "allow",
+      "local_service_observed": true,
+      "verdict": "expected_reachability"
+    }
+  ],
+  "inventory_neighbors": [],
+  "inventory_services": [
+    {
+      "source": "scan20",
+      "source_vlan": 20,
+      "destination": "192.168.2.10",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 8000,
+      "observed_at": "2026-10-26T22:05:53.993+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.812
+    },
+    {
+      "source": "scan20",
+      "source_vlan": 20,
+      "destination": "192.168.2.11",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 9100,
+      "observed_at": "2026-10-26T22:05:54.245+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.091
+    },
+    {
+      "source": "scan30",
+      "source_vlan": 30,
+      "destination": "192.168.3.10",
+      "destination_vlan": 30,
+      "protocol": "tcp",
+      "port": 8081,
+      "observed_at": "2026-10-26T22:05:54.043+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.127
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Consistent with deny describes an observation; it does not attribute failure to a firewall.",
+    "Local health checks precede segmentation and are not continuous.",
+    "Observer identities do not test named endpoint exceptions or application behavior."
+  ]
+}

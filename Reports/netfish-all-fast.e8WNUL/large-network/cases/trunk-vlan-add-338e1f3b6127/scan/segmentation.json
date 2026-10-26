@@ -1,0 +1,987 @@
+[
+  {
+    "mode": "segmentation",
+    "source": {
+      "name": "scan10",
+      "vlan": 10,
+      "interface": "sv10",
+      "switch_interface": "nf10",
+      "address": "192.168.10.254/24",
+      "gateway": "192.168.10.1",
+      "switch": "s1"
+    },
+    "started_at": "2026-10-26T22:07:40.685+00:00",
+    "local": {
+      "addresses": [
+        {
+          "ifindex": 2,
+          "link_index": 3209,
+          "ifname": "sv10",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "mtu": 1500,
+          "qdisc": "noqueue",
+          "operstate": "UP",
+          "group": "default",
+          "txqlen": 1000,
+          "link_type": "ether",
+          "address": "fe:6b:26:fa:f8:8a",
+          "broadcast": "ff:ff:ff:ff:ff:ff",
+          "link_netnsid": 0,
+          "addr_info": [
+            {
+              "family": "inet",
+              "local": "192.168.10.254",
+              "prefixlen": 24,
+              "scope": "global",
+              "label": "sv10",
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::fc6b:26ff:fefa:f88a",
+              "prefixlen": 64,
+              "scope": "link",
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "dst": "default",
+          "gateway": "192.168.10.1",
+          "dev": "sv10",
+          "flags": []
+        },
+        {
+          "dst": "192.168.10.0/24",
+          "dev": "sv10",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.10.254",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.0/8",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "127.255.255.255",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "192.168.10.254",
+          "dev": "sv10",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "192.168.10.254",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "192.168.10.255",
+          "dev": "sv10",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.10.254",
+          "flags": []
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "sv10",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "local",
+          "dst": "::1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 0,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "local",
+          "dst": "fe80::fc6b:26ff:fefa:f88a",
+          "dev": "sv10",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 0,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "multicast",
+          "dst": "ff00::/8",
+          "dev": "sv10",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ],
+      "neighbors": [
+        {
+          "dst": "192.168.10.10",
+          "lladdr": "02:ed:a6:cf:72:65",
+          "state": [
+            "REACHABLE"
+          ]
+        },
+        {
+          "dst": "192.168.10.11",
+          "lladdr": "22:4b:22:ba:ec:05",
+          "state": [
+            "REACHABLE"
+          ]
+        },
+        {
+          "dst": "192.168.10.14",
+          "lladdr": "62:f9:bf:e5:89:98",
+          "state": [
+            "REACHABLE"
+          ]
+        },
+        {
+          "dst": "192.168.10.15",
+          "lladdr": "86:87:f0:c7:60:2b",
+          "state": [
+            "REACHABLE"
+          ]
+        },
+        {
+          "dst": "192.168.10.12",
+          "lladdr": "26:8d:a8:31:ed:fa",
+          "state": [
+            "REACHABLE"
+          ]
+        },
+        {
+          "dst": "192.168.10.13",
+          "lladdr": "06:5e:70:b3:6f:5e",
+          "state": [
+            "REACHABLE"
+          ]
+        }
+      ]
+    },
+    "neighbors": [],
+    "observations": [
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.20.11",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8080,
+        "observed_at": "2026-10-26T22:07:40.688+00:00",
+        "outcome": "connected",
+        "duration_ms": 1.192
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.40.11",
+        "destination_vlan": 40,
+        "protocol": "tcp",
+        "port": 8081,
+        "observed_at": "2026-10-26T22:07:40.739+00:00",
+        "outcome": "timeout",
+        "error": "timed out",
+        "duration_ms": 750.899
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.20.13",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 9000,
+        "observed_at": "2026-10-26T22:07:41.540+00:00",
+        "outcome": "timeout",
+        "error": "timed out",
+        "duration_ms": 750.905
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.20.12",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8000,
+        "observed_at": "2026-10-26T22:07:42.341+00:00",
+        "outcome": "connected",
+        "duration_ms": 0.171
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.30.11",
+        "destination_vlan": 30,
+        "protocol": "tcp",
+        "port": 9090,
+        "observed_at": "2026-10-26T22:07:42.391+00:00",
+        "outcome": "timeout",
+        "error": "timed out",
+        "duration_ms": 750.869
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.20.10",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 80,
+        "observed_at": "2026-10-26T22:07:43.192+00:00",
+        "outcome": "connected",
+        "duration_ms": 0.17
+      }
+    ],
+    "errors": [],
+    "finished_at": "2026-10-26T22:07:43.192+00:00",
+    "job_chunks": 1
+  },
+  {
+    "mode": "segmentation",
+    "source": {
+      "name": "scan20",
+      "vlan": 20,
+      "interface": "sv20",
+      "switch_interface": "nf20",
+      "address": "192.168.20.254/24",
+      "gateway": "192.168.20.1",
+      "switch": "s2"
+    },
+    "started_at": "2026-10-26T22:07:40.688+00:00",
+    "local": {
+      "addresses": [
+        {
+          "ifindex": 2,
+          "link_index": 3210,
+          "ifname": "sv20",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "mtu": 1500,
+          "qdisc": "noqueue",
+          "operstate": "UP",
+          "group": "default",
+          "txqlen": 1000,
+          "link_type": "ether",
+          "address": "0e:c3:4b:fc:6b:ed",
+          "broadcast": "ff:ff:ff:ff:ff:ff",
+          "link_netnsid": 0,
+          "addr_info": [
+            {
+              "family": "inet",
+              "local": "192.168.20.254",
+              "prefixlen": 24,
+              "scope": "global",
+              "label": "sv20",
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::cc3:4bff:fefc:6bed",
+              "prefixlen": 64,
+              "scope": "link",
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "dst": "default",
+          "gateway": "192.168.20.1",
+          "dev": "sv20",
+          "flags": []
+        },
+        {
+          "dst": "192.168.20.0/24",
+          "dev": "sv20",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.20.254",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.0/8",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "127.255.255.255",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "192.168.20.254",
+          "dev": "sv20",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "192.168.20.254",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "192.168.20.255",
+          "dev": "sv20",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.20.254",
+          "flags": []
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "sv20",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "local",
+          "dst": "::1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 0,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "local",
+          "dst": "fe80::cc3:4bff:fefc:6bed",
+          "dev": "sv20",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 0,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "multicast",
+          "dst": "ff00::/8",
+          "dev": "sv20",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ],
+      "neighbors": [
+        {
+          "dst": "192.168.20.12",
+          "lladdr": "d6:0d:fe:c9:7f:e1",
+          "state": [
+            "REACHABLE"
+          ]
+        },
+        {
+          "dst": "192.168.20.13",
+          "lladdr": "1a:ba:e4:c5:96:88",
+          "state": [
+            "REACHABLE"
+          ]
+        },
+        {
+          "dst": "192.168.20.10",
+          "lladdr": "ba:69:30:7b:3d:35",
+          "state": [
+            "REACHABLE"
+          ]
+        },
+        {
+          "dst": "192.168.20.11",
+          "lladdr": "6e:ce:fa:14:9b:68",
+          "state": [
+            "REACHABLE"
+          ]
+        }
+      ]
+    },
+    "neighbors": [],
+    "observations": [
+      {
+        "source": "scan20",
+        "source_vlan": 20,
+        "destination": "192.168.40.11",
+        "destination_vlan": 40,
+        "protocol": "tcp",
+        "port": 8081,
+        "observed_at": "2026-10-26T22:07:40.690+00:00",
+        "outcome": "timeout",
+        "error": "timed out",
+        "duration_ms": 751.33
+      },
+      {
+        "source": "scan20",
+        "source_vlan": 20,
+        "destination": "192.168.30.11",
+        "destination_vlan": 30,
+        "protocol": "tcp",
+        "port": 9090,
+        "observed_at": "2026-10-26T22:07:41.491+00:00",
+        "outcome": "timeout",
+        "error": "timed out",
+        "duration_ms": 750.904
+      }
+    ],
+    "errors": [],
+    "finished_at": "2026-10-26T22:07:42.242+00:00",
+    "job_chunks": 1
+  },
+  {
+    "mode": "segmentation",
+    "source": {
+      "name": "scan30",
+      "vlan": 30,
+      "interface": "sv30",
+      "switch_interface": "nf30",
+      "address": "192.168.30.254/24",
+      "gateway": "192.168.30.1",
+      "switch": "s3"
+    },
+    "started_at": "2026-10-26T22:07:40.688+00:00",
+    "local": {
+      "addresses": [
+        {
+          "ifindex": 2,
+          "link_index": 3211,
+          "ifname": "sv30",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "mtu": 1500,
+          "qdisc": "noqueue",
+          "operstate": "UP",
+          "group": "default",
+          "txqlen": 1000,
+          "link_type": "ether",
+          "address": "32:13:91:1c:83:d9",
+          "broadcast": "ff:ff:ff:ff:ff:ff",
+          "link_netnsid": 0,
+          "addr_info": [
+            {
+              "family": "inet",
+              "local": "192.168.30.254",
+              "prefixlen": 24,
+              "scope": "global",
+              "label": "sv30",
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::3013:91ff:fe1c:83d9",
+              "prefixlen": 64,
+              "scope": "link",
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "dst": "default",
+          "gateway": "192.168.30.1",
+          "dev": "sv30",
+          "flags": []
+        },
+        {
+          "dst": "192.168.30.0/24",
+          "dev": "sv30",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.30.254",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.0/8",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "127.255.255.255",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "192.168.30.254",
+          "dev": "sv30",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "192.168.30.254",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "192.168.30.255",
+          "dev": "sv30",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.30.254",
+          "flags": []
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "sv30",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "local",
+          "dst": "::1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 0,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "local",
+          "dst": "fe80::3013:91ff:fe1c:83d9",
+          "dev": "sv30",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 0,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "multicast",
+          "dst": "ff00::/8",
+          "dev": "sv30",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ],
+      "neighbors": [
+        {
+          "dst": "192.168.30.10",
+          "lladdr": "4e:50:f5:12:98:59",
+          "state": [
+            "REACHABLE"
+          ]
+        },
+        {
+          "dst": "192.168.30.11",
+          "lladdr": "72:3d:9f:3d:0b:0d",
+          "state": [
+            "REACHABLE"
+          ]
+        }
+      ]
+    },
+    "neighbors": [],
+    "observations": [
+      {
+        "source": "scan30",
+        "source_vlan": 30,
+        "destination": "192.168.20.11",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8080,
+        "observed_at": "2026-10-26T22:07:40.690+00:00",
+        "outcome": "connected",
+        "duration_ms": 0.763
+      },
+      {
+        "source": "scan30",
+        "source_vlan": 30,
+        "destination": "192.168.40.11",
+        "destination_vlan": 40,
+        "protocol": "tcp",
+        "port": 8081,
+        "observed_at": "2026-10-26T22:07:40.741+00:00",
+        "outcome": "connected",
+        "duration_ms": 0.431
+      },
+      {
+        "source": "scan30",
+        "source_vlan": 30,
+        "destination": "192.168.20.13",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 9000,
+        "observed_at": "2026-10-26T22:07:40.791+00:00",
+        "outcome": "connected",
+        "duration_ms": 0.499
+      },
+      {
+        "source": "scan30",
+        "source_vlan": 30,
+        "destination": "192.168.20.12",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8000,
+        "observed_at": "2026-10-26T22:07:40.842+00:00",
+        "outcome": "connected",
+        "duration_ms": 0.446
+      },
+      {
+        "source": "scan30",
+        "source_vlan": 30,
+        "destination": "192.168.20.10",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 80,
+        "observed_at": "2026-10-26T22:07:40.893+00:00",
+        "outcome": "connected",
+        "duration_ms": 0.659
+      }
+    ],
+    "errors": [],
+    "finished_at": "2026-10-26T22:07:40.893+00:00",
+    "job_chunks": 1
+  },
+  {
+    "mode": "segmentation",
+    "source": {
+      "name": "scan40",
+      "vlan": 40,
+      "interface": "sv40",
+      "switch_interface": "nf40",
+      "address": "192.168.40.254/24",
+      "gateway": "192.168.40.1",
+      "switch": "s4"
+    },
+    "started_at": "2026-10-26T22:07:40.689+00:00",
+    "local": {
+      "addresses": [
+        {
+          "ifindex": 2,
+          "link_index": 3212,
+          "ifname": "sv40",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "mtu": 1500,
+          "qdisc": "noqueue",
+          "operstate": "UP",
+          "group": "default",
+          "txqlen": 1000,
+          "link_type": "ether",
+          "address": "62:47:c1:4d:03:8e",
+          "broadcast": "ff:ff:ff:ff:ff:ff",
+          "link_netnsid": 0,
+          "addr_info": [
+            {
+              "family": "inet",
+              "local": "192.168.40.254",
+              "prefixlen": 24,
+              "scope": "global",
+              "label": "sv40",
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::6047:c1ff:fe4d:38e",
+              "prefixlen": 64,
+              "scope": "link",
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "dst": "default",
+          "gateway": "192.168.40.1",
+          "dev": "sv40",
+          "flags": []
+        },
+        {
+          "dst": "192.168.40.0/24",
+          "dev": "sv40",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.40.254",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.0/8",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "127.255.255.255",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "192.168.40.254",
+          "dev": "sv40",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "192.168.40.254",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "192.168.40.255",
+          "dev": "sv40",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.40.254",
+          "flags": []
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "sv40",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "local",
+          "dst": "::1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 0,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "local",
+          "dst": "fe80::6047:c1ff:fe4d:38e",
+          "dev": "sv40",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 0,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "multicast",
+          "dst": "ff00::/8",
+          "dev": "sv40",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ],
+      "neighbors": [
+        {
+          "dst": "192.168.40.12",
+          "lladdr": "7e:e2:8b:20:c5:67",
+          "state": [
+            "REACHABLE"
+          ]
+        },
+        {
+          "dst": "192.168.40.10",
+          "lladdr": "82:1e:21:f0:51:43",
+          "state": [
+            "REACHABLE"
+          ]
+        },
+        {
+          "dst": "192.168.40.11",
+          "lladdr": "72:3a:13:cf:9b:75",
+          "state": [
+            "REACHABLE"
+          ]
+        }
+      ]
+    },
+    "neighbors": [],
+    "observations": [
+      {
+        "source": "scan40",
+        "source_vlan": 40,
+        "destination": "192.168.20.11",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8080,
+        "observed_at": "2026-10-26T22:07:40.691+00:00",
+        "outcome": "timeout",
+        "error": "timed out",
+        "duration_ms": 751.338
+      },
+      {
+        "source": "scan40",
+        "source_vlan": 40,
+        "destination": "192.168.20.13",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 9000,
+        "observed_at": "2026-10-26T22:07:41.493+00:00",
+        "outcome": "timeout",
+        "error": "timed out",
+        "duration_ms": 750.918
+      },
+      {
+        "source": "scan40",
+        "source_vlan": 40,
+        "destination": "192.168.20.12",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8000,
+        "observed_at": "2026-10-26T22:07:42.294+00:00",
+        "outcome": "timeout",
+        "error": "timed out",
+        "duration_ms": 750.941
+      },
+      {
+        "source": "scan40",
+        "source_vlan": 40,
+        "destination": "192.168.30.11",
+        "destination_vlan": 30,
+        "protocol": "tcp",
+        "port": 9090,
+        "observed_at": "2026-10-26T22:07:43.095+00:00",
+        "outcome": "timeout",
+        "error": "timed out",
+        "duration_ms": 750.261
+      },
+      {
+        "source": "scan40",
+        "source_vlan": 40,
+        "destination": "192.168.20.10",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 80,
+        "observed_at": "2026-10-26T22:07:43.895+00:00",
+        "outcome": "timeout",
+        "error": "timed out",
+        "duration_ms": 750.925
+      }
+    ],
+    "errors": [],
+    "finished_at": "2026-10-26T22:07:44.646+00:00",
+    "job_chunks": 1
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "id": "policy-port-list-add-0fae5bb903f6",
+  "rule": "POLICY_PORT_LIST_ADD",
+  "category": "firewall",
+  "description": "add port 8000 to vlan_policies[3]",
+  "baseline_hash": "fabe4853689913a0464990300196ff26e93dbfdd076697823ec27da9171859eb",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/vlan_policies/3/ports",
+      "expect": [
+        9100
+      ],
+      "value": [
+        9100,
+        8000
+      ]
+    }
+  ],
+  "metadata": {
+    "collection": "vlan_policies",
+    "index": 3,
+    "port": 8000
+  }
+}

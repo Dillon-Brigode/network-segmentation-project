@@ -1,0 +1,3033 @@
+{
+  "id": "firewall-disable-ed595c24b7f3",
+  "rule": "FIREWALL_DISABLE",
+  "category": "firewall",
+  "description": "disable inter-vlan firewall enforcement",
+  "baseline_hash": "74f070ad86a82a130f72095299fb66d3eafab39fc2ba5b0e8369a6bd8b0ae816",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "remove",
+      "path": "/vlan_policies",
+      "expect": [
+        {
+          "source_vlan": 11,
+          "destination_vlan": 12,
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 11,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 12,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 14,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 15,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 21,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 22,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 23,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 24,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 25,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 31,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 32,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 33,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 34,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 35,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 41,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 42,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 43,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 44,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 45,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 51,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 52,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 53,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 54,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 55,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 61,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 62,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 63,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 64,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 65,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 71,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 72,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 73,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 74,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 75,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 81,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 82,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 83,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 84,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 85,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 91,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 92,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 93,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 94,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 95,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 101,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 102,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 103,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 104,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 13,
+          "destination_vlan": 105,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 21,
+          "destination_vlan": 22,
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 11,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 12,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 13,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 14,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 15,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 21,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 22,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 24,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 25,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 31,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 32,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 33,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 34,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 35,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 41,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 42,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 43,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 44,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 45,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 51,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 52,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 53,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 54,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 55,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 61,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 62,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 63,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 64,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 65,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 71,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 72,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 73,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 74,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 75,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 81,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 82,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 83,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 84,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 85,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 91,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 92,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 93,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 94,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 95,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 101,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 102,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 103,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 104,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 23,
+          "destination_vlan": 105,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 31,
+          "destination_vlan": 32,
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 11,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 12,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 13,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 14,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 15,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 21,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 22,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 23,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 24,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 25,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 31,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 32,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 34,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 35,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 41,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 42,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 43,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 44,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 45,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 51,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 52,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 53,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 54,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 55,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 61,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 62,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 63,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 64,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 65,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 71,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 72,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 73,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 74,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 75,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 81,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 82,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 83,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 84,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 85,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 91,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 92,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 93,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 94,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 95,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 101,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 102,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 103,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 104,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 33,
+          "destination_vlan": 105,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 41,
+          "destination_vlan": 42,
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 11,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 12,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 13,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 14,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 15,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 21,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 22,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 23,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 24,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 25,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 31,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 32,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 33,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 34,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 35,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 41,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 42,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 44,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 45,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 51,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 52,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 53,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 54,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 55,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 61,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 62,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 63,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 64,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 65,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 71,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 72,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 73,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 74,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 75,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 81,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 82,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 83,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 84,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 85,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 91,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 92,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 93,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 94,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 95,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 101,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 102,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 103,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 104,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 43,
+          "destination_vlan": 105,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 51,
+          "destination_vlan": 52,
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 11,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 12,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 13,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 14,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 15,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 21,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 22,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 23,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 24,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 25,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 31,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 32,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 33,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 34,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 35,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 41,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 42,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 43,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 44,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 45,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 51,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 52,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 54,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 55,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 61,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 62,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 63,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 64,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 65,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 71,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 72,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 73,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 74,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 75,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 81,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 82,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 83,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 84,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 85,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 91,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 92,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 93,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 94,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 95,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 101,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 102,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 103,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 104,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 53,
+          "destination_vlan": 105,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 61,
+          "destination_vlan": 62,
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 11,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 12,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 13,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 14,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 15,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 21,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 22,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 23,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 24,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 25,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 31,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 32,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 33,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 34,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 35,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 41,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 42,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 43,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 44,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 45,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 51,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 52,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 53,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 54,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 55,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 61,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 62,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 64,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 65,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 71,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 72,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 73,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 74,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 75,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 81,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 82,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 83,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 84,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 85,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 91,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 92,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 93,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 94,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 95,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 101,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 102,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 103,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 104,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 63,
+          "destination_vlan": 105,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 71,
+          "destination_vlan": 72,
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 11,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 12,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 13,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 14,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 15,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 21,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 22,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 23,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 24,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 25,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 31,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 32,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 33,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 34,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 35,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 41,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 42,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 43,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 44,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 45,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 51,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 52,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 53,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 54,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 55,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 61,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 62,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 63,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 64,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 65,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 71,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 72,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 74,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 75,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 81,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 82,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 83,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 84,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 85,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 91,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 92,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 93,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 94,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 95,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 101,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 102,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 103,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 104,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 73,
+          "destination_vlan": 105,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 81,
+          "destination_vlan": 82,
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 11,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 12,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 13,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 14,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 15,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 21,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 22,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 23,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 24,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 25,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 31,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 32,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 33,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 34,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 35,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 41,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 42,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 43,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 44,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 45,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 51,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 52,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 53,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 54,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 55,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 61,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 62,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 63,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 64,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 65,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 71,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 72,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 73,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 74,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 75,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 81,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 82,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 84,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 85,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 91,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 92,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 93,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 94,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 95,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 101,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 102,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 103,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 104,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 83,
+          "destination_vlan": 105,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 91,
+          "destination_vlan": 92,
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 11,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 12,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 13,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 14,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 15,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 21,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 22,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 23,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 24,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 25,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 31,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 32,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 33,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 34,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 35,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 41,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 42,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 43,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 44,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 45,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 51,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 52,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 53,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 54,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 55,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 61,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 62,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 63,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 64,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 65,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 71,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 72,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 73,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 74,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 75,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 81,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 82,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 83,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 84,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 85,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 91,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 92,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 94,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 95,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 101,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 102,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 103,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 104,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 93,
+          "destination_vlan": 105,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 101,
+          "destination_vlan": 102,
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 11,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 12,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 13,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 14,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 15,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 21,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 22,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 23,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 24,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 25,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 31,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 32,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 33,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 34,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 35,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 41,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 42,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 43,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 44,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 45,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 51,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 52,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 53,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 54,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 55,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 61,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 62,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 63,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 64,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 65,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 71,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 72,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 73,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 74,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 75,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 81,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 82,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 83,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 84,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 85,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 91,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 92,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 93,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 94,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 95,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 101,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 102,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 104,
+          "protocol": "any",
+          "action": "allow"
+        },
+        {
+          "source_vlan": 103,
+          "destination_vlan": 105,
+          "protocol": "any",
+          "action": "allow"
+        }
+      ]
+    },
+    {
+      "file": "policies.json",
+      "op": "remove",
+      "path": "/inter_vlan_default_action",
+      "expect": "deny"
+    }
+  ],
+  "metadata": {}
+}

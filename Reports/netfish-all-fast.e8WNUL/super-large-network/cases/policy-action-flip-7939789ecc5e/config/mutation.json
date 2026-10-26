@@ -1,0 +1,20 @@
+{
+  "id": "policy-action-flip-7939789ecc5e",
+  "rule": "POLICY_ACTION_FLIP",
+  "category": "firewall",
+  "description": "change policies[0] action from allow to deny",
+  "baseline_hash": "74f070ad86a82a130f72095299fb66d3eafab39fc2ba5b0e8369a6bd8b0ae816",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies/0/action",
+      "expect": "allow",
+      "value": "deny"
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "index": 0
+  }
+}

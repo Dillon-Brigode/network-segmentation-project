@@ -1,0 +1,26 @@
+{
+  "id": "trunk-vlan-remove-dd986ffb5171",
+  "rule": "TRUNK_VLAN_REMOVE",
+  "category": "layer2",
+  "description": "remove vlan 10 from trunk s1 to router1",
+  "baseline_hash": "c1f1109a13f225b45e7bf0ae7dfb9573fcfadae7522dd9610ef557c01a6bd6e7",
+  "operations": [
+    {
+      "file": "links.json",
+      "op": "replace",
+      "path": "/links/6/node2_switch_port/allowed_vlans",
+      "expect": [
+        10,
+        20
+      ],
+      "value": [
+        20
+      ]
+    }
+  ],
+  "metadata": {
+    "switch": "s1",
+    "peer": "router1",
+    "vlan": 10
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "trunk-vlan-replace-df80631eff74",
+  "rule": "TRUNK_VLAN_REPLACE",
+  "category": "layer2",
+  "description": "replace vlan 11 with vlan 21 on trunk s0 to s100",
+  "baseline_hash": "74f070ad86a82a130f72095299fb66d3eafab39fc2ba5b0e8369a6bd8b0ae816",
+  "operations": [
+    {
+      "file": "links.json",
+      "op": "replace",
+      "path": "/links/1/node1_switch_port/allowed_vlans",
+      "expect": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "value": [
+        21,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "metadata": {
+    "switch": "s0",
+    "peer": "s100",
+    "removed_vlan": 11,
+    "added_vlan": 21
+  }
+}

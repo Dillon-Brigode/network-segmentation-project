@@ -1,0 +1,1110 @@
+[
+  {
+    "mode": "inventory",
+    "source": {
+      "name": "scan10",
+      "vlan": 10,
+      "interface": "sv10",
+      "switch_interface": "nf10",
+      "address": "192.168.1.254/24",
+      "gateway": "192.168.1.1",
+      "switch": "s1"
+    },
+    "started_at": "2026-10-26T22:07:18.090+00:00",
+    "local": {
+      "addresses": [
+        {
+          "ifindex": 2,
+          "link_index": 3127,
+          "ifname": "sv10",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "mtu": 1500,
+          "qdisc": "noqueue",
+          "operstate": "UP",
+          "group": "default",
+          "txqlen": 1000,
+          "link_type": "ether",
+          "address": "36:ca:ab:40:a2:5a",
+          "broadcast": "ff:ff:ff:ff:ff:ff",
+          "link_netnsid": 0,
+          "addr_info": [
+            {
+              "family": "inet",
+              "local": "192.168.1.254",
+              "prefixlen": 24,
+              "scope": "global",
+              "label": "sv10",
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::34ca:abff:fe40:a25a",
+              "prefixlen": 64,
+              "scope": "link",
+              "tentative": true,
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "dst": "default",
+          "gateway": "192.168.1.1",
+          "dev": "sv10",
+          "flags": []
+        },
+        {
+          "dst": "192.168.1.0/24",
+          "dev": "sv10",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.1.254",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.0/8",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "127.255.255.255",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "192.168.1.254",
+          "dev": "sv10",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "192.168.1.254",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "192.168.1.255",
+          "dev": "sv10",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.1.254",
+          "flags": []
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "sv10",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "local",
+          "dst": "::1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 0,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "multicast",
+          "dst": "ff00::/8",
+          "dev": "sv10",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ],
+      "neighbors": []
+    },
+    "neighbors": [],
+    "observations": [
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.1.11",
+        "destination_vlan": 10,
+        "protocol": "tcp",
+        "port": 8000,
+        "observed_at": "2026-10-26T22:07:18.092+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.888
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.1.11",
+        "destination_vlan": 10,
+        "protocol": "tcp",
+        "port": 8081,
+        "observed_at": "2026-10-26T22:07:18.143+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.066
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.1.11",
+        "destination_vlan": 10,
+        "protocol": "tcp",
+        "port": 8200,
+        "observed_at": "2026-10-26T22:07:18.193+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.074
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.1.11",
+        "destination_vlan": 10,
+        "protocol": "tcp",
+        "port": 9100,
+        "observed_at": "2026-10-26T22:07:18.244+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.073
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.1.10",
+        "destination_vlan": 10,
+        "protocol": "tcp",
+        "port": 8000,
+        "observed_at": "2026-10-26T22:07:18.294+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.514
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.1.10",
+        "destination_vlan": 10,
+        "protocol": "tcp",
+        "port": 8081,
+        "observed_at": "2026-10-26T22:07:18.344+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.068
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.1.10",
+        "destination_vlan": 10,
+        "protocol": "tcp",
+        "port": 8200,
+        "observed_at": "2026-10-26T22:07:18.394+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.065
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.1.10",
+        "destination_vlan": 10,
+        "protocol": "tcp",
+        "port": 9100,
+        "observed_at": "2026-10-26T22:07:18.445+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.068
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.1.12",
+        "destination_vlan": 10,
+        "protocol": "tcp",
+        "port": 8000,
+        "observed_at": "2026-10-26T22:07:18.495+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.413
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.1.12",
+        "destination_vlan": 10,
+        "protocol": "tcp",
+        "port": 8081,
+        "observed_at": "2026-10-26T22:07:18.545+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.067
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.1.12",
+        "destination_vlan": 10,
+        "protocol": "tcp",
+        "port": 8200,
+        "observed_at": "2026-10-26T22:07:18.595+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.067
+      },
+      {
+        "source": "scan10",
+        "source_vlan": 10,
+        "destination": "192.168.1.12",
+        "destination_vlan": 10,
+        "protocol": "tcp",
+        "port": 9100,
+        "observed_at": "2026-10-26T22:07:18.646+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.066
+      }
+    ],
+    "errors": [],
+    "finished_at": "2026-10-26T22:07:18.646+00:00",
+    "job_chunks": 1
+  },
+  {
+    "mode": "inventory",
+    "source": {
+      "name": "scan20",
+      "vlan": 20,
+      "interface": "sv20",
+      "switch_interface": "nf20",
+      "address": "192.168.2.254/24",
+      "gateway": "192.168.2.1",
+      "switch": "s1"
+    },
+    "started_at": "2026-10-26T22:07:18.091+00:00",
+    "local": {
+      "addresses": [
+        {
+          "ifindex": 2,
+          "link_index": 3128,
+          "ifname": "sv20",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "mtu": 1500,
+          "qdisc": "noqueue",
+          "operstate": "UP",
+          "group": "default",
+          "txqlen": 1000,
+          "link_type": "ether",
+          "address": "96:7a:2a:e9:95:67",
+          "broadcast": "ff:ff:ff:ff:ff:ff",
+          "link_netnsid": 0,
+          "addr_info": [
+            {
+              "family": "inet",
+              "local": "192.168.2.254",
+              "prefixlen": 24,
+              "scope": "global",
+              "label": "sv20",
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::947a:2aff:fee9:9567",
+              "prefixlen": 64,
+              "scope": "link",
+              "tentative": true,
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "dst": "default",
+          "gateway": "192.168.2.1",
+          "dev": "sv20",
+          "flags": []
+        },
+        {
+          "dst": "192.168.2.0/24",
+          "dev": "sv20",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.2.254",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.0/8",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "127.255.255.255",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "192.168.2.254",
+          "dev": "sv20",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "192.168.2.254",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "192.168.2.255",
+          "dev": "sv20",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.2.254",
+          "flags": []
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "sv20",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "local",
+          "dst": "::1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 0,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "multicast",
+          "dst": "ff00::/8",
+          "dev": "sv20",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ],
+      "neighbors": []
+    },
+    "neighbors": [],
+    "observations": [
+      {
+        "source": "scan20",
+        "source_vlan": 20,
+        "destination": "192.168.2.11",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8000,
+        "observed_at": "2026-10-26T22:07:18.093+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.765
+      },
+      {
+        "source": "scan20",
+        "source_vlan": 20,
+        "destination": "192.168.2.11",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8081,
+        "observed_at": "2026-10-26T22:07:18.144+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.091
+      },
+      {
+        "source": "scan20",
+        "source_vlan": 20,
+        "destination": "192.168.2.11",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8200,
+        "observed_at": "2026-10-26T22:07:18.194+00:00",
+        "outcome": "connected",
+        "duration_ms": 0.097
+      },
+      {
+        "source": "scan20",
+        "source_vlan": 20,
+        "destination": "192.168.2.11",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 9100,
+        "observed_at": "2026-10-26T22:07:18.244+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.065
+      },
+      {
+        "source": "scan20",
+        "source_vlan": 20,
+        "destination": "192.168.2.10",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8000,
+        "observed_at": "2026-10-26T22:07:18.294+00:00",
+        "outcome": "connected",
+        "duration_ms": 0.403
+      },
+      {
+        "source": "scan20",
+        "source_vlan": 20,
+        "destination": "192.168.2.10",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8081,
+        "observed_at": "2026-10-26T22:07:18.345+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.065
+      },
+      {
+        "source": "scan20",
+        "source_vlan": 20,
+        "destination": "192.168.2.10",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8200,
+        "observed_at": "2026-10-26T22:07:18.395+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.063
+      },
+      {
+        "source": "scan20",
+        "source_vlan": 20,
+        "destination": "192.168.2.10",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 9100,
+        "observed_at": "2026-10-26T22:07:18.445+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.126
+      },
+      {
+        "source": "scan20",
+        "source_vlan": 20,
+        "destination": "192.168.2.12",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8000,
+        "observed_at": "2026-10-26T22:07:18.495+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.457
+      },
+      {
+        "source": "scan20",
+        "source_vlan": 20,
+        "destination": "192.168.2.12",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8081,
+        "observed_at": "2026-10-26T22:07:18.546+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.068
+      },
+      {
+        "source": "scan20",
+        "source_vlan": 20,
+        "destination": "192.168.2.12",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 8200,
+        "observed_at": "2026-10-26T22:07:18.596+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.064
+      },
+      {
+        "source": "scan20",
+        "source_vlan": 20,
+        "destination": "192.168.2.12",
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "port": 9100,
+        "observed_at": "2026-10-26T22:07:18.646+00:00",
+        "outcome": "connected",
+        "duration_ms": 0.091
+      }
+    ],
+    "errors": [],
+    "finished_at": "2026-10-26T22:07:18.646+00:00",
+    "job_chunks": 1
+  },
+  {
+    "mode": "inventory",
+    "source": {
+      "name": "scan30",
+      "vlan": 30,
+      "interface": "sv30",
+      "switch_interface": "nf30",
+      "address": "192.168.3.254/24",
+      "gateway": "192.168.3.1",
+      "switch": "s2"
+    },
+    "started_at": "2026-10-26T22:07:18.090+00:00",
+    "local": {
+      "addresses": [
+        {
+          "ifindex": 2,
+          "link_index": 3129,
+          "ifname": "sv30",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "mtu": 1500,
+          "qdisc": "noqueue",
+          "operstate": "UP",
+          "group": "default",
+          "txqlen": 1000,
+          "link_type": "ether",
+          "address": "82:23:94:14:34:dd",
+          "broadcast": "ff:ff:ff:ff:ff:ff",
+          "link_netnsid": 0,
+          "addr_info": [
+            {
+              "family": "inet",
+              "local": "192.168.3.254",
+              "prefixlen": 24,
+              "scope": "global",
+              "label": "sv30",
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::8023:94ff:fe14:34dd",
+              "prefixlen": 64,
+              "scope": "link",
+              "tentative": true,
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "dst": "default",
+          "gateway": "192.168.3.1",
+          "dev": "sv30",
+          "flags": []
+        },
+        {
+          "dst": "192.168.3.0/24",
+          "dev": "sv30",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.3.254",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.0/8",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "127.255.255.255",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "192.168.3.254",
+          "dev": "sv30",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "192.168.3.254",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "192.168.3.255",
+          "dev": "sv30",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.3.254",
+          "flags": []
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "sv30",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "local",
+          "dst": "::1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 0,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "multicast",
+          "dst": "ff00::/8",
+          "dev": "sv30",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ],
+      "neighbors": []
+    },
+    "neighbors": [],
+    "observations": [
+      {
+        "source": "scan30",
+        "source_vlan": 30,
+        "destination": "192.168.3.11",
+        "destination_vlan": 30,
+        "protocol": "tcp",
+        "port": 8000,
+        "observed_at": "2026-10-26T22:07:18.092+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.875
+      },
+      {
+        "source": "scan30",
+        "source_vlan": 30,
+        "destination": "192.168.3.11",
+        "destination_vlan": 30,
+        "protocol": "tcp",
+        "port": 8081,
+        "observed_at": "2026-10-26T22:07:18.143+00:00",
+        "outcome": "connected",
+        "duration_ms": 0.096
+      },
+      {
+        "source": "scan30",
+        "source_vlan": 30,
+        "destination": "192.168.3.11",
+        "destination_vlan": 30,
+        "protocol": "tcp",
+        "port": 8200,
+        "observed_at": "2026-10-26T22:07:18.193+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.071
+      },
+      {
+        "source": "scan30",
+        "source_vlan": 30,
+        "destination": "192.168.3.11",
+        "destination_vlan": 30,
+        "protocol": "tcp",
+        "port": 9100,
+        "observed_at": "2026-10-26T22:07:18.244+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.067
+      },
+      {
+        "source": "scan30",
+        "source_vlan": 30,
+        "destination": "192.168.3.10",
+        "destination_vlan": 30,
+        "protocol": "tcp",
+        "port": 8000,
+        "observed_at": "2026-10-26T22:07:18.294+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.42
+      },
+      {
+        "source": "scan30",
+        "source_vlan": 30,
+        "destination": "192.168.3.10",
+        "destination_vlan": 30,
+        "protocol": "tcp",
+        "port": 8081,
+        "observed_at": "2026-10-26T22:07:18.344+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.067
+      },
+      {
+        "source": "scan30",
+        "source_vlan": 30,
+        "destination": "192.168.3.10",
+        "destination_vlan": 30,
+        "protocol": "tcp",
+        "port": 8200,
+        "observed_at": "2026-10-26T22:07:18.394+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.065
+      },
+      {
+        "source": "scan30",
+        "source_vlan": 30,
+        "destination": "192.168.3.10",
+        "destination_vlan": 30,
+        "protocol": "tcp",
+        "port": 9100,
+        "observed_at": "2026-10-26T22:07:18.445+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.065
+      }
+    ],
+    "errors": [],
+    "finished_at": "2026-10-26T22:07:18.445+00:00",
+    "job_chunks": 1
+  },
+  {
+    "mode": "inventory",
+    "source": {
+      "name": "scan40",
+      "vlan": 40,
+      "interface": "sv40",
+      "switch_interface": "nf40",
+      "address": "192.168.4.254/24",
+      "gateway": "192.168.4.1",
+      "switch": "s2"
+    },
+    "started_at": "2026-10-26T22:07:18.092+00:00",
+    "local": {
+      "addresses": [
+        {
+          "ifindex": 2,
+          "link_index": 3130,
+          "ifname": "sv40",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "mtu": 1500,
+          "qdisc": "noqueue",
+          "operstate": "UP",
+          "group": "default",
+          "txqlen": 1000,
+          "link_type": "ether",
+          "address": "ba:e2:7b:71:70:92",
+          "broadcast": "ff:ff:ff:ff:ff:ff",
+          "link_netnsid": 0,
+          "addr_info": [
+            {
+              "family": "inet",
+              "local": "192.168.4.254",
+              "prefixlen": 24,
+              "scope": "global",
+              "label": "sv40",
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            },
+            {
+              "family": "inet6",
+              "local": "fe80::b8e2:7bff:fe71:7092",
+              "prefixlen": 64,
+              "scope": "link",
+              "tentative": true,
+              "valid_life_time": 4294967295,
+              "preferred_life_time": 4294967295
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "dst": "default",
+          "gateway": "192.168.4.1",
+          "dev": "sv40",
+          "flags": []
+        },
+        {
+          "dst": "192.168.4.0/24",
+          "dev": "sv40",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.4.254",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.0/8",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "127.255.255.255",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "192.168.4.254",
+          "dev": "sv40",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "192.168.4.254",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "192.168.4.255",
+          "dev": "sv40",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "192.168.4.254",
+          "flags": []
+        },
+        {
+          "dst": "fe80::/64",
+          "dev": "sv40",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "local",
+          "dst": "::1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 0,
+          "flags": [],
+          "pref": "medium"
+        },
+        {
+          "type": "multicast",
+          "dst": "ff00::/8",
+          "dev": "sv40",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 256,
+          "flags": [],
+          "pref": "medium"
+        }
+      ],
+      "neighbors": []
+    },
+    "neighbors": [],
+    "observations": [
+      {
+        "source": "scan40",
+        "source_vlan": 40,
+        "destination": "192.168.4.10",
+        "destination_vlan": 40,
+        "protocol": "tcp",
+        "port": 8000,
+        "observed_at": "2026-10-26T22:07:18.094+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.741
+      },
+      {
+        "source": "scan40",
+        "source_vlan": 40,
+        "destination": "192.168.4.10",
+        "destination_vlan": 40,
+        "protocol": "tcp",
+        "port": 8081,
+        "observed_at": "2026-10-26T22:07:18.144+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.062
+      },
+      {
+        "source": "scan40",
+        "source_vlan": 40,
+        "destination": "192.168.4.10",
+        "destination_vlan": 40,
+        "protocol": "tcp",
+        "port": 8200,
+        "observed_at": "2026-10-26T22:07:18.195+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.07
+      },
+      {
+        "source": "scan40",
+        "source_vlan": 40,
+        "destination": "192.168.4.10",
+        "destination_vlan": 40,
+        "protocol": "tcp",
+        "port": 9100,
+        "observed_at": "2026-10-26T22:07:18.245+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.065
+      },
+      {
+        "source": "scan40",
+        "source_vlan": 40,
+        "destination": "192.168.4.11",
+        "destination_vlan": 40,
+        "protocol": "tcp",
+        "port": 8000,
+        "observed_at": "2026-10-26T22:07:18.295+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.299
+      },
+      {
+        "source": "scan40",
+        "source_vlan": 40,
+        "destination": "192.168.4.11",
+        "destination_vlan": 40,
+        "protocol": "tcp",
+        "port": 8081,
+        "observed_at": "2026-10-26T22:07:18.345+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.065
+      },
+      {
+        "source": "scan40",
+        "source_vlan": 40,
+        "destination": "192.168.4.11",
+        "destination_vlan": 40,
+        "protocol": "tcp",
+        "port": 8200,
+        "observed_at": "2026-10-26T22:07:18.395+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.062
+      },
+      {
+        "source": "scan40",
+        "source_vlan": 40,
+        "destination": "192.168.4.11",
+        "destination_vlan": 40,
+        "protocol": "tcp",
+        "port": 9100,
+        "observed_at": "2026-10-26T22:07:18.446+00:00",
+        "outcome": "refused",
+        "error": "[Errno 111] Connection refused",
+        "duration_ms": 0.063
+      }
+    ],
+    "errors": [],
+    "finished_at": "2026-10-26T22:07:18.446+00:00",
+    "job_chunks": 1
+  }
+]

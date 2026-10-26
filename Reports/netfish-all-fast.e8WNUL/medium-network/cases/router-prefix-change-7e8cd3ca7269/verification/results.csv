@@ -1,0 +1,13 @@
+source,source_vlan,destination,destination_vlan,protocol,port,expected,outcome,local_service_observed,verdict,category,reason,observed_at,duration_ms,error
+scan10,10,192.168.2.10,20,tcp,8000,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:06:37.346+00:00,0.378,
+scan10,10,192.168.2.11,20,tcp,8200,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:06:37.295+00:00,0.39,
+scan10,10,192.168.2.12,20,tcp,9100,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:06:37.396+00:00,0.393,
+scan10,10,192.168.3.11,30,tcp,8081,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:06:37.244+00:00,1.241,
+scan20,20,192.168.3.11,30,tcp,8081,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:06:37.245+00:00,751.315,timed out
+scan30,30,192.168.2.10,20,tcp,8000,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:06:38.048+00:00,750.892,timed out
+scan30,30,192.168.2.11,20,tcp,8200,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:06:37.247+00:00,751.345,timed out
+scan30,30,192.168.2.12,20,tcp,9100,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:06:38.849+00:00,750.912,timed out
+scan40,40,192.168.2.10,20,tcp,8000,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:06:38.098+00:00,750.9,timed out
+scan40,40,192.168.2.11,20,tcp,8200,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:06:38.047+00:00,0.257,
+scan40,40,192.168.2.12,20,tcp,9100,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:06:38.899+00:00,0.176,
+scan40,40,192.168.3.11,30,tcp,8081,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:06:37.246+00:00,750.83,timed out

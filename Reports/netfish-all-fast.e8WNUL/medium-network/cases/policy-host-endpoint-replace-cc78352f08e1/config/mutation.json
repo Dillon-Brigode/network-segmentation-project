@@ -1,0 +1,23 @@
+{
+  "id": "policy-host-endpoint-replace-cc78352f08e1",
+  "rule": "POLICY_HOST_ENDPOINT_REPLACE",
+  "category": "firewall",
+  "description": "change host policy source from laptop1 to desktop1",
+  "baseline_hash": "c1f1109a13f225b45e7bf0ae7dfb9573fcfadae7522dd9610ef557c01a6bd6e7",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies/0/source",
+      "expect": "laptop1",
+      "value": "desktop1"
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "index": 0,
+    "field": "source",
+    "from": "laptop1",
+    "to": "desktop1"
+  }
+}

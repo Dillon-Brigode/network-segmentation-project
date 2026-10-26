@@ -1,0 +1,7 @@
+source,source_vlan,destination,destination_vlan,protocol,port,expected,outcome,local_service_observed,verdict,category,reason,observed_at,duration_ms,error
+scan10,10,192.168.2.10,20,tcp,8000,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:05:26.847+00:00,0.339,
+scan10,10,192.168.2.11,20,tcp,9100,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:05:26.897+00:00,0.545,
+scan10,10,192.168.3.10,30,tcp,8081,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:05:26.796+00:00,0.99,
+scan20,20,192.168.3.10,30,tcp,8081,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:05:26.796+00:00,751.324,timed out
+scan30,30,192.168.2.10,20,tcp,8000,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:05:26.795+00:00,751.33,timed out
+scan30,30,192.168.2.11,20,tcp,9100,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:05:27.597+00:00,0.266,

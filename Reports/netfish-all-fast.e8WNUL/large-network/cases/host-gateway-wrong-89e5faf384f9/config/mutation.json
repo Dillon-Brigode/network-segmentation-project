@@ -1,0 +1,21 @@
+{
+  "id": "host-gateway-wrong-89e5faf384f9",
+  "rule": "HOST_GATEWAY_WRONG",
+  "category": "layer3",
+  "description": "change client1 default gateway from 192.168.10.1 to 192.168.10.11",
+  "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/nodes/0/default_route",
+      "expect": "via 192.168.10.1",
+      "value": "via 192.168.10.11"
+    }
+  ],
+  "metadata": {
+    "host": "client1",
+    "from_gateway": "192.168.10.1",
+    "to_gateway": "192.168.10.11"
+  }
+}

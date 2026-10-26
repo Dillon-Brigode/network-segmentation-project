@@ -1,0 +1,21 @@
+{
+  "id": "host-prefix-change-0584ab67a6a3",
+  "rule": "HOST_PREFIX_CHANGE",
+  "category": "layer3",
+  "description": "change client1 prefix length from /24 to /23",
+  "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/nodes/0/ip",
+      "expect": "192.168.10.10/24",
+      "value": "192.168.10.10/23"
+    }
+  ],
+  "metadata": {
+    "host": "client1",
+    "from_prefix": 24,
+    "to_prefix": 23
+  }
+}

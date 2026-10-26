@@ -1,0 +1,25 @@
+{
+  "id": "policy-delete-30d2267a2597",
+  "rule": "POLICY_DELETE",
+  "category": "firewall",
+  "description": "delete policies[0]",
+  "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "remove",
+      "path": "/policies/0",
+      "expect": {
+        "source": "client1",
+        "destination": "web1",
+        "protocol": "tcp",
+        "port": 80,
+        "action": "allow"
+      }
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "index": 0
+  }
+}

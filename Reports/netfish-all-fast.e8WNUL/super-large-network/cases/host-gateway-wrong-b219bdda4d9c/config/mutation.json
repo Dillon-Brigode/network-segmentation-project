@@ -1,0 +1,21 @@
+{
+  "id": "host-gateway-wrong-b219bdda4d9c",
+  "rule": "HOST_GATEWAY_WRONG",
+  "category": "layer3",
+  "description": "change h0011001 default gateway from 10.1.1.1 to 10.1.1.11",
+  "baseline_hash": "74f070ad86a82a130f72095299fb66d3eafab39fc2ba5b0e8369a6bd8b0ae816",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/nodes/4/default_route",
+      "expect": "via 10.1.1.1",
+      "value": "via 10.1.1.11"
+    }
+  ],
+  "metadata": {
+    "host": "h0011001",
+    "from_gateway": "10.1.1.1",
+    "to_gateway": "10.1.1.11"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "trunk-to-access-f780ddd67fb9",
+  "rule": "TRUNK_TO_ACCESS",
+  "category": "layer2",
+  "description": "change trunk s1 to router1 into an access port on vlan 10",
+  "baseline_hash": "fabe4853689913a0464990300196ff26e93dbfdd076697823ec27da9171859eb",
+  "operations": [
+    {
+      "file": "links.json",
+      "op": "replace",
+      "path": "/links/8/node2_switch_port",
+      "expect": {
+        "mode": "trunk",
+        "allowed_vlans": [
+          10,
+          20,
+          30
+        ]
+      },
+      "value": {
+        "mode": "access",
+        "vlan": 10
+      }
+    }
+  ],
+  "metadata": {
+    "switch": "s1",
+    "peer": "router1",
+    "vlan": 10
+  }
+}

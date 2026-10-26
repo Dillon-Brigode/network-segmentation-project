@@ -1,0 +1,22 @@
+{
+  "id": "router-prefix-change-e814753a768d",
+  "rule": "ROUTER_PREFIX_CHANGE",
+  "category": "layer3",
+  "description": "change router1 vlan 10 prefix length from /24 to /23",
+  "baseline_hash": "fabe4853689913a0464990300196ff26e93dbfdd076697823ec27da9171859eb",
+  "operations": [
+    {
+      "file": "links.json",
+      "op": "replace",
+      "path": "/links/8/node1_vlan_interfaces/0/ip",
+      "expect": "192.168.1.1/24",
+      "value": "192.168.1.1/23"
+    }
+  ],
+  "metadata": {
+    "router": "router1",
+    "vlan": 10,
+    "from_prefix": 24,
+    "to_prefix": 23
+  }
+}

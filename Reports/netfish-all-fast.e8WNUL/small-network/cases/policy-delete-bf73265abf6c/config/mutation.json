@@ -1,0 +1,24 @@
+{
+  "id": "policy-delete-bf73265abf6c",
+  "rule": "POLICY_DELETE",
+  "category": "firewall",
+  "description": "delete policies[0]",
+  "baseline_hash": "fabe4853689913a0464990300196ff26e93dbfdd076697823ec27da9171859eb",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "remove",
+      "path": "/policies/0",
+      "expect": {
+        "source": "laptop1",
+        "destination": "camera1",
+        "protocol": "icmp",
+        "action": "allow"
+      }
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "index": 0
+  }
+}

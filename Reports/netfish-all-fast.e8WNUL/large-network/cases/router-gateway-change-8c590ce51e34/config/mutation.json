@@ -1,0 +1,22 @@
+{
+  "id": "router-gateway-change-8c590ce51e34",
+  "rule": "ROUTER_GATEWAY_CHANGE",
+  "category": "layer3",
+  "description": "change router1 vlan 10 address from 192.168.10.1 to 192.168.10.2",
+  "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+  "operations": [
+    {
+      "file": "links.json",
+      "op": "replace",
+      "path": "/links/6/node1_vlan_interfaces/0/ip",
+      "expect": "192.168.10.1/24",
+      "value": "192.168.10.2/24"
+    }
+  ],
+  "metadata": {
+    "router": "router1",
+    "vlan": 10,
+    "from_address": "192.168.10.1",
+    "to_address": "192.168.10.2"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "policy-direction-reverse-13f6d48411b2",
+  "rule": "POLICY_DIRECTION_REVERSE",
+  "category": "firewall",
+  "description": "reverse host policy direction from client1->web1 to web1->client1",
+  "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies/0/source",
+      "expect": "client1",
+      "value": "web1"
+    },
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies/0/destination",
+      "expect": "web1",
+      "value": "client1"
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "index": 0
+  }
+}

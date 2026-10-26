@@ -1,0 +1,26 @@
+{
+  "id": "policy-port-list-remove-72afc3ff7e1e",
+  "rule": "POLICY_PORT_LIST_REMOVE",
+  "category": "firewall",
+  "description": "remove port 8000 from vlan_policies[0]",
+  "baseline_hash": "fabe4853689913a0464990300196ff26e93dbfdd076697823ec27da9171859eb",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/vlan_policies/0/ports",
+      "expect": [
+        8000,
+        9100
+      ],
+      "value": [
+        9100
+      ]
+    }
+  ],
+  "metadata": {
+    "collection": "vlan_policies",
+    "index": 0,
+    "port": 8000
+  }
+}

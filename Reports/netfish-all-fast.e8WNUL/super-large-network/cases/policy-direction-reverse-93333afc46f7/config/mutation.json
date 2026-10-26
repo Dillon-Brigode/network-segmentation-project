@@ -1,0 +1,27 @@
+{
+  "id": "policy-direction-reverse-93333afc46f7",
+  "rule": "POLICY_DIRECTION_REVERSE",
+  "category": "firewall",
+  "description": "reverse host policy direction from h0014001->h0012001 to h0012001->h0014001",
+  "baseline_hash": "74f070ad86a82a130f72095299fb66d3eafab39fc2ba5b0e8369a6bd8b0ae816",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies/0/source",
+      "expect": "h0014001",
+      "value": "h0012001"
+    },
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies/0/destination",
+      "expect": "h0012001",
+      "value": "h0014001"
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "index": 0
+  }
+}

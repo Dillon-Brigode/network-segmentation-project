@@ -1,0 +1,139 @@
+{
+  "format_version": 1,
+  "baseline_hash": "fabe4853689913a0464990300196ff26e93dbfdd076697823ec27da9171859eb",
+  "scope": "IPv4 TCP from dedicated per-VLAN observer IPs; named-host exceptions are not covered",
+  "summary": {
+    "expected_reachability": 4,
+    "consistent_with_deny": 2
+  },
+  "records": [
+    {
+      "source": "scan10",
+      "source_vlan": 10,
+      "destination": "192.168.3.10",
+      "destination_vlan": 30,
+      "protocol": "tcp",
+      "port": 8081,
+      "observed_at": "2026-10-26T22:05:39.645+00:00",
+      "outcome": "connected",
+      "duration_ms": 1.144,
+      "expected": "allow",
+      "local_service_observed": true,
+      "verdict": "expected_reachability"
+    },
+    {
+      "source": "scan10",
+      "source_vlan": 10,
+      "destination": "192.168.2.10",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 8000,
+      "observed_at": "2026-10-26T22:05:39.696+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.498,
+      "expected": "allow",
+      "local_service_observed": true,
+      "verdict": "expected_reachability"
+    },
+    {
+      "source": "scan10",
+      "source_vlan": 10,
+      "destination": "192.168.2.11",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 9100,
+      "observed_at": "2026-10-26T22:05:39.747+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.37,
+      "expected": "allow",
+      "local_service_observed": true,
+      "verdict": "expected_reachability"
+    },
+    {
+      "source": "scan20",
+      "source_vlan": 20,
+      "destination": "192.168.3.10",
+      "destination_vlan": 30,
+      "protocol": "tcp",
+      "port": 8081,
+      "observed_at": "2026-10-26T22:05:39.646+00:00",
+      "outcome": "timeout",
+      "error": "timed out",
+      "duration_ms": 751.113,
+      "expected": "deny",
+      "local_service_observed": true,
+      "verdict": "consistent_with_deny"
+    },
+    {
+      "source": "scan30",
+      "source_vlan": 30,
+      "destination": "192.168.2.10",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 8000,
+      "observed_at": "2026-10-26T22:05:39.647+00:00",
+      "outcome": "timeout",
+      "error": "timed out",
+      "duration_ms": 751.325,
+      "expected": "deny",
+      "local_service_observed": true,
+      "verdict": "consistent_with_deny"
+    },
+    {
+      "source": "scan30",
+      "source_vlan": 30,
+      "destination": "192.168.2.11",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 9100,
+      "observed_at": "2026-10-26T22:05:40.448+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.234,
+      "expected": "allow",
+      "local_service_observed": true,
+      "verdict": "expected_reachability"
+    }
+  ],
+  "inventory_neighbors": [],
+  "inventory_services": [
+    {
+      "source": "scan20",
+      "source_vlan": 20,
+      "destination": "192.168.2.10",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 8000,
+      "observed_at": "2026-10-26T22:05:39.222+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.81
+    },
+    {
+      "source": "scan20",
+      "source_vlan": 20,
+      "destination": "192.168.2.11",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 9100,
+      "observed_at": "2026-10-26T22:05:39.473+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.097
+    },
+    {
+      "source": "scan30",
+      "source_vlan": 30,
+      "destination": "192.168.3.10",
+      "destination_vlan": 30,
+      "protocol": "tcp",
+      "port": 8081,
+      "observed_at": "2026-10-26T22:05:39.273+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.095
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Consistent with deny describes an observation; it does not attribute failure to a firewall.",
+    "Local health checks precede segmentation and are not continuous.",
+    "Observer identities do not test named endpoint exceptions or application behavior."
+  ]
+}

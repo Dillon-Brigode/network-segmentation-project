@@ -1,0 +1,20 @@
+{
+  "id": "policy-protocol-swap-3da359927e62",
+  "rule": "POLICY_PROTOCOL_SWAP",
+  "category": "firewall",
+  "description": "change policies[0] protocol from icmp to any",
+  "baseline_hash": "fabe4853689913a0464990300196ff26e93dbfdd076697823ec27da9171859eb",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies/0/protocol",
+      "expect": "icmp",
+      "value": "any"
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "index": 0
+  }
+}

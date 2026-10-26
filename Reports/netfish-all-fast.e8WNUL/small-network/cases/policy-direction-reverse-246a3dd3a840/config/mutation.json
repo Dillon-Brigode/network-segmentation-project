@@ -1,0 +1,27 @@
+{
+  "id": "policy-direction-reverse-246a3dd3a840",
+  "rule": "POLICY_DIRECTION_REVERSE",
+  "category": "firewall",
+  "description": "reverse host policy direction from laptop1->camera1 to camera1->laptop1",
+  "baseline_hash": "fabe4853689913a0464990300196ff26e93dbfdd076697823ec27da9171859eb",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies/0/source",
+      "expect": "laptop1",
+      "value": "camera1"
+    },
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies/0/destination",
+      "expect": "camera1",
+      "value": "laptop1"
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "index": 0
+  }
+}

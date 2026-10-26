@@ -1,0 +1,13 @@
+source,source_vlan,destination,destination_vlan,protocol,port,expected,outcome,local_service_observed,verdict,category,reason,observed_at,duration_ms,error
+scan10,10,192.168.2.10,20,tcp,8000,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:07:18.768+00:00,0.108,
+scan10,10,192.168.2.11,20,tcp,8200,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:07:18.718+00:00,0.117,
+scan10,10,192.168.2.12,20,tcp,9100,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:07:18.818+00:00,0.103,
+scan10,10,192.168.3.11,30,tcp,8081,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:07:18.666+00:00,1.175,
+scan20,20,192.168.3.11,30,tcp,8081,deny,connected,True,unexpected_reachability,security_violation,A new TCP connection succeeded despite a deny expectation.,2026-10-26T22:07:18.668+00:00,0.794,
+scan30,30,192.168.2.10,20,tcp,8000,deny,connected,True,unexpected_reachability,security_violation,A new TCP connection succeeded despite a deny expectation.,2026-10-26T22:07:18.721+00:00,0.329,
+scan30,30,192.168.2.11,20,tcp,8200,deny,connected,True,unexpected_reachability,security_violation,A new TCP connection succeeded despite a deny expectation.,2026-10-26T22:07:18.670+00:00,1.001,
+scan30,30,192.168.2.12,20,tcp,9100,deny,connected,True,unexpected_reachability,security_violation,A new TCP connection succeeded despite a deny expectation.,2026-10-26T22:07:18.771+00:00,0.365,
+scan40,40,192.168.2.10,20,tcp,8000,deny,connected,True,unexpected_reachability,security_violation,A new TCP connection succeeded despite a deny expectation.,2026-10-26T22:07:18.770+00:00,0.103,
+scan40,40,192.168.2.11,20,tcp,8200,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:07:18.720+00:00,0.108,
+scan40,40,192.168.2.12,20,tcp,9100,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:07:18.820+00:00,0.108,
+scan40,40,192.168.3.11,30,tcp,8081,deny,connected,True,unexpected_reachability,security_violation,A new TCP connection succeeded despite a deny expectation.,2026-10-26T22:07:18.669+00:00,0.844,

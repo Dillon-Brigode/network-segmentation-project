@@ -1,0 +1,23 @@
+{
+  "id": "policy-host-endpoint-replace-9d656095880d",
+  "rule": "POLICY_HOST_ENDPOINT_REPLACE",
+  "category": "firewall",
+  "description": "change host policy source from client1 to client2",
+  "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies/0/source",
+      "expect": "client1",
+      "value": "client2"
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "index": 0,
+    "field": "source",
+    "from": "client1",
+    "to": "client2"
+  }
+}

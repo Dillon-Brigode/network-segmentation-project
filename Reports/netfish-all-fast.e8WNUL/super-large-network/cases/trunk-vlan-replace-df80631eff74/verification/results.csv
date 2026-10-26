@@ -1,0 +1,491 @@
+source,source_vlan,destination,destination_vlan,protocol,port,expected,outcome,local_service_observed,verdict,category,reason,observed_at,duration_ms,error
+scan101,101,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:17.217+00:00,751.317,timed out
+scan101,101,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:18.019+00:00,750.998,timed out
+scan101,101,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:18.820+00:00,751.012,timed out
+scan101,101,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:19.621+00:00,750.917,timed out
+scan101,101,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:20.422+00:00,750.963,timed out
+scan101,101,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:21.223+00:00,751.061,timed out
+scan101,101,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:22.024+00:00,751.025,timed out
+scan101,101,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:22.825+00:00,751.027,timed out
+scan101,101,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:23.627+00:00,750.958,timed out
+scan101,101,10.10.2.10,102,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:24.428+00:00,0.386,
+scan102,102,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:17.270+00:00,751.02,timed out
+scan102,102,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:18.071+00:00,751.022,timed out
+scan102,102,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:18.872+00:00,750.996,timed out
+scan102,102,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:19.673+00:00,750.909,timed out
+scan102,102,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:20.474+00:00,750.904,timed out
+scan102,102,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:21.276+00:00,751.036,timed out
+scan102,102,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:22.077+00:00,750.958,timed out
+scan102,102,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:22.878+00:00,751.04,timed out
+scan102,102,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:23.679+00:00,750.959,timed out
+scan103,103,10.1.2.10,12,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:18.996+00:00,3.685,
+scan103,103,10.2.2.10,22,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:19.050+00:00,0.197,
+scan103,103,10.3.2.10,32,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:19.100+00:00,0.18,
+scan103,103,10.4.2.10,42,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:19.151+00:00,0.167,
+scan103,103,10.5.2.10,52,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:19.201+00:00,0.165,
+scan103,103,10.6.2.10,62,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:19.251+00:00,0.162,
+scan103,103,10.7.2.10,72,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:19.301+00:00,0.149,
+scan103,103,10.8.2.10,82,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:19.352+00:00,0.142,
+scan103,103,10.9.2.10,92,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:19.402+00:00,0.135,
+scan103,103,10.10.2.10,102,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:19.452+00:00,0.138,
+scan104,104,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:19.474+00:00,751.309,timed out
+scan104,104,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:20.276+00:00,750.914,timed out
+scan104,104,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:21.077+00:00,750.992,timed out
+scan104,104,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:21.878+00:00,751.051,timed out
+scan104,104,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:22.679+00:00,750.979,timed out
+scan104,104,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:23.480+00:00,750.932,timed out
+scan104,104,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:24.281+00:00,750.992,timed out
+scan104,104,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:25.082+00:00,750.99,timed out
+scan104,104,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:25.883+00:00,751.019,timed out
+scan104,104,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:26.685+00:00,751.008,timed out
+scan105,105,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:19.483+00:00,751.341,timed out
+scan105,105,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:20.284+00:00,750.958,timed out
+scan105,105,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:21.085+00:00,750.964,timed out
+scan105,105,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:21.887+00:00,750.551,timed out
+scan105,105,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:22.687+00:00,750.921,timed out
+scan105,105,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:23.488+00:00,750.928,timed out
+scan105,105,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:24.289+00:00,750.916,timed out
+scan105,105,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:25.090+00:00,750.984,timed out
+scan105,105,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:25.891+00:00,750.928,timed out
+scan105,105,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:26.692+00:00,750.92,timed out
+scan11,11,10.1.2.10,12,tcp,8080,allow,timeout,True,unexpected_unreachability,availability_violation,The connection failed although a local control reached the service.,2026-10-26T22:22:46.068+00:00,751.419,timed out
+scan11,11,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:46.869+00:00,750.932,timed out
+scan11,11,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:47.670+00:00,750.598,timed out
+scan11,11,10.4.2.10,42,tcp,8080,deny,network_unreachable,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:48.471+00:00,661.958,[Errno 113] No route to host
+scan11,11,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:49.183+00:00,751.01,timed out
+scan11,11,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:49.984+00:00,750.924,timed out
+scan11,11,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:50.785+00:00,750.959,timed out
+scan11,11,10.8.2.10,82,tcp,8080,deny,network_unreachable,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:51.587+00:00,650.645,[Errno 113] No route to host
+scan11,11,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:52.287+00:00,750.97,timed out
+scan11,11,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:53.088+00:00,750.918,timed out
+scan12,12,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:46.074+00:00,751.459,timed out
+scan12,12,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:46.876+00:00,751.007,timed out
+scan12,12,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:47.677+00:00,750.954,timed out
+scan12,12,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:48.478+00:00,750.961,timed out
+scan12,12,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:49.279+00:00,750.947,timed out
+scan12,12,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:50.080+00:00,750.953,timed out
+scan12,12,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:50.881+00:00,750.954,timed out
+scan12,12,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:51.682+00:00,750.747,timed out
+scan12,12,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:52.483+00:00,750.971,timed out
+scan13,13,10.1.2.10,12,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.066+00:00,1.709,
+scan13,13,10.2.2.10,22,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.118+00:00,1.123,
+scan13,13,10.3.2.10,32,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.169+00:00,1.489,
+scan13,13,10.4.2.10,42,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.221+00:00,1.101,
+scan13,13,10.5.2.10,52,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.272+00:00,3.221,
+scan13,13,10.6.2.10,62,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.325+00:00,1.13,
+scan13,13,10.7.2.10,72,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.376+00:00,3.15,
+scan13,13,10.8.2.10,82,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.430+00:00,1.071,
+scan13,13,10.9.2.10,92,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.481+00:00,3.432,
+scan13,13,10.10.2.10,102,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.534+00:00,1.315,
+scan14,14,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:46.072+00:00,751.373,timed out
+scan14,14,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:46.873+00:00,751.156,timed out
+scan14,14,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:47.674+00:00,750.684,timed out
+scan14,14,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:48.475+00:00,751.199,timed out
+scan14,14,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:49.277+00:00,751.077,timed out
+scan14,14,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:50.078+00:00,751.187,timed out
+scan14,14,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:50.879+00:00,751.182,timed out
+scan14,14,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:51.680+00:00,751.179,timed out
+scan14,14,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:52.482+00:00,751.166,timed out
+scan14,14,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:53.283+00:00,751.001,timed out
+scan15,15,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:46.078+00:00,751.31,timed out
+scan15,15,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:46.879+00:00,750.947,timed out
+scan15,15,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:47.680+00:00,750.943,timed out
+scan15,15,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:48.481+00:00,750.946,timed out
+scan15,15,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:49.282+00:00,750.943,timed out
+scan15,15,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:50.083+00:00,750.938,timed out
+scan15,15,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:50.884+00:00,750.975,timed out
+scan15,15,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:51.685+00:00,750.962,timed out
+scan15,15,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:52.486+00:00,750.828,timed out
+scan15,15,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:53.287+00:00,750.957,timed out
+scan21,21,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:46.075+00:00,751.33,timed out
+scan21,21,10.2.2.10,22,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.877+00:00,0.485,
+scan21,21,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:46.927+00:00,751.111,timed out
+scan21,21,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:47.729+00:00,750.999,timed out
+scan21,21,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:48.530+00:00,751.021,timed out
+scan21,21,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:49.331+00:00,750.938,timed out
+scan21,21,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:50.132+00:00,750.953,timed out
+scan21,21,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:50.933+00:00,751.198,timed out
+scan21,21,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:51.734+00:00,751.058,timed out
+scan21,21,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:52.535+00:00,750.951,timed out
+scan22,22,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:46.074+00:00,751.318,timed out
+scan22,22,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:46.875+00:00,750.965,timed out
+scan22,22,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:47.676+00:00,750.981,timed out
+scan22,22,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:48.477+00:00,750.934,timed out
+scan22,22,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:49.278+00:00,750.884,timed out
+scan22,22,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:50.079+00:00,750.953,timed out
+scan22,22,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:50.880+00:00,750.947,timed out
+scan22,22,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:51.681+00:00,750.962,timed out
+scan22,22,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:52.482+00:00,750.736,timed out
+scan23,23,10.1.2.10,12,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.079+00:00,1.481,
+scan23,23,10.2.2.10,22,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.130+00:00,0.331,
+scan23,23,10.3.2.10,32,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.181+00:00,0.273,
+scan23,23,10.4.2.10,42,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.231+00:00,0.27,
+scan23,23,10.5.2.10,52,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.281+00:00,0.274,
+scan23,23,10.6.2.10,62,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.332+00:00,0.259,
+scan23,23,10.7.2.10,72,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.382+00:00,0.258,
+scan23,23,10.8.2.10,82,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.433+00:00,0.238,
+scan23,23,10.9.2.10,92,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.483+00:00,1.605,
+scan23,23,10.10.2.10,102,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:46.535+00:00,1.103,
+scan24,24,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:46.558+00:00,750.889,timed out
+scan24,24,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:47.359+00:00,751.144,timed out
+scan24,24,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:48.161+00:00,751.139,timed out
+scan24,24,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:48.962+00:00,751.15,timed out
+scan24,24,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:49.763+00:00,751.111,timed out
+scan24,24,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:50.564+00:00,751.052,timed out
+scan24,24,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:51.365+00:00,751.133,timed out
+scan24,24,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:52.167+00:00,751.146,timed out
+scan24,24,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:52.968+00:00,751.142,timed out
+scan24,24,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:53.769+00:00,751.019,timed out
+scan25,25,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:46.559+00:00,750.794,timed out
+scan25,25,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:47.360+00:00,750.997,timed out
+scan25,25,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:48.161+00:00,750.944,timed out
+scan25,25,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:48.962+00:00,750.983,timed out
+scan25,25,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:49.764+00:00,750.957,timed out
+scan25,25,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:50.565+00:00,750.963,timed out
+scan25,25,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:51.366+00:00,750.989,timed out
+scan25,25,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:52.167+00:00,751.067,timed out
+scan25,25,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:52.968+00:00,751.103,timed out
+scan25,25,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:53.769+00:00,751.044,timed out
+scan31,31,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:53.256+00:00,751.346,timed out
+scan31,31,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:54.057+00:00,751.12,timed out
+scan31,31,10.3.2.10,32,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:54.859+00:00,2.597,
+scan31,31,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:54.911+00:00,750.996,timed out
+scan31,31,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:55.712+00:00,750.987,timed out
+scan31,31,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:56.514+00:00,751.034,timed out
+scan31,31,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:57.315+00:00,750.339,timed out
+scan31,31,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:58.115+00:00,751.065,timed out
+scan31,31,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:58.916+00:00,751.085,timed out
+scan31,31,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:59.718+00:00,750.936,timed out
+scan32,32,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:53.258+00:00,751.377,timed out
+scan32,32,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:54.060+00:00,750.996,timed out
+scan32,32,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:54.861+00:00,750.939,timed out
+scan32,32,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:55.662+00:00,750.94,timed out
+scan32,32,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:56.463+00:00,751.063,timed out
+scan32,32,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:57.264+00:00,751.262,timed out
+scan32,32,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:58.066+00:00,751.146,timed out
+scan32,32,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:58.867+00:00,751.073,timed out
+scan32,32,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:59.668+00:00,750.953,timed out
+scan33,33,10.1.2.10,12,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:53.308+00:00,3.574,
+scan33,33,10.2.2.10,22,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:53.362+00:00,0.336,
+scan33,33,10.3.2.10,32,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:53.412+00:00,0.263,
+scan33,33,10.4.2.10,42,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:53.462+00:00,0.245,
+scan33,33,10.5.2.10,52,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:53.513+00:00,0.228,
+scan33,33,10.6.2.10,62,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:53.563+00:00,0.223,
+scan33,33,10.7.2.10,72,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:53.613+00:00,0.249,
+scan33,33,10.8.2.10,82,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:53.664+00:00,0.21,
+scan33,33,10.9.2.10,92,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:53.714+00:00,0.222,
+scan33,33,10.10.2.10,102,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:53.764+00:00,0.204,
+scan34,34,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:53.788+00:00,751.334,timed out
+scan34,34,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:54.589+00:00,750.937,timed out
+scan34,34,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:55.390+00:00,750.833,timed out
+scan34,34,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:56.191+00:00,751.118,timed out
+scan34,34,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:56.993+00:00,751.085,timed out
+scan34,34,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:57.794+00:00,751.107,timed out
+scan34,34,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:58.595+00:00,750.969,timed out
+scan34,34,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:59.396+00:00,750.952,timed out
+scan34,34,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:00.197+00:00,751.01,timed out
+scan34,34,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:00.998+00:00,751.15,timed out
+scan35,35,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:53.862+00:00,751.35,timed out
+scan35,35,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:54.664+00:00,750.965,timed out
+scan35,35,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:55.465+00:00,751.03,timed out
+scan35,35,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:56.266+00:00,750.898,timed out
+scan35,35,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:57.067+00:00,751.119,timed out
+scan35,35,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:57.868+00:00,751.107,timed out
+scan35,35,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:58.670+00:00,750.977,timed out
+scan35,35,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:59.471+00:00,750.333,timed out
+scan35,35,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:00.271+00:00,750.946,timed out
+scan35,35,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:01.072+00:00,751.093,timed out
+scan41,41,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:54.057+00:00,751.371,timed out
+scan41,41,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:54.858+00:00,750.992,timed out
+scan41,41,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:55.659+00:00,750.953,timed out
+scan41,41,10.4.2.10,42,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:56.460+00:00,3.001,
+scan41,41,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:56.514+00:00,751.029,timed out
+scan41,41,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:57.315+00:00,750.406,timed out
+scan41,41,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:58.115+00:00,751.015,timed out
+scan41,41,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:58.916+00:00,751.083,timed out
+scan41,41,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:59.718+00:00,750.983,timed out
+scan41,41,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:00.519+00:00,750.465,timed out
+scan42,42,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:54.061+00:00,751.379,timed out
+scan42,42,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:54.862+00:00,750.933,timed out
+scan42,42,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:55.663+00:00,750.957,timed out
+scan42,42,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:56.465+00:00,750.937,timed out
+scan42,42,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:57.266+00:00,750.998,timed out
+scan42,42,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:58.067+00:00,750.204,timed out
+scan42,42,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:58.867+00:00,751.02,timed out
+scan42,42,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:59.668+00:00,750.992,timed out
+scan42,42,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:00.469+00:00,750.987,timed out
+scan43,43,10.1.2.10,12,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:54.545+00:00,3.38,
+scan43,43,10.2.2.10,22,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:54.599+00:00,0.227,
+scan43,43,10.3.2.10,32,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:54.649+00:00,0.217,
+scan43,43,10.4.2.10,42,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:54.700+00:00,0.217,
+scan43,43,10.5.2.10,52,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:54.750+00:00,0.256,
+scan43,43,10.6.2.10,62,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:54.800+00:00,0.233,
+scan43,43,10.7.2.10,72,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:54.851+00:00,0.433,
+scan43,43,10.8.2.10,82,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:54.901+00:00,0.41,
+scan43,43,10.9.2.10,92,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:54.952+00:00,0.229,
+scan43,43,10.10.2.10,102,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:22:55.002+00:00,0.273,
+scan44,44,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:54.547+00:00,751.311,timed out
+scan44,44,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:55.348+00:00,751.034,timed out
+scan44,44,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:56.149+00:00,751.107,timed out
+scan44,44,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:56.951+00:00,750.528,timed out
+scan44,44,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:57.751+00:00,751.122,timed out
+scan44,44,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:58.552+00:00,751.066,timed out
+scan44,44,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:59.354+00:00,751.069,timed out
+scan44,44,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:00.155+00:00,750.762,timed out
+scan44,44,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:00.956+00:00,751.133,timed out
+scan44,44,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:01.757+00:00,751.023,timed out
+scan45,45,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:55.025+00:00,751.341,timed out
+scan45,45,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:55.827+00:00,751.04,timed out
+scan45,45,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:56.628+00:00,751.069,timed out
+scan45,45,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:57.429+00:00,751.119,timed out
+scan45,45,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:58.230+00:00,751.111,timed out
+scan45,45,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:59.032+00:00,751.085,timed out
+scan45,45,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:22:59.833+00:00,750.921,timed out
+scan45,45,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:00.634+00:00,750.933,timed out
+scan45,45,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:01.435+00:00,751.016,timed out
+scan45,45,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:02.236+00:00,751.104,timed out
+scan51,51,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:00.442+00:00,750.84,timed out
+scan51,51,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:01.243+00:00,751.092,timed out
+scan51,51,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:02.044+00:00,751.109,timed out
+scan51,51,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:02.846+00:00,750.96,timed out
+scan51,51,10.5.2.10,52,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:03.647+00:00,2.457,
+scan51,51,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:03.699+00:00,750.971,timed out
+scan51,51,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:04.500+00:00,750.951,timed out
+scan51,51,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:05.301+00:00,750.928,timed out
+scan51,51,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:06.102+00:00,750.941,timed out
+scan51,51,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:06.904+00:00,751.0,timed out
+scan52,52,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:00.492+00:00,751.328,timed out
+scan52,52,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:01.293+00:00,751.072,timed out
+scan52,52,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:02.094+00:00,750.637,timed out
+scan52,52,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:02.895+00:00,750.995,timed out
+scan52,52,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:03.696+00:00,751.042,timed out
+scan52,52,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:04.497+00:00,751.015,timed out
+scan52,52,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:05.299+00:00,750.465,timed out
+scan52,52,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:06.099+00:00,751.083,timed out
+scan52,52,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:06.900+00:00,751.136,timed out
+scan53,53,10.1.2.10,12,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:01.244+00:00,1.659,
+scan53,53,10.2.2.10,22,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:01.296+00:00,0.31,
+scan53,53,10.3.2.10,32,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:01.347+00:00,0.346,
+scan53,53,10.4.2.10,42,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:01.397+00:00,0.457,
+scan53,53,10.5.2.10,52,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:01.448+00:00,0.251,
+scan53,53,10.6.2.10,62,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:01.498+00:00,0.266,
+scan53,53,10.7.2.10,72,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:01.548+00:00,0.265,
+scan53,53,10.8.2.10,82,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:01.599+00:00,0.274,
+scan53,53,10.9.2.10,92,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:01.649+00:00,0.207,
+scan53,53,10.10.2.10,102,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:01.699+00:00,0.219,
+scan54,54,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:01.293+00:00,751.321,timed out
+scan54,54,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:02.095+00:00,750.273,timed out
+scan54,54,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:02.895+00:00,750.968,timed out
+scan54,54,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:03.696+00:00,751.026,timed out
+scan54,54,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:04.498+00:00,751.012,timed out
+scan54,54,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:05.299+00:00,751.045,timed out
+scan54,54,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:06.100+00:00,750.952,timed out
+scan54,54,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:06.901+00:00,750.98,timed out
+scan54,54,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:07.702+00:00,750.985,timed out
+scan54,54,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:08.503+00:00,750.962,timed out
+scan55,55,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:01.724+00:00,751.328,timed out
+scan55,55,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:02.525+00:00,751.069,timed out
+scan55,55,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:03.327+00:00,751.067,timed out
+scan55,55,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:04.128+00:00,751.083,timed out
+scan55,55,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:04.929+00:00,751.119,timed out
+scan55,55,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:05.730+00:00,750.917,timed out
+scan55,55,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:06.531+00:00,751.07,timed out
+scan55,55,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:07.332+00:00,751.108,timed out
+scan55,55,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:08.134+00:00,751.126,timed out
+scan55,55,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:08.935+00:00,751.104,timed out
+scan61,61,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:01.773+00:00,751.334,timed out
+scan61,61,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:02.575+00:00,750.529,timed out
+scan61,61,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:03.375+00:00,751.068,timed out
+scan61,61,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:04.176+00:00,750.982,timed out
+scan61,61,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:04.977+00:00,750.987,timed out
+scan61,61,10.6.2.10,62,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:05.779+00:00,0.507,
+scan61,61,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:05.829+00:00,750.94,timed out
+scan61,61,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:06.630+00:00,750.94,timed out
+scan61,61,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:07.431+00:00,751.146,timed out
+scan61,61,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:08.233+00:00,751.065,timed out
+scan62,62,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:01.847+00:00,751.313,timed out
+scan62,62,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:02.648+00:00,750.933,timed out
+scan62,62,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:03.450+00:00,750.972,timed out
+scan62,62,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:04.251+00:00,751.041,timed out
+scan62,62,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:05.052+00:00,750.992,timed out
+scan62,62,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:05.853+00:00,751.031,timed out
+scan62,62,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:06.654+00:00,750.977,timed out
+scan62,62,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:07.455+00:00,751.066,timed out
+scan62,62,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:08.256+00:00,751.034,timed out
+scan63,63,10.1.2.10,12,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:02.532+00:00,3.452,
+scan63,63,10.2.2.10,22,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:02.586+00:00,0.202,
+scan63,63,10.3.2.10,32,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:02.636+00:00,0.228,
+scan63,63,10.4.2.10,42,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:02.687+00:00,0.23,
+scan63,63,10.5.2.10,52,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:02.737+00:00,0.378,
+scan63,63,10.6.2.10,62,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:02.787+00:00,0.265,
+scan63,63,10.7.2.10,72,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:02.838+00:00,0.256,
+scan63,63,10.8.2.10,82,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:02.888+00:00,0.385,
+scan63,63,10.9.2.10,92,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:02.939+00:00,0.331,
+scan63,63,10.10.2.10,102,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:02.989+00:00,0.281,
+scan64,64,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:03.012+00:00,751.332,timed out
+scan64,64,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:03.814+00:00,751.005,timed out
+scan64,64,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:04.615+00:00,750.997,timed out
+scan64,64,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:05.416+00:00,750.997,timed out
+scan64,64,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:06.217+00:00,751.09,timed out
+scan64,64,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:07.018+00:00,751.051,timed out
+scan64,64,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:07.819+00:00,751.031,timed out
+scan64,64,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:08.620+00:00,750.935,timed out
+scan64,64,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:09.421+00:00,750.947,timed out
+scan64,64,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:10.223+00:00,750.929,timed out
+scan65,65,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:03.018+00:00,751.344,timed out
+scan65,65,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:03.819+00:00,750.977,timed out
+scan65,65,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:04.620+00:00,750.94,timed out
+scan65,65,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:05.421+00:00,750.925,timed out
+scan65,65,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:06.222+00:00,750.962,timed out
+scan65,65,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:07.023+00:00,750.971,timed out
+scan65,65,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:07.824+00:00,750.996,timed out
+scan65,65,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:08.626+00:00,750.98,timed out
+scan65,65,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:09.427+00:00,750.922,timed out
+scan65,65,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:10.228+00:00,751.007,timed out
+scan71,71,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:07.677+00:00,751.396,timed out
+scan71,71,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:08.478+00:00,751.051,timed out
+scan71,71,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:09.280+00:00,750.999,timed out
+scan71,71,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:10.081+00:00,751.052,timed out
+scan71,71,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:10.882+00:00,751.056,timed out
+scan71,71,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:11.683+00:00,751.042,timed out
+scan71,71,10.7.2.10,72,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:12.484+00:00,2.643,
+scan71,71,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:12.537+00:00,750.944,timed out
+scan71,71,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:13.338+00:00,750.965,timed out
+scan71,71,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:14.139+00:00,751.005,timed out
+scan72,72,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:07.682+00:00,751.337,timed out
+scan72,72,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:08.484+00:00,750.924,timed out
+scan72,72,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:09.285+00:00,751.007,timed out
+scan72,72,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:10.086+00:00,750.924,timed out
+scan72,72,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:10.887+00:00,750.972,timed out
+scan72,72,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:11.688+00:00,750.936,timed out
+scan72,72,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:12.489+00:00,750.948,timed out
+scan72,72,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:13.290+00:00,750.947,timed out
+scan72,72,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:14.091+00:00,750.996,timed out
+scan73,73,10.1.2.10,12,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:09.010+00:00,3.587,
+scan73,73,10.2.2.10,22,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:09.064+00:00,0.259,
+scan73,73,10.3.2.10,32,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:09.114+00:00,0.197,
+scan73,73,10.4.2.10,42,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:09.165+00:00,0.361,
+scan73,73,10.5.2.10,52,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:09.215+00:00,0.187,
+scan73,73,10.6.2.10,62,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:09.265+00:00,0.218,
+scan73,73,10.7.2.10,72,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:09.316+00:00,0.177,
+scan73,73,10.8.2.10,82,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:09.366+00:00,0.172,
+scan73,73,10.9.2.10,92,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:09.416+00:00,0.189,
+scan73,73,10.10.2.10,102,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:09.467+00:00,0.193,
+scan74,74,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:09.033+00:00,751.341,timed out
+scan74,74,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:09.834+00:00,751.051,timed out
+scan74,74,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:10.635+00:00,751.019,timed out
+scan74,74,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:11.437+00:00,750.991,timed out
+scan74,74,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:12.238+00:00,751.059,timed out
+scan74,74,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:13.039+00:00,751.036,timed out
+scan74,74,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:13.840+00:00,750.972,timed out
+scan74,74,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:14.641+00:00,751.045,timed out
+scan74,74,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:15.442+00:00,750.937,timed out
+scan74,74,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:16.243+00:00,751.027,timed out
+scan75,75,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:09.280+00:00,751.331,timed out
+scan75,75,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:10.082+00:00,750.946,timed out
+scan75,75,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:10.883+00:00,750.294,timed out
+scan75,75,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:11.683+00:00,751.001,timed out
+scan75,75,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:12.484+00:00,751.04,timed out
+scan75,75,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:13.286+00:00,751.091,timed out
+scan75,75,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:14.087+00:00,751.025,timed out
+scan75,75,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:14.888+00:00,750.997,timed out
+scan75,75,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:15.689+00:00,751.047,timed out
+scan75,75,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:16.490+00:00,750.997,timed out
+scan81,81,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:09.493+00:00,751.395,timed out
+scan81,81,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:10.294+00:00,750.962,timed out
+scan81,81,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:11.095+00:00,751.004,timed out
+scan81,81,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:11.896+00:00,751.075,timed out
+scan81,81,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:12.698+00:00,751.045,timed out
+scan81,81,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:13.499+00:00,750.967,timed out
+scan81,81,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:14.300+00:00,750.955,timed out
+scan81,81,10.8.2.10,82,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:15.101+00:00,2.499,
+scan81,81,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:15.153+00:00,750.95,timed out
+scan81,81,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:15.954+00:00,751.033,timed out
+scan82,82,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:09.712+00:00,751.335,timed out
+scan82,82,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:10.513+00:00,751.035,timed out
+scan82,82,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:11.314+00:00,750.949,timed out
+scan82,82,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:12.116+00:00,751.04,timed out
+scan82,82,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:12.917+00:00,751.044,timed out
+scan82,82,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:13.718+00:00,751.054,timed out
+scan82,82,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:14.519+00:00,750.986,timed out
+scan82,82,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:15.320+00:00,750.937,timed out
+scan82,82,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:16.121+00:00,751.022,timed out
+scan83,83,10.1.2.10,12,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:11.000+00:00,3.715,
+scan83,83,10.2.2.10,22,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:11.054+00:00,0.336,
+scan83,83,10.3.2.10,32,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:11.104+00:00,0.261,
+scan83,83,10.4.2.10,42,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:11.155+00:00,0.322,
+scan83,83,10.5.2.10,52,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:11.205+00:00,0.264,
+scan83,83,10.6.2.10,62,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:11.256+00:00,0.277,
+scan83,83,10.7.2.10,72,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:11.306+00:00,0.243,
+scan83,83,10.8.2.10,82,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:11.356+00:00,0.229,
+scan83,83,10.9.2.10,92,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:11.407+00:00,0.222,
+scan83,83,10.10.2.10,102,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:11.457+00:00,0.185,
+scan84,84,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:11.007+00:00,751.304,timed out
+scan84,84,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:11.808+00:00,750.984,timed out
+scan84,84,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:12.609+00:00,751.017,timed out
+scan84,84,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:13.410+00:00,750.948,timed out
+scan84,84,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:14.211+00:00,750.916,timed out
+scan84,84,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:15.013+00:00,751.004,timed out
+scan84,84,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:15.814+00:00,750.93,timed out
+scan84,84,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:16.615+00:00,751.009,timed out
+scan84,84,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:17.416+00:00,751.063,timed out
+scan84,84,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:18.217+00:00,751.035,timed out
+scan85,85,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:11.484+00:00,751.345,timed out
+scan85,85,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:12.285+00:00,751.015,timed out
+scan85,85,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:13.087+00:00,751.01,timed out
+scan85,85,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:13.888+00:00,751.055,timed out
+scan85,85,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:14.689+00:00,751.016,timed out
+scan85,85,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:15.490+00:00,750.93,timed out
+scan85,85,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:16.291+00:00,751.038,timed out
+scan85,85,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:17.092+00:00,750.99,timed out
+scan85,85,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:17.893+00:00,751.026,timed out
+scan85,85,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:18.694+00:00,750.974,timed out
+scan91,91,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:14.870+00:00,751.359,timed out
+scan91,91,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:15.671+00:00,751.012,timed out
+scan91,91,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:16.472+00:00,751.013,timed out
+scan91,91,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:17.273+00:00,750.957,timed out
+scan91,91,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:18.074+00:00,750.956,timed out
+scan91,91,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:18.876+00:00,751.013,timed out
+scan91,91,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:19.677+00:00,750.917,timed out
+scan91,91,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:20.478+00:00,750.923,timed out
+scan91,91,10.9.2.10,92,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:21.279+00:00,2.499,
+scan91,91,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:21.331+00:00,750.917,timed out
+scan92,92,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:14.917+00:00,751.326,timed out
+scan92,92,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:15.719+00:00,750.398,timed out
+scan92,92,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:16.519+00:00,750.953,timed out
+scan92,92,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:17.320+00:00,751.003,timed out
+scan92,92,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:18.121+00:00,751.012,timed out
+scan92,92,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:18.923+00:00,750.975,timed out
+scan92,92,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:19.724+00:00,750.901,timed out
+scan92,92,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:20.525+00:00,750.915,timed out
+scan92,92,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:21.326+00:00,750.957,timed out
+scan93,93,10.1.2.10,12,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:16.733+00:00,3.555,
+scan93,93,10.2.2.10,22,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:16.787+00:00,0.208,
+scan93,93,10.3.2.10,32,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:16.837+00:00,0.194,
+scan93,93,10.4.2.10,42,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:16.887+00:00,0.386,
+scan93,93,10.5.2.10,52,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:16.938+00:00,0.278,
+scan93,93,10.6.2.10,62,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:16.988+00:00,0.172,
+scan93,93,10.7.2.10,72,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:17.038+00:00,0.286,
+scan93,93,10.8.2.10,82,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:17.089+00:00,0.175,
+scan93,93,10.9.2.10,92,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:17.139+00:00,0.148,
+scan93,93,10.10.2.10,102,tcp,8080,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:23:17.189+00:00,0.189,
+scan94,94,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:16.900+00:00,751.395,timed out
+scan94,94,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:17.701+00:00,751.004,timed out
+scan94,94,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:18.502+00:00,750.717,timed out
+scan94,94,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:19.303+00:00,750.941,timed out
+scan94,94,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:20.104+00:00,751.029,timed out
+scan94,94,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:20.905+00:00,751.036,timed out
+scan94,94,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:21.707+00:00,751.016,timed out
+scan94,94,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:22.508+00:00,751.02,timed out
+scan94,94,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:23.309+00:00,751.012,timed out
+scan94,94,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:24.110+00:00,751.137,timed out
+scan95,95,10.1.2.10,12,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:17.021+00:00,751.315,timed out
+scan95,95,10.2.2.10,22,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:17.823+00:00,750.996,timed out
+scan95,95,10.3.2.10,32,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:18.624+00:00,750.933,timed out
+scan95,95,10.4.2.10,42,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:19.425+00:00,750.958,timed out
+scan95,95,10.5.2.10,52,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:20.226+00:00,751.028,timed out
+scan95,95,10.6.2.10,62,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:21.027+00:00,750.994,timed out
+scan95,95,10.7.2.10,72,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:21.828+00:00,750.962,timed out
+scan95,95,10.8.2.10,82,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:22.629+00:00,751.001,timed out
+scan95,95,10.9.2.10,92,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:23.430+00:00,751.014,timed out
+scan95,95,10.10.2.10,102,tcp,8080,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:23:24.232+00:00,750.946,timed out

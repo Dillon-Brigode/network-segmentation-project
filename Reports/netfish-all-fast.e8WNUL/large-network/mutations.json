@@ -1,0 +1,483 @@
+{
+  "format_version": 1,
+  "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+  "source_name": "twenty-device-office-lab",
+  "mutation_count": 19,
+  "rejected_candidates": 0,
+  "mutations": [
+    {
+      "id": "access-vlan-reassign-e1ab5e37b354",
+      "rule": "ACCESS_VLAN_REASSIGN",
+      "category": "layer2",
+      "description": "change s1 access port for client1 from vlan 10 to vlan 20",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "links.json",
+          "op": "replace",
+          "path": "/links/0/node2_switch_port/vlan",
+          "expect": 10,
+          "value": 20
+        }
+      ],
+      "metadata": {
+        "switch": "s1",
+        "peer": "client1",
+        "from_vlan": 10,
+        "to_vlan": 20
+      }
+    },
+    {
+      "id": "trunk-vlan-add-338e1f3b6127",
+      "rule": "TRUNK_VLAN_ADD",
+      "category": "layer2",
+      "description": "add vlan 20 to trunk s1 to router1",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "links.json",
+          "op": "replace",
+          "path": "/links/6/node2_switch_port/allowed_vlans",
+          "expect": [
+            10
+          ],
+          "value": [
+            10,
+            20
+          ]
+        }
+      ],
+      "metadata": {
+        "switch": "s1",
+        "peer": "router1",
+        "vlan": 20
+      }
+    },
+    {
+      "id": "trunk-vlan-replace-6c86064ec9f1",
+      "rule": "TRUNK_VLAN_REPLACE",
+      "category": "layer2",
+      "description": "replace vlan 10 with vlan 20 on trunk s1 to router1",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "links.json",
+          "op": "replace",
+          "path": "/links/6/node2_switch_port/allowed_vlans",
+          "expect": [
+            10
+          ],
+          "value": [
+            20
+          ]
+        }
+      ],
+      "metadata": {
+        "switch": "s1",
+        "peer": "router1",
+        "removed_vlan": 10,
+        "added_vlan": 20
+      }
+    },
+    {
+      "id": "trunk-to-access-aa54117cce8b",
+      "rule": "TRUNK_TO_ACCESS",
+      "category": "layer2",
+      "description": "change trunk s1 to router1 into an access port on vlan 10",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "links.json",
+          "op": "replace",
+          "path": "/links/6/node2_switch_port",
+          "expect": {
+            "mode": "trunk",
+            "allowed_vlans": [
+              10
+            ]
+          },
+          "value": {
+            "mode": "access",
+            "vlan": 10
+          }
+        }
+      ],
+      "metadata": {
+        "switch": "s1",
+        "peer": "router1",
+        "vlan": 10
+      }
+    },
+    {
+      "id": "host-gateway-wrong-89e5faf384f9",
+      "rule": "HOST_GATEWAY_WRONG",
+      "category": "layer3",
+      "description": "change client1 default gateway from 192.168.10.1 to 192.168.10.11",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "network.json",
+          "op": "replace",
+          "path": "/nodes/0/default_route",
+          "expect": "via 192.168.10.1",
+          "value": "via 192.168.10.11"
+        }
+      ],
+      "metadata": {
+        "host": "client1",
+        "from_gateway": "192.168.10.1",
+        "to_gateway": "192.168.10.11"
+      }
+    },
+    {
+      "id": "host-prefix-change-0584ab67a6a3",
+      "rule": "HOST_PREFIX_CHANGE",
+      "category": "layer3",
+      "description": "change client1 prefix length from /24 to /23",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "network.json",
+          "op": "replace",
+          "path": "/nodes/0/ip",
+          "expect": "192.168.10.10/24",
+          "value": "192.168.10.10/23"
+        }
+      ],
+      "metadata": {
+        "host": "client1",
+        "from_prefix": 24,
+        "to_prefix": 23
+      }
+    },
+    {
+      "id": "router-gateway-change-8c590ce51e34",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "description": "change router1 vlan 10 address from 192.168.10.1 to 192.168.10.2",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "links.json",
+          "op": "replace",
+          "path": "/links/6/node1_vlan_interfaces/0/ip",
+          "expect": "192.168.10.1/24",
+          "value": "192.168.10.2/24"
+        }
+      ],
+      "metadata": {
+        "router": "router1",
+        "vlan": 10,
+        "from_address": "192.168.10.1",
+        "to_address": "192.168.10.2"
+      }
+    },
+    {
+      "id": "router-prefix-change-b4c0d8e9ce24",
+      "rule": "ROUTER_PREFIX_CHANGE",
+      "category": "layer3",
+      "description": "change router1 vlan 10 prefix length from /24 to /23",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "links.json",
+          "op": "replace",
+          "path": "/links/6/node1_vlan_interfaces/0/ip",
+          "expect": "192.168.10.1/24",
+          "value": "192.168.10.1/23"
+        }
+      ],
+      "metadata": {
+        "router": "router1",
+        "vlan": 10,
+        "from_prefix": 24,
+        "to_prefix": 23
+      }
+    },
+    {
+      "id": "policy-action-flip-6ece353355a5",
+      "rule": "POLICY_ACTION_FLIP",
+      "category": "firewall",
+      "description": "change policies[0] action from allow to deny",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "policies.json",
+          "op": "replace",
+          "path": "/policies/0/action",
+          "expect": "allow",
+          "value": "deny"
+        }
+      ],
+      "metadata": {
+        "collection": "policies",
+        "index": 0
+      }
+    },
+    {
+      "id": "default-action-flip-ba472dda6f00",
+      "rule": "DEFAULT_ACTION_FLIP",
+      "category": "firewall",
+      "description": "change inter-vlan default action from deny to allow",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "policies.json",
+          "op": "replace",
+          "path": "/inter_vlan_default_action",
+          "expect": "deny",
+          "value": "allow"
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "id": "policy-delete-30d2267a2597",
+      "rule": "POLICY_DELETE",
+      "category": "firewall",
+      "description": "delete policies[0]",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "policies.json",
+          "op": "remove",
+          "path": "/policies/0",
+          "expect": {
+            "source": "client1",
+            "destination": "web1",
+            "protocol": "tcp",
+            "port": 80,
+            "action": "allow"
+          }
+        }
+      ],
+      "metadata": {
+        "collection": "policies",
+        "index": 0
+      }
+    },
+    {
+      "id": "policy-direction-reverse-13f6d48411b2",
+      "rule": "POLICY_DIRECTION_REVERSE",
+      "category": "firewall",
+      "description": "reverse host policy direction from client1->web1 to web1->client1",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "policies.json",
+          "op": "replace",
+          "path": "/policies/0/source",
+          "expect": "client1",
+          "value": "web1"
+        },
+        {
+          "file": "policies.json",
+          "op": "replace",
+          "path": "/policies/0/destination",
+          "expect": "web1",
+          "value": "client1"
+        }
+      ],
+      "metadata": {
+        "collection": "policies",
+        "index": 0
+      }
+    },
+    {
+      "id": "policy-host-endpoint-replace-9d656095880d",
+      "rule": "POLICY_HOST_ENDPOINT_REPLACE",
+      "category": "firewall",
+      "description": "change host policy source from client1 to client2",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "policies.json",
+          "op": "replace",
+          "path": "/policies/0/source",
+          "expect": "client1",
+          "value": "client2"
+        }
+      ],
+      "metadata": {
+        "collection": "policies",
+        "index": 0,
+        "field": "source",
+        "from": "client1",
+        "to": "client2"
+      }
+    },
+    {
+      "id": "policy-vlan-endpoint-replace-27fb8dbe117b",
+      "rule": "POLICY_VLAN_ENDPOINT_REPLACE",
+      "category": "firewall",
+      "description": "change vlan policy source_vlan from 10 to 30",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "policies.json",
+          "op": "replace",
+          "path": "/vlan_policies/0/source_vlan",
+          "expect": 10,
+          "value": 30
+        }
+      ],
+      "metadata": {
+        "collection": "vlan_policies",
+        "index": 0,
+        "field": "source_vlan",
+        "from": 10,
+        "to": 30
+      }
+    },
+    {
+      "id": "policy-protocol-swap-b90d52b4ea12",
+      "rule": "POLICY_PROTOCOL_SWAP",
+      "category": "firewall",
+      "description": "change policies[0] protocol from tcp to udp",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "policies.json",
+          "op": "replace",
+          "path": "/policies/0/protocol",
+          "expect": "tcp",
+          "value": "udp"
+        }
+      ],
+      "metadata": {
+        "collection": "policies",
+        "index": 0
+      }
+    },
+    {
+      "id": "policy-port-restriction-remove-041dee709dbd",
+      "rule": "POLICY_PORT_RESTRICTION_REMOVE",
+      "category": "firewall",
+      "description": "remove destination port restriction from policies[0]",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "policies.json",
+          "op": "remove",
+          "path": "/policies/0/port",
+          "expect": 80
+        }
+      ],
+      "metadata": {
+        "collection": "policies",
+        "index": 0,
+        "field": "port"
+      }
+    },
+    {
+      "id": "policy-port-list-remove-9d1511e7e803",
+      "rule": "POLICY_PORT_LIST_REMOVE",
+      "category": "firewall",
+      "description": "remove port 80 from vlan_policies[0]",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "policies.json",
+          "op": "replace",
+          "path": "/vlan_policies/0/ports",
+          "expect": [
+            80,
+            8080,
+            8000
+          ],
+          "value": [
+            8080,
+            8000
+          ]
+        }
+      ],
+      "metadata": {
+        "collection": "vlan_policies",
+        "index": 0,
+        "port": 80
+      }
+    },
+    {
+      "id": "policy-port-list-add-7ab0d6ba188c",
+      "rule": "POLICY_PORT_LIST_ADD",
+      "category": "firewall",
+      "description": "add port 9000 to vlan_policies[0]",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "policies.json",
+          "op": "replace",
+          "path": "/vlan_policies/0/ports",
+          "expect": [
+            80,
+            8080,
+            8000
+          ],
+          "value": [
+            80,
+            8080,
+            8000,
+            9000
+          ]
+        }
+      ],
+      "metadata": {
+        "collection": "vlan_policies",
+        "index": 0,
+        "port": 9000
+      }
+    },
+    {
+      "id": "firewall-disable-dac83c7e2bb4",
+      "rule": "FIREWALL_DISABLE",
+      "category": "firewall",
+      "description": "disable inter-vlan firewall enforcement",
+      "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+      "operations": [
+        {
+          "file": "policies.json",
+          "op": "remove",
+          "path": "/vlan_policies",
+          "expect": [
+            {
+              "source_vlan": 10,
+              "destination_vlan": 20,
+              "protocol": "tcp",
+              "ports": [
+                80,
+                8080,
+                8000
+              ],
+              "action": "allow"
+            },
+            {
+              "source_vlan": 30,
+              "destination_vlan": 10,
+              "protocol": "any",
+              "action": "allow"
+            },
+            {
+              "source_vlan": 30,
+              "destination_vlan": 20,
+              "protocol": "any",
+              "action": "allow"
+            },
+            {
+              "source_vlan": 30,
+              "destination_vlan": 40,
+              "protocol": "any",
+              "action": "allow"
+            }
+          ]
+        },
+        {
+          "file": "policies.json",
+          "op": "remove",
+          "path": "/inter_vlan_default_action",
+          "expect": "deny"
+        }
+      ],
+      "metadata": {}
+    }
+  ]
+}

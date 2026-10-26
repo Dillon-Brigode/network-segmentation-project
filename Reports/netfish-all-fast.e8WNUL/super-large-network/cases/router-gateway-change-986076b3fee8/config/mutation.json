@@ -1,0 +1,22 @@
+{
+  "id": "router-gateway-change-986076b3fee8",
+  "rule": "ROUTER_GATEWAY_CHANGE",
+  "category": "layer3",
+  "description": "change r1 vlan 11 address from 10.1.1.1 to 10.1.1.2",
+  "baseline_hash": "74f070ad86a82a130f72095299fb66d3eafab39fc2ba5b0e8369a6bd8b0ae816",
+  "operations": [
+    {
+      "file": "links.json",
+      "op": "replace",
+      "path": "/links/0/node1_vlan_interfaces/0/ip",
+      "expect": "10.1.1.1/24",
+      "value": "10.1.1.2/24"
+    }
+  ],
+  "metadata": {
+    "router": "r1",
+    "vlan": 11,
+    "from_address": "10.1.1.1",
+    "to_address": "10.1.1.2"
+  }
+}

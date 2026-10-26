@@ -1,0 +1,143 @@
+{
+  "format_version": 1,
+  "baseline_hash": "fabe4853689913a0464990300196ff26e93dbfdd076697823ec27da9171859eb",
+  "scope": "IPv4 TCP from dedicated per-VLAN observer IPs; named-host exceptions are not covered",
+  "summary": {
+    "unexpected_unreachability": 4,
+    "consistent_with_deny": 2
+  },
+  "records": [
+    {
+      "source": "scan10",
+      "source_vlan": 10,
+      "destination": "192.168.3.10",
+      "destination_vlan": 30,
+      "protocol": "tcp",
+      "port": 8081,
+      "observed_at": "2026-10-26T22:05:21.302+00:00",
+      "outcome": "timeout",
+      "error": "timed out",
+      "duration_ms": 751.147,
+      "expected": "allow",
+      "local_service_observed": true,
+      "verdict": "unexpected_unreachability"
+    },
+    {
+      "source": "scan10",
+      "source_vlan": 10,
+      "destination": "192.168.2.10",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 8000,
+      "observed_at": "2026-10-26T22:05:22.103+00:00",
+      "outcome": "timeout",
+      "error": "timed out",
+      "duration_ms": 750.885,
+      "expected": "allow",
+      "local_service_observed": true,
+      "verdict": "unexpected_unreachability"
+    },
+    {
+      "source": "scan10",
+      "source_vlan": 10,
+      "destination": "192.168.2.11",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 9100,
+      "observed_at": "2026-10-26T22:05:22.904+00:00",
+      "outcome": "timeout",
+      "error": "timed out",
+      "duration_ms": 750.898,
+      "expected": "allow",
+      "local_service_observed": true,
+      "verdict": "unexpected_unreachability"
+    },
+    {
+      "source": "scan20",
+      "source_vlan": 20,
+      "destination": "192.168.3.10",
+      "destination_vlan": 30,
+      "protocol": "tcp",
+      "port": 8081,
+      "observed_at": "2026-10-26T22:05:21.302+00:00",
+      "outcome": "timeout",
+      "error": "timed out",
+      "duration_ms": 751.2,
+      "expected": "deny",
+      "local_service_observed": true,
+      "verdict": "consistent_with_deny"
+    },
+    {
+      "source": "scan30",
+      "source_vlan": 30,
+      "destination": "192.168.2.10",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 8000,
+      "observed_at": "2026-10-26T22:05:21.303+00:00",
+      "outcome": "timeout",
+      "error": "timed out",
+      "duration_ms": 751.319,
+      "expected": "deny",
+      "local_service_observed": true,
+      "verdict": "consistent_with_deny"
+    },
+    {
+      "source": "scan30",
+      "source_vlan": 30,
+      "destination": "192.168.2.11",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 9100,
+      "observed_at": "2026-10-26T22:05:22.104+00:00",
+      "outcome": "timeout",
+      "error": "timed out",
+      "duration_ms": 750.875,
+      "expected": "allow",
+      "local_service_observed": true,
+      "verdict": "unexpected_unreachability"
+    }
+  ],
+  "inventory_neighbors": [],
+  "inventory_services": [
+    {
+      "source": "scan20",
+      "source_vlan": 20,
+      "destination": "192.168.2.10",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 8000,
+      "observed_at": "2026-10-26T22:05:20.880+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.81
+    },
+    {
+      "source": "scan20",
+      "source_vlan": 20,
+      "destination": "192.168.2.11",
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "port": 9100,
+      "observed_at": "2026-10-26T22:05:21.132+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.125
+    },
+    {
+      "source": "scan30",
+      "source_vlan": 30,
+      "destination": "192.168.3.10",
+      "destination_vlan": 30,
+      "protocol": "tcp",
+      "port": 8081,
+      "observed_at": "2026-10-26T22:05:20.930+00:00",
+      "outcome": "connected",
+      "duration_ms": 0.154
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Consistent with deny describes an observation; it does not attribute failure to a firewall.",
+    "Local health checks precede segmentation and are not continuous.",
+    "Observer identities do not test named endpoint exceptions or application behavior."
+  ]
+}

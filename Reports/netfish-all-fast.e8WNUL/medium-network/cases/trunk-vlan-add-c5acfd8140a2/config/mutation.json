@@ -1,0 +1,28 @@
+{
+  "id": "trunk-vlan-add-c5acfd8140a2",
+  "rule": "TRUNK_VLAN_ADD",
+  "category": "layer2",
+  "description": "add vlan 30 to trunk s1 to router1",
+  "baseline_hash": "c1f1109a13f225b45e7bf0ae7dfb9573fcfadae7522dd9610ef557c01a6bd6e7",
+  "operations": [
+    {
+      "file": "links.json",
+      "op": "replace",
+      "path": "/links/6/node2_switch_port/allowed_vlans",
+      "expect": [
+        10,
+        20
+      ],
+      "value": [
+        10,
+        20,
+        30
+      ]
+    }
+  ],
+  "metadata": {
+    "switch": "s1",
+    "peer": "router1",
+    "vlan": 30
+  }
+}

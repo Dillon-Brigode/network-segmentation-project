@@ -78,6 +78,11 @@ and opt-in behavior without requiring Mininet or root. They do not start a
 network or verify live packet forwarding. Use the example guides for live tests;
 the medium and large networks intentionally block some pings.
 
+For an end-to-end scanner check against the original proposal, follow the
+[baseline and injected-fault runbook](Reports/SCANNER_VERIFICATION.md). It includes
+all four unit-test suites, live scanner/verifier commands, and exact expected
+results for the small lab.
+
 ## Shutdown
 
 Stop services using the process handles shown in each example, then enter

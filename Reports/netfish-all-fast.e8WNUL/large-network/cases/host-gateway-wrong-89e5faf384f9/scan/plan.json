@@ -1,0 +1,421 @@
+{
+  "format_version": 1,
+  "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+  "intent_directory": "/home/dev/info-sec-netfish/Reports/netfish-all-fast.e8WNUL/large-network/intent",
+  "observer_mode": "distributed_access_ports",
+  "sources": [
+    {
+      "name": "scan10",
+      "vlan": 10,
+      "interface": "sv10",
+      "switch_interface": "nf10",
+      "address": "192.168.10.254/24",
+      "gateway": "192.168.10.1",
+      "switch": "s1"
+    },
+    {
+      "name": "scan20",
+      "vlan": 20,
+      "interface": "sv20",
+      "switch_interface": "nf20",
+      "address": "192.168.20.254/24",
+      "gateway": "192.168.20.1",
+      "switch": "s2"
+    },
+    {
+      "name": "scan30",
+      "vlan": 30,
+      "interface": "sv30",
+      "switch_interface": "nf30",
+      "address": "192.168.30.254/24",
+      "gateway": "192.168.30.1",
+      "switch": "s3"
+    },
+    {
+      "name": "scan40",
+      "vlan": 40,
+      "interface": "sv40",
+      "switch_interface": "nf40",
+      "address": "192.168.40.254/24",
+      "gateway": "192.168.40.1",
+      "switch": "s4"
+    }
+  ],
+  "targets": [
+    {
+      "name": "admin1",
+      "ip": "192.168.30.10",
+      "vlan": 30,
+      "tcp_ports": []
+    },
+    {
+      "name": "api1",
+      "ip": "192.168.20.11",
+      "vlan": 20,
+      "tcp_ports": [
+        8080
+      ]
+    },
+    {
+      "name": "camera1",
+      "ip": "192.168.40.11",
+      "vlan": 40,
+      "tcp_ports": [
+        8081
+      ]
+    },
+    {
+      "name": "client1",
+      "ip": "192.168.10.10",
+      "vlan": 10,
+      "tcp_ports": []
+    },
+    {
+      "name": "client2",
+      "ip": "192.168.10.11",
+      "vlan": 10,
+      "tcp_ports": []
+    },
+    {
+      "name": "client3",
+      "ip": "192.168.10.12",
+      "vlan": 10,
+      "tcp_ports": []
+    },
+    {
+      "name": "client4",
+      "ip": "192.168.10.13",
+      "vlan": 10,
+      "tcp_ports": []
+    },
+    {
+      "name": "client5",
+      "ip": "192.168.10.14",
+      "vlan": 10,
+      "tcp_ports": []
+    },
+    {
+      "name": "client6",
+      "ip": "192.168.10.15",
+      "vlan": 10,
+      "tcp_ports": []
+    },
+    {
+      "name": "echo1",
+      "ip": "192.168.20.13",
+      "vlan": 20,
+      "tcp_ports": [
+        9000
+      ]
+    },
+    {
+      "name": "files1",
+      "ip": "192.168.20.12",
+      "vlan": 20,
+      "tcp_ports": [
+        8000
+      ]
+    },
+    {
+      "name": "iot1",
+      "ip": "192.168.40.12",
+      "vlan": 40,
+      "tcp_ports": []
+    },
+    {
+      "name": "monitor1",
+      "ip": "192.168.30.11",
+      "vlan": 30,
+      "tcp_ports": [
+        9090
+      ]
+    },
+    {
+      "name": "sensor1",
+      "ip": "192.168.40.10",
+      "vlan": 40,
+      "tcp_ports": []
+    },
+    {
+      "name": "web1",
+      "ip": "192.168.20.10",
+      "vlan": 20,
+      "tcp_ports": [
+        80
+      ]
+    }
+  ],
+  "tcp_ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    9000,
+    9090
+  ],
+  "policy": {
+    "inter_vlan_default_action": "deny",
+    "vlan_policies": [
+      {
+        "source_vlan": 10,
+        "destination_vlan": 20,
+        "protocol": "tcp",
+        "ports": [
+          80,
+          8080,
+          8000
+        ],
+        "action": "allow"
+      },
+      {
+        "source_vlan": 30,
+        "destination_vlan": 10,
+        "protocol": "any",
+        "action": "allow"
+      },
+      {
+        "source_vlan": 30,
+        "destination_vlan": 20,
+        "protocol": "any",
+        "action": "allow"
+      },
+      {
+        "source_vlan": 30,
+        "destination_vlan": 40,
+        "protocol": "any",
+        "action": "allow"
+      }
+    ],
+    "policies": [
+      {
+        "source": "client1",
+        "destination": "web1",
+        "protocol": "tcp",
+        "port": 80,
+        "action": "allow"
+      },
+      {
+        "source": "client1",
+        "destination": "api1",
+        "protocol": "tcp",
+        "port": 8080,
+        "action": "allow"
+      },
+      {
+        "source": "client1",
+        "destination": "files1",
+        "protocol": "tcp",
+        "port": 8000,
+        "action": "allow"
+      },
+      {
+        "source": "client2",
+        "destination": "web1",
+        "protocol": "tcp",
+        "port": 80,
+        "action": "allow"
+      },
+      {
+        "source": "client2",
+        "destination": "api1",
+        "protocol": "tcp",
+        "port": 8080,
+        "action": "allow"
+      },
+      {
+        "source": "client2",
+        "destination": "files1",
+        "protocol": "tcp",
+        "port": 8000,
+        "action": "allow"
+      },
+      {
+        "source": "client3",
+        "destination": "web1",
+        "protocol": "tcp",
+        "port": 80,
+        "action": "allow"
+      },
+      {
+        "source": "client3",
+        "destination": "api1",
+        "protocol": "tcp",
+        "port": 8080,
+        "action": "allow"
+      },
+      {
+        "source": "client3",
+        "destination": "files1",
+        "protocol": "tcp",
+        "port": 8000,
+        "action": "allow"
+      },
+      {
+        "source": "client4",
+        "destination": "web1",
+        "protocol": "tcp",
+        "port": 80,
+        "action": "allow"
+      },
+      {
+        "source": "client4",
+        "destination": "api1",
+        "protocol": "tcp",
+        "port": 8080,
+        "action": "allow"
+      },
+      {
+        "source": "client4",
+        "destination": "files1",
+        "protocol": "tcp",
+        "port": 8000,
+        "action": "allow"
+      },
+      {
+        "source": "client5",
+        "destination": "web1",
+        "protocol": "tcp",
+        "port": 80,
+        "action": "allow"
+      },
+      {
+        "source": "client5",
+        "destination": "api1",
+        "protocol": "tcp",
+        "port": 8080,
+        "action": "allow"
+      },
+      {
+        "source": "client5",
+        "destination": "files1",
+        "protocol": "tcp",
+        "port": 8000,
+        "action": "allow"
+      },
+      {
+        "source": "client6",
+        "destination": "web1",
+        "protocol": "tcp",
+        "port": 80,
+        "action": "allow"
+      },
+      {
+        "source": "client6",
+        "destination": "api1",
+        "protocol": "tcp",
+        "port": 8080,
+        "action": "allow"
+      },
+      {
+        "source": "client6",
+        "destination": "files1",
+        "protocol": "tcp",
+        "port": 8000,
+        "action": "allow"
+      },
+      {
+        "source": "admin1",
+        "destination": "web1",
+        "protocol": "tcp",
+        "port": 80,
+        "action": "allow"
+      },
+      {
+        "source": "admin1",
+        "destination": "api1",
+        "protocol": "tcp",
+        "port": 8080,
+        "action": "allow"
+      },
+      {
+        "source": "admin1",
+        "destination": "files1",
+        "protocol": "tcp",
+        "port": 8000,
+        "action": "allow"
+      },
+      {
+        "source": "admin1",
+        "destination": "echo1",
+        "protocol": "tcp",
+        "port": 9000,
+        "action": "allow"
+      },
+      {
+        "source": "admin1",
+        "destination": "monitor1",
+        "protocol": "tcp",
+        "port": 9090,
+        "action": "allow"
+      },
+      {
+        "source": "admin1",
+        "destination": "sensor1",
+        "protocol": "udp",
+        "port": 9999,
+        "action": "allow"
+      },
+      {
+        "source": "admin1",
+        "destination": "camera1",
+        "protocol": "tcp",
+        "port": 8081,
+        "action": "allow"
+      },
+      {
+        "source": "monitor1",
+        "destination": "sensor1",
+        "protocol": "udp",
+        "port": 9999,
+        "action": "allow"
+      },
+      {
+        "source": "monitor1",
+        "destination": "camera1",
+        "protocol": "tcp",
+        "port": 8081,
+        "action": "allow"
+      },
+      {
+        "source": "iot1",
+        "destination": "sensor1",
+        "protocol": "udp",
+        "port": 9999,
+        "action": "allow"
+      },
+      {
+        "source": "client1",
+        "destination": "echo1",
+        "protocol": "tcp",
+        "port": 9000,
+        "action": "allow"
+      },
+      {
+        "source": "iot1",
+        "destination": "files1",
+        "protocol": "tcp",
+        "port": 8000,
+        "action": "deny"
+      },
+      {
+        "source": "camera1",
+        "destination": "monitor1",
+        "protocol": "tcp",
+        "port": 9090,
+        "action": "deny"
+      },
+      {
+        "source": "client1",
+        "destination": "monitor1",
+        "protocol": "tcp",
+        "port": 9090,
+        "action": "deny"
+      }
+    ]
+  },
+  "scope": "IPv4 TCP from dedicated per-VLAN observer IPs; named-host exceptions are not covered",
+  "warnings": [
+    "Host and service declarations seed inventory; they are not observations.",
+    "Full topology is built; probe jobs are split to preserve v1 worker bounds."
+  ]
+}

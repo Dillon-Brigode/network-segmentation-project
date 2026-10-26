@@ -1,0 +1,22 @@
+{
+  "id": "access-vlan-reassign-e1ab5e37b354",
+  "rule": "ACCESS_VLAN_REASSIGN",
+  "category": "layer2",
+  "description": "change s1 access port for client1 from vlan 10 to vlan 20",
+  "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+  "operations": [
+    {
+      "file": "links.json",
+      "op": "replace",
+      "path": "/links/0/node2_switch_port/vlan",
+      "expect": 10,
+      "value": 20
+    }
+  ],
+  "metadata": {
+    "switch": "s1",
+    "peer": "client1",
+    "from_vlan": 10,
+    "to_vlan": 20
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "policy-port-list-add-7ab0d6ba188c",
+  "rule": "POLICY_PORT_LIST_ADD",
+  "category": "firewall",
+  "description": "add port 9000 to vlan_policies[0]",
+  "baseline_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/vlan_policies/0/ports",
+      "expect": [
+        80,
+        8080,
+        8000
+      ],
+      "value": [
+        80,
+        8080,
+        8000,
+        9000
+      ]
+    }
+  ],
+  "metadata": {
+    "collection": "vlan_policies",
+    "index": 0,
+    "port": 9000
+  }
+}

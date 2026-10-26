@@ -1,0 +1,23 @@
+{
+  "id": "policy-vlan-endpoint-replace-2d4da7ce0f84",
+  "rule": "POLICY_VLAN_ENDPOINT_REPLACE",
+  "category": "firewall",
+  "description": "change vlan policy source_vlan from 11 to 13",
+  "baseline_hash": "74f070ad86a82a130f72095299fb66d3eafab39fc2ba5b0e8369a6bd8b0ae816",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/vlan_policies/0/source_vlan",
+      "expect": 11,
+      "value": 13
+    }
+  ],
+  "metadata": {
+    "collection": "vlan_policies",
+    "index": 0,
+    "field": "source_vlan",
+    "from": 11,
+    "to": 13
+  }
+}

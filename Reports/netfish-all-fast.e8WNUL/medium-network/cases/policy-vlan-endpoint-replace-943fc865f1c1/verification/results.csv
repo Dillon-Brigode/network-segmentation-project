@@ -1,0 +1,13 @@
+source,source_vlan,destination,destination_vlan,protocol,port,expected,outcome,local_service_observed,verdict,category,reason,observed_at,duration_ms,error
+scan10,10,192.168.2.10,20,tcp,8000,allow,timeout,True,unexpected_unreachability,availability_violation,The connection failed although a local control reached the service.,2026-10-26T22:06:59.701+00:00,750.909,timed out
+scan10,10,192.168.2.11,20,tcp,8200,allow,timeout,True,unexpected_unreachability,availability_violation,The connection failed although a local control reached the service.,2026-10-26T22:06:58.900+00:00,750.925,timed out
+scan10,10,192.168.2.12,20,tcp,9100,allow,timeout,True,unexpected_unreachability,availability_violation,The connection failed although a local control reached the service.,2026-10-26T22:07:00.502+00:00,750.702,timed out
+scan10,10,192.168.3.11,30,tcp,8081,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:06:58.848+00:00,1.17,
+scan20,20,192.168.3.11,30,tcp,8081,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:06:58.849+00:00,751.392,timed out
+scan30,30,192.168.2.10,20,tcp,8000,deny,connected,True,unexpected_reachability,security_violation,A new TCP connection succeeded despite a deny expectation.,2026-10-26T22:06:58.900+00:00,0.478,
+scan30,30,192.168.2.11,20,tcp,8200,deny,connected,True,unexpected_reachability,security_violation,A new TCP connection succeeded despite a deny expectation.,2026-10-26T22:06:58.849+00:00,0.981,
+scan30,30,192.168.2.12,20,tcp,9100,deny,connected,True,unexpected_reachability,security_violation,A new TCP connection succeeded despite a deny expectation.,2026-10-26T22:06:58.951+00:00,0.474,
+scan40,40,192.168.2.10,20,tcp,8000,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:06:59.701+00:00,750.883,timed out
+scan40,40,192.168.2.11,20,tcp,8200,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:06:59.651+00:00,0.261,
+scan40,40,192.168.2.12,20,tcp,9100,allow,connected,True,expected_reachability,pass,A new TCP connection succeeded as allowed.,2026-10-26T22:07:00.502+00:00,0.154,
+scan40,40,192.168.3.11,30,tcp,8081,deny,timeout,True,consistent_with_deny,pass,The connection failed with a healthy local control; the cause is unproven.,2026-10-26T22:06:58.849+00:00,751.367,timed out

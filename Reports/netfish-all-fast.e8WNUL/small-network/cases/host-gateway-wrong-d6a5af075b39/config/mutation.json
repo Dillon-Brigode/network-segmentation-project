@@ -1,0 +1,21 @@
+{
+  "id": "host-gateway-wrong-d6a5af075b39",
+  "rule": "HOST_GATEWAY_WRONG",
+  "category": "layer3",
+  "description": "change laptop1 default gateway from 192.168.1.1 to 192.168.1.11",
+  "baseline_hash": "fabe4853689913a0464990300196ff26e93dbfdd076697823ec27da9171859eb",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/nodes/0/default_route",
+      "expect": "via 192.168.1.1",
+      "value": "via 192.168.1.11"
+    }
+  ],
+  "metadata": {
+    "host": "laptop1",
+    "from_gateway": "192.168.1.1",
+    "to_gateway": "192.168.1.11"
+  }
+}
