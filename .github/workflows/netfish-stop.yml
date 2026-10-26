@@ -1,0 +1,56 @@
+name: Stop requested Netfish cloud run
+on:
+  push:
+    branches: ['codex/stop-netfish-cloud-*']
+permissions:
+  actions: write
+  contents: write
+jobs:
+  cancel:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - name: Cancel the unwanted run and record confirmation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 - <<'PYCODE'
+          import json, os, time
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+          repo=os.environ['GH_REPOSITORY']
+          def api(method,path,data=None):
+              request=Request('https://api.github.com/repos/'+repo+'/'+path,
+                  data=json.dumps(data).encode() if data is not None else None,
+                  method=method,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],
+                  'Accept':'application/vnd.github+json','Content-Type':'application/json',
+                  'X-GitHub-Api-Version':'2022-11-28'})
+              with urlopen(request,timeout=20) as response:
+                  raw=response.read()
+                  return json.loads(raw) if raw else {}
+          run_id=40401172047
+          result={'run_id':run_id,'requested_action':'cancel','confirmed':False}
+          try:
+              state=api('GET',f'actions/runs/{run_id}')
+              if state['status']!='completed':
+                  api('POST',f'actions/runs/{run_id}/cancel',{})
+              for attempt in range(45):
+                  state=api('GET',f'actions/runs/{run_id}')
+                  result.update(status=state['status'],conclusion=state.get('conclusion'))
+                  if state['status']=='completed':
+                      result['confirmed']=True
+                      break
+                  time.sleep(3)
+          except Exception as exc:
+              result['error']=str(exc)
+          tree=api('POST','git/trees',{'tree':[{'path':'status.json','type':'blob','mode':'100644',
+              'content':json.dumps(result,indent=2)+'\n'}]})['sha']
+          commit=api('POST','git/commits',{'message':'Record requested cancellation of Netfish cloud run',
+              'tree':tree,'parents':[]})['sha']
+          api('POST','git/refs',{'ref':'refs/heads/netfish-control/stop-40401172047-'+os.environ['GITHUB_RUN_ID'],
+              'sha':commit})
+          print(json.dumps(result))
+          if not result['confirmed']:
+              raise SystemExit(1)
+          PYCODE
