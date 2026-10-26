@@ -1,0 +1,44 @@
+name: Netfish live cloud batches
+
+on:
+  push:
+    branches:
+      - 'codex/cloud-netfish-*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: netfish-cloud-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  batch:
+    name: Live batch - ${{ matrix.config }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        config: [small, medium, large, super-large]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Run isolated Mininet batch and publish reports
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NETFISH_CONFIG: ${{ matrix.config }}
+        run: |
+          /usr/bin/python3 -B 'batch config/cloud_job.py' "$NETFISH_CONFIG" \
+            -o "$RUNNER_TEMP/netfish-$NETFISH_CONFIG"
+      - name: Save raw evidence and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: netfish-${{ matrix.config }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/netfish-${{ matrix.config }}
+          if-no-files-found: warn
+          retention-days: 7
