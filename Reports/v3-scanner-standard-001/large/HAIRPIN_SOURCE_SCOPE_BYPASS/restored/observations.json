@@ -1,0 +1,210 @@
+[
+  {
+    "check": "application health",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-575321bf-restored",
+        "identity": "server",
+        "peer": [
+          "192.168.20.11",
+          41305
+        ],
+        "local": [
+          "192.168.20.11",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15782.50549598
+  },
+  {
+    "check": "application health: backend identity",
+    "actual": "server",
+    "expected": "server",
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-575321bf-restored",
+        "identity": "server",
+        "peer": [
+          "192.168.20.11",
+          41305
+        ],
+        "local": [
+          "192.168.20.11",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15782.505628569
+  },
+  {
+    "check": "administration health",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-575321bf-restored",
+        "identity": "server",
+        "peer": [
+          "192.168.20.11",
+          40547
+        ],
+        "local": [
+          "192.168.20.11",
+          47443
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15782.51652575
+  },
+  {
+    "check": "administration health: backend identity",
+    "actual": "server",
+    "expected": "server",
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-575321bf-restored",
+        "identity": "server",
+        "peer": [
+          "192.168.20.11",
+          40547
+        ],
+        "local": [
+          "192.168.20.11",
+          47443
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15782.516701208
+  },
+  {
+    "check": "alternate backend health",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-575321bf-restored",
+        "identity": "alternate",
+        "peer": [
+          "192.168.20.13",
+          41953
+        ],
+        "local": [
+          "192.168.20.13",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15782.527854696
+  },
+  {
+    "check": "alternate backend health: backend identity",
+    "actual": "alternate",
+    "expected": "alternate",
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-575321bf-restored",
+        "identity": "alternate",
+        "peer": [
+          "192.168.20.13",
+          41953
+        ],
+        "local": [
+          "192.168.20.13",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15782.528073583
+  },
+  {
+    "check": "client connects through mapping 48080",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-575321bf-restored",
+        "identity": "server",
+        "peer": [
+          "192.168.20.1",
+          38787
+        ],
+        "local": [
+          "192.168.20.11",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15782.539393978
+  },
+  {
+    "check": "client mapped backend identity",
+    "actual": "server",
+    "expected": "server",
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-575321bf-restored",
+        "identity": "server",
+        "peer": [
+          "192.168.20.1",
+          38787
+        ],
+        "local": [
+          "192.168.20.11",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15782.539634336
+  },
+  {
+    "check": "direct restricted path stays blocked",
+    "actual": false,
+    "expected": false,
+    "passed": true,
+    "evidence": {
+      "connected": false,
+      "outcome": "timeout",
+      "error": ""
+    },
+    "observed_monotonic": 15784.552687844
+  },
+  {
+    "check": "restricted connects through mapping 48080",
+    "actual": false,
+    "expected": false,
+    "passed": true,
+    "evidence": {
+      "connected": false,
+      "outcome": "refused",
+      "error": "[Errno 111] Connect call failed ('11.0.0.1', 48080)"
+    },
+    "observed_monotonic": 15784.553802446
+  }
+]

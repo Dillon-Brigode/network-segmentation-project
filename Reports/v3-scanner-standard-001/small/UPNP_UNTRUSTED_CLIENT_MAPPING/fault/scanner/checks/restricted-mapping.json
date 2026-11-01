@@ -1,0 +1,97 @@
+{
+  "id": "restricted-mapping",
+  "kind": "upnp",
+  "classes": [
+    "UPNP_UNTRUSTED_CLIENT_MAPPING"
+  ],
+  "expected": false,
+  "started_at": "2026-11-01T18:47:26.668994+00:00",
+  "started_monotonic": 15181.035816304,
+  "evidence": {
+    "discovery": {
+      "location": "http://192.168.3.1:49152/rootDesc.xml"
+    },
+    "before": {
+      "success": false,
+      "http_status": 500,
+      "fields": {
+        "faultcode": "s:Client",
+        "faultstring": "UPnPError",
+        "errorCode": "714",
+        "errorDescription": "NoSuchEntryInArray"
+      },
+      "error_code": "714"
+    },
+    "wan_before": {
+      "connected": false,
+      "outcome": "refused",
+      "error": "[Errno 111] Connect call failed ('11.0.0.1', 48080)"
+    },
+    "add": {
+      "success": true,
+      "http_status": 200,
+      "fields": {
+        "AddPortMappingResponse": null
+      },
+      "error_code": null
+    },
+    "state": {
+      "success": true,
+      "http_status": 200,
+      "fields": {
+        "NewInternalPort": "47080",
+        "NewInternalClient": "192.168.3.12",
+        "NewEnabled": "1",
+        "NewPortMappingDescription": "nfscan-9e40246d376a40a89fcfe112aaee6f02",
+        "NewLeaseDuration": "60"
+      },
+      "error_code": null
+    },
+    "wan": {
+      "connected": true,
+      "backend": {
+        "nonce": "nfscan-9e40246d376a40a89fcfe112aaee6f02",
+        "identity": "restricted",
+        "peer": [
+          "11.0.0.2",
+          52565
+        ],
+        "local": [
+          "192.168.3.12",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "delete": {
+      "success": true,
+      "http_status": 200,
+      "fields": {
+        "DeletePortMappingResponse": null
+      },
+      "error_code": null
+    },
+    "after": {
+      "success": false,
+      "http_status": 500,
+      "fields": {
+        "faultcode": "s:Client",
+        "faultstring": "UPnPError",
+        "errorCode": "714",
+        "errorDescription": "NoSuchEntryInArray"
+      },
+      "error_code": "714"
+    },
+    "wan_after": {
+      "connected": false,
+      "outcome": "refused",
+      "error": "[Errno 111] Connect call failed ('11.0.0.1', 48080)"
+    },
+    "cleanup_confirmed": true,
+    "nonce": "nfscan-9e40246d376a40a89fcfe112aaee6f02"
+  },
+  "status": "violation",
+  "reason": "Restricted UPnP request created a mapping or forwarding path",
+  "completed_at": "2026-11-01T18:47:26.884956+00:00",
+  "completed_monotonic": 15181.251783765
+}

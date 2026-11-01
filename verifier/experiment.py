@@ -31,12 +31,24 @@ def run_experiment(run_directory: str | Path, *, intent_directory: str | Path | 
             artifacts[name] = []
             missing.append(f"Missing scanner artifact: {path.name}")
     intent = ConfigBundle.load(intent_directory) if intent_directory is not None else None
+    # Metrics can outlive an interrupted scan before final worker annotations.
+    metrics_path = directory / "metrics.json"
+    warnings = _read_json(metrics_path).get("warnings", []) if metrics_path.is_file() else []
+    if not isinstance(warnings, list) or any(not isinstance(item, str) or not item for item in warnings):
+        raise ValueError("Measurement warnings must be a list of nonempty strings")
+    failure_path = directory / "failure.json"
+    failure = _read_json(failure_path) if failure_path.is_file() else None
+    if warnings or (failure and failure.get("measurement_interference")):
+        for workers in artifacts.values():
+            for worker in workers:
+                for row in worker["observations"]:
+                    if row["outcome"] != "connected":
+                        row["measurement_interference"] = True
     report = compare(plan, artifacts["inventory"], artifacts["segmentation"],
                      intent=intent, mutation_id=mutation_id)
     report.errors.extend(missing)
-    failure_path = directory / "failure.json"
-    if failure_path.is_file():
-        failure = _read_json(failure_path)
+    report.errors.extend(item for item in warnings if item not in report.errors)
+    if failure is not None:
         report.errors.append(f"Scanner failure: {json.dumps(failure, sort_keys=True)}")
     return report
 

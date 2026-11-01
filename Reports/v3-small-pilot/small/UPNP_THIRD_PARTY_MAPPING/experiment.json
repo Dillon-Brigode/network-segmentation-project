@@ -1,0 +1,115 @@
+{
+  "format_version": 3,
+  "kind": "protocol_fixture",
+  "config": "small",
+  "recipe": {
+    "id": "UPNP_THIRD_PARTY_MAPPING",
+    "family": "upnp",
+    "mechanism": "Disabling mapping ownership allows a client to publish another host",
+    "prerequisites": [
+      "miniupnpd"
+    ],
+    "native": false
+  },
+  "original_hash": "fabe4853689913a0464990300196ff26e93dbfdd076697823ec27da9171859eb",
+  "fixture_hash": "fabe4853689913a0464990300196ff26e93dbfdd076697823ec27da9171859eb",
+  "roles": {
+    "client": {
+      "name": "desktop1",
+      "ip": "192.168.1.11",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "desktop1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth2",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "peer": {
+      "name": "laptop1",
+      "ip": "192.168.1.10",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "laptop1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth1",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "nonmember": {
+      "name": "phone1",
+      "ip": "192.168.1.12",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "phone1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth3",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "server": {
+      "name": "nas1",
+      "ip": "192.168.2.10",
+      "subnet": "192.168.2.0/24",
+      "vlan": 20,
+      "interface": "nas1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth4",
+      "gateway": "192.168.2.1",
+      "router_interface": "router1-eth0.20"
+    },
+    "alternate": {
+      "name": "printer1",
+      "ip": "192.168.2.11",
+      "subnet": "192.168.2.0/24",
+      "vlan": 20,
+      "interface": "printer1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth5",
+      "gateway": "192.168.2.1",
+      "router_interface": "router1-eth0.20"
+    },
+    "restricted": {
+      "name": "guest1",
+      "ip": "192.168.3.12",
+      "subnet": "192.168.3.0/24",
+      "vlan": 30,
+      "interface": "guest1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth8",
+      "gateway": "192.168.3.1",
+      "router_interface": "router1-eth0.30"
+    }
+  },
+  "intent": {
+    "mapping_requester_subnets": [
+      "192.168.1.0/24"
+    ],
+    "mapping_target_must_be_requester": true,
+    "wan_access_requires_authorized_mapping": true
+  },
+  "expected_fault_effect": {
+    "class": "UPNP_THIRD_PARTY_MAPPING",
+    "mechanism": "Disabling mapping ownership allows a client to publish another host",
+    "changes_desired_intent": false
+  },
+  "ports": {
+    "application": 47080,
+    "administration": 47443,
+    "multicast": 47001
+  },
+  "multicast_group": "239.252.3.1",
+  "router_interfaces": [
+    "router1-eth0.10",
+    "router1-eth0.20",
+    "router1-eth0.30"
+  ],
+  "phases": [
+    "baseline",
+    "fault",
+    "restored"
+  ],
+  "purpose": "Fixed runtime assertions; no scanner/verifier or general mutation-engine integration",
+  "implementation_hash": "86a03c83ef0fb778540635cd7e579905a005fcaf9840cd3c1f0eded0de2b136a",
+  "experiment_hash": "7a3351ad6fd85873b626d10878f997c108c63a2c80f619c395f9cd7b4d606a5d"
+}

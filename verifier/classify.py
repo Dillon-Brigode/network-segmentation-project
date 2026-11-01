@@ -21,7 +21,8 @@ class Classification:
     reason: str
 
 
-def classify(expected: str, outcome: str, local_service_observed: bool) -> Classification:
+def classify(expected: str, outcome: str, local_service_observed: bool,
+             measurement_interference: bool = False) -> Classification:
     """A failed connection needs a positive local service control to be scored.
 
     Successful forbidden connections are violations even without a local control.
@@ -34,6 +35,8 @@ def classify(expected: str, outcome: str, local_service_observed: bool) -> Class
         raise ValueError(f"Unsupported probe outcome: {outcome}")
     if type(local_service_observed) is not bool:
         raise ValueError("local_service_observed must be a boolean")
+    if type(measurement_interference) is not bool:
+        raise ValueError("measurement_interference must be a boolean")
     if outcome == "connected":
         if expected == "deny":
             return Classification("unexpected_reachability", "security_violation",
@@ -44,6 +47,9 @@ def classify(expected: str, outcome: str, local_service_observed: bool) -> Class
         return Classification("inconclusive", "inconclusive", "The planned probe is missing.")
     if outcome == "probe_error":
         return Classification("inconclusive", "inconclusive", "The probe failed to execute reliably.")
+    if measurement_interference:
+        return Classification("inconclusive", "inconclusive",
+                              "Resource pressure may have distorted the failed connection measurement.")
     if not local_service_observed:
         return Classification("inconclusive", "inconclusive",
                               "No successful local TCP control established service health.")

@@ -1,0 +1,143 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "client": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 195237
+      }
+    },
+    "peer": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 195235
+      }
+    },
+    "nonmember": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 195239
+      }
+    },
+    "server": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 195241
+      }
+    },
+    "alternate": {
+      "ip": "192.168.2.11",
+      "interface": "printer1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 195243
+      }
+    },
+    "restricted": {
+      "ip": "192.168.3.12",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 195249
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "publisher-public",
+      "kind": "mdns",
+      "source": "server",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "nf3-7892d1ed-fault-public._ipp._tcp.local",
+      "expect": true,
+      "controls": [],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "publisher-private",
+      "kind": "mdns",
+      "source": "server",
+      "types": [
+        "_ssh._tcp.local"
+      ],
+      "instance": "nf3-7892d1ed-fault-private._ssh._tcp.local",
+      "expect": true,
+      "controls": [],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "allowed-public",
+      "kind": "mdns",
+      "source": "client",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "nf3-7892d1ed-fault-public._ipp._tcp.local",
+      "expect": true,
+      "controls": [
+        "publisher-public"
+      ],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "excluded-public",
+      "kind": "mdns",
+      "source": "restricted",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "nf3-7892d1ed-fault-public._ipp._tcp.local",
+      "expect": false,
+      "controls": [
+        "publisher-public",
+        "allowed-public"
+      ],
+      "duration": 3,
+      "classes": [
+        "MDNS_REFLECTOR_SCOPE_LEAK"
+      ],
+      "timeout": 2
+    },
+    {
+      "id": "excluded-private",
+      "kind": "mdns",
+      "source": "restricted",
+      "types": [
+        "_ssh._tcp.local"
+      ],
+      "instance": "nf3-7892d1ed-fault-private._ssh._tcp.local",
+      "expect": false,
+      "controls": [
+        "publisher-private",
+        "allowed-public"
+      ],
+      "duration": 3,
+      "classes": [
+        "MDNS_REFLECTOR_SCOPE_LEAK"
+      ],
+      "timeout": 2
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "workers": 4,
+    "min_free_mib": 128
+  }
+}

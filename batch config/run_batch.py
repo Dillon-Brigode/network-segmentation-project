@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V2 batch orchestration using the unchanged v1 scanner, engine, and verifier."""
+"""V2 batch orchestration using async VLAN probes, the engine, and verifier."""
 from __future__ import annotations
 
 import argparse
@@ -28,6 +28,7 @@ from verifier.experiment import run_experiment
 from runtime_v2 import (DEFAULT_MAX_LIVE_HOSTS, DEFAULT_MIN_FREE_MIB, DEFAULT_WORKERS,
                         graceful_signals, validate_host_budget, worker_count)
 from progress_v2 import LiveProgress
+from budget_v2 import add_probe_arguments, probe_settings
 
 CLEANUP_GRACE_SECONDS = 120
 
@@ -70,9 +71,10 @@ def parser():
     cli.add_argument("--vlans", type=integers, help="selected VLANs, e.g. 30,40")
     cli.add_argument("--observer-switch")
     cli.add_argument("--timeout", type=float, default=0.75, help="TCP connection timeout, seconds")
-    cli.add_argument("--interval", type=float, default=0.05, help="delay between probes, seconds")
+    cli.add_argument("--interval", type=float, default=0.05, help="minimum time between starts in one VLAN, seconds")
     cli.add_argument("--workers", type=worker_count, default=DEFAULT_WORKERS,
                      help="concurrent VLAN workers (1..16; default 4); networks remain sequential")
+    add_probe_arguments(cli)
     cli.add_argument("--max-live-hosts", type=positive, default=DEFAULT_MAX_LIVE_HOSTS,
                      help="maximum endpoint hosts in one live build; default 256, independent of probe scope")
     cli.add_argument("--min-free-mib", type=positive, default=DEFAULT_MIN_FREE_MIB,
@@ -160,8 +162,7 @@ def prepare(args):
                "generation": {"max_per_rule": per_rule, "limit": args.limit,
                               "large_config_default": large_default},
                "runtime_limits": {"max_live_hosts": args.max_live_hosts, "min_free_mib": args.min_free_mib},
-               "probe_settings": {"workers": args.workers, "timeout": args.timeout,
-                                  "interval": args.interval},
+               "probe_settings": probe_settings(args),
                "planned_tcp_checks_per_case": sum(1 for _ in cells(plan)),
                "smoke_expected_mismatches": expected, "cases": cases,
                "limitations": [
@@ -238,6 +239,9 @@ def run_case(args, summary, case, scan_function):
             "--mode", "both", "--no-arp", "--timeout", str(args.timeout),
             "--interval", str(args.interval), "--max-live-hosts", str(args.max_live_hosts),
             "--min-free-mib", str(args.min_free_mib), "--workers", str(args.workers),
+            "--max-concurrent-probes", str(args.max_concurrent_probes),
+            "--max-new-connections-per-second", str(args.max_new_connections_per_second),
+            "--retries", str(args.retries),
             "-o", str(scan_output)]
     if args.vlans:
         argv.extend(["--vlans", ",".join(map(str, args.vlans))])

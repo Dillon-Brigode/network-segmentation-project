@@ -1,0 +1,118 @@
+{
+  "format_version": 3,
+  "kind": "protocol_fixture",
+  "config": "small",
+  "recipe": {
+    "id": "POLICY_PORT_REPLACE",
+    "family": "firewall",
+    "mechanism": "A permitted destination port is replaced by a restricted service port",
+    "prerequisites": [],
+    "native": true
+  },
+  "original_hash": "fabe4853689913a0464990300196ff26e93dbfdd076697823ec27da9171859eb",
+  "fixture_hash": "360cb7e103735133071ee34a8a9d5ce4f008498d3ad1b5c8282d93f15f083905",
+  "roles": {
+    "client": {
+      "name": "desktop1",
+      "ip": "192.168.1.11",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "desktop1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth2",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "peer": {
+      "name": "laptop1",
+      "ip": "192.168.1.10",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "laptop1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth1",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "nonmember": {
+      "name": "phone1",
+      "ip": "192.168.1.12",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "phone1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth3",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "server": {
+      "name": "nas1",
+      "ip": "192.168.2.10",
+      "subnet": "192.168.2.0/24",
+      "vlan": 20,
+      "interface": "nas1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth4",
+      "gateway": "192.168.2.1",
+      "router_interface": "router1-eth0.20"
+    },
+    "alternate": {
+      "name": "printer1",
+      "ip": "192.168.2.11",
+      "subnet": "192.168.2.0/24",
+      "vlan": 20,
+      "interface": "printer1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth5",
+      "gateway": "192.168.2.1",
+      "router_interface": "router1-eth0.20"
+    },
+    "restricted": {
+      "name": "guest1",
+      "ip": "192.168.3.12",
+      "subnet": "192.168.3.0/24",
+      "vlan": 30,
+      "interface": "guest1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth8",
+      "gateway": "192.168.3.1",
+      "router_interface": "router1-eth0.30"
+    }
+  },
+  "firewall_backend": "iptables",
+  "wan": null,
+  "intent": {
+    "source": "desktop1",
+    "destination": "nas1",
+    "allow_tcp_ports": [
+      47080
+    ],
+    "deny_tcp_ports": [
+      47443
+    ]
+  },
+  "expected_fault_effect": {
+    "class": "POLICY_PORT_REPLACE",
+    "mechanism": "A permitted destination port is replaced by a restricted service port",
+    "changes_desired_intent": false
+  },
+  "ports": {
+    "application": 47080,
+    "administration": 47443,
+    "multicast": 47001
+  },
+  "multicast_group": "239.252.3.1",
+  "router_interfaces": [
+    "router1-eth0.10",
+    "router1-eth0.20",
+    "router1-eth0.30"
+  ],
+  "phases": [
+    "baseline",
+    "fault",
+    "restored"
+  ],
+  "purpose": "Fixed runtime assertions; no scanner/verifier or general mutation-engine integration",
+  "implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+  "experiment_hash": "bb375d2bf5dec417a4ce0d60ea2a7714418c3a6bf5ea9985fb0fab2d228f1aec"
+}

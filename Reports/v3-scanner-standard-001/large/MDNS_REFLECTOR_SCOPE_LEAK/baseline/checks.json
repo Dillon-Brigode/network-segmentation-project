@@ -1,0 +1,447 @@
+{
+  "phase": "baseline",
+  "passed": true,
+  "checks": [
+    {
+      "check": "application health",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "connected": true,
+        "backend": {
+          "nonce": "nf3-e8a9e08e-baseline",
+          "identity": "server",
+          "peer": [
+            "192.168.20.11",
+            46085
+          ],
+          "local": [
+            "192.168.20.11",
+            47080
+          ]
+        },
+        "outcome": "connected"
+      },
+      "observed_monotonic": 15559.856025221
+    },
+    {
+      "check": "application health: backend identity",
+      "actual": "server",
+      "expected": "server",
+      "passed": true,
+      "evidence": {
+        "connected": true,
+        "backend": {
+          "nonce": "nf3-e8a9e08e-baseline",
+          "identity": "server",
+          "peer": [
+            "192.168.20.11",
+            46085
+          ],
+          "local": [
+            "192.168.20.11",
+            47080
+          ]
+        },
+        "outcome": "connected"
+      },
+      "observed_monotonic": 15559.856204529
+    },
+    {
+      "check": "administration health",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "connected": true,
+        "backend": {
+          "nonce": "nf3-e8a9e08e-baseline",
+          "identity": "server",
+          "peer": [
+            "192.168.20.11",
+            40383
+          ],
+          "local": [
+            "192.168.20.11",
+            47443
+          ]
+        },
+        "outcome": "connected"
+      },
+      "observed_monotonic": 15559.867410932
+    },
+    {
+      "check": "administration health: backend identity",
+      "actual": "server",
+      "expected": "server",
+      "passed": true,
+      "evidence": {
+        "connected": true,
+        "backend": {
+          "nonce": "nf3-e8a9e08e-baseline",
+          "identity": "server",
+          "peer": [
+            "192.168.20.11",
+            40383
+          ],
+          "local": [
+            "192.168.20.11",
+            47443
+          ]
+        },
+        "outcome": "connected"
+      },
+      "observed_monotonic": 15559.867640939
+    },
+    {
+      "check": "server discovers public",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "instances": [
+          "nf3-e8a9e08e-baseline-private._ssh._tcp.local",
+          "nf3-e8a9e08e-baseline-public._ipp._tcp.local",
+          "nf3-e8a9e08e-baseline-router.local",
+          "nf3-e8a9e08e-baseline-server.local"
+        ],
+        "records": [
+          {
+            "name": "_ssh._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-e8a9e08e-baseline-private._ssh._tcp.local"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-private._ssh._tcp.local",
+            "type": 16,
+            "class": 1,
+            "ttl": 4500,
+            "data_hex": "1b747269616c3d6e66332d65386139653038652d626173656c696e65"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-private._ssh._tcp.local",
+            "type": 33,
+            "class": 1,
+            "ttl": 120,
+            "port": 47443,
+            "target": "nf3-e8a9e08e-baseline-server.local"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-server.local",
+            "type": 28,
+            "class": 1,
+            "ttl": 120,
+            "data_hex": "fe80000000000000700e52fffe03c487"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-server.local",
+            "type": 1,
+            "class": 1,
+            "ttl": 120,
+            "address": "192.168.20.11"
+          },
+          {
+            "name": "_ipp._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-e8a9e08e-baseline-public._ipp._tcp.local"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-public._ipp._tcp.local",
+            "type": 16,
+            "class": 1,
+            "ttl": 4500,
+            "data_hex": "1b747269616c3d6e66332d65386139653038652d626173656c696e65"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-public._ipp._tcp.local",
+            "type": 33,
+            "class": 1,
+            "ttl": 120,
+            "port": 47080,
+            "target": "nf3-e8a9e08e-baseline-server.local"
+          },
+          {
+            "name": "_services._dns-sd._udp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "_ipp._tcp.local"
+          },
+          {
+            "name": "_services._dns-sd._udp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "_ssh._tcp.local"
+          },
+          {
+            "name": "7.8.4.c.3.0.e.f.f.f.2.5.e.0.0.7.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-e8a9e08e-baseline-server.local"
+          },
+          {
+            "name": "11.20.168.192.in-addr.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-e8a9e08e-baseline-server.local"
+          },
+          {
+            "name": "5.3.1.a.f.8.e.f.f.f.4.5.b.1.8.9.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-e8a9e08e-baseline-router.local"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-router.local",
+            "type": 1,
+            "class": 1,
+            "ttl": 120,
+            "address": "192.168.20.1"
+          },
+          {
+            "name": "1.20.168.192.in-addr.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-e8a9e08e-baseline-router.local"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-router.local",
+            "type": 28,
+            "class": 1,
+            "ttl": 120,
+            "data_hex": "fe80000000000000981b54fffe8fa135"
+          }
+        ],
+        "malformed_packets": 0
+      },
+      "observed_monotonic": 15562.879032848
+    },
+    {
+      "check": "server discovers private",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "instances": [
+          "nf3-e8a9e08e-baseline-private._ssh._tcp.local",
+          "nf3-e8a9e08e-baseline-public._ipp._tcp.local",
+          "nf3-e8a9e08e-baseline-router.local",
+          "nf3-e8a9e08e-baseline-server.local"
+        ],
+        "records": [
+          {
+            "name": "_ssh._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-e8a9e08e-baseline-private._ssh._tcp.local"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-private._ssh._tcp.local",
+            "type": 16,
+            "class": 1,
+            "ttl": 4500,
+            "data_hex": "1b747269616c3d6e66332d65386139653038652d626173656c696e65"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-private._ssh._tcp.local",
+            "type": 33,
+            "class": 1,
+            "ttl": 120,
+            "port": 47443,
+            "target": "nf3-e8a9e08e-baseline-server.local"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-server.local",
+            "type": 28,
+            "class": 1,
+            "ttl": 120,
+            "data_hex": "fe80000000000000700e52fffe03c487"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-server.local",
+            "type": 1,
+            "class": 1,
+            "ttl": 120,
+            "address": "192.168.20.11"
+          },
+          {
+            "name": "_ipp._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-e8a9e08e-baseline-public._ipp._tcp.local"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-public._ipp._tcp.local",
+            "type": 16,
+            "class": 1,
+            "ttl": 4500,
+            "data_hex": "1b747269616c3d6e66332d65386139653038652d626173656c696e65"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-public._ipp._tcp.local",
+            "type": 33,
+            "class": 1,
+            "ttl": 120,
+            "port": 47080,
+            "target": "nf3-e8a9e08e-baseline-server.local"
+          },
+          {
+            "name": "_services._dns-sd._udp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "_ipp._tcp.local"
+          },
+          {
+            "name": "_services._dns-sd._udp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "_ssh._tcp.local"
+          },
+          {
+            "name": "7.8.4.c.3.0.e.f.f.f.2.5.e.0.0.7.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-e8a9e08e-baseline-server.local"
+          },
+          {
+            "name": "11.20.168.192.in-addr.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-e8a9e08e-baseline-server.local"
+          },
+          {
+            "name": "5.3.1.a.f.8.e.f.f.f.4.5.b.1.8.9.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-e8a9e08e-baseline-router.local"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-router.local",
+            "type": 1,
+            "class": 1,
+            "ttl": 120,
+            "address": "192.168.20.1"
+          },
+          {
+            "name": "1.20.168.192.in-addr.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-e8a9e08e-baseline-router.local"
+          },
+          {
+            "name": "nf3-e8a9e08e-baseline-router.local",
+            "type": 28,
+            "class": 1,
+            "ttl": 120,
+            "data_hex": "fe80000000000000981b54fffe8fa135"
+          }
+        ],
+        "malformed_packets": 0
+      },
+      "observed_monotonic": 15562.879405543
+    },
+    {
+      "check": "client discovers public",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "instances": [
+          "nf3-e8a9e08e-baseline-private._ssh._tcp.local",
+          "nf3-e8a9e08e-baseline-public._ipp._tcp.local"
+        ],
+        "records": [
+          {
+            "name": "_ssh._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-e8a9e08e-baseline-private._ssh._tcp.local"
+          },
+          {
+            "name": "_ipp._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-e8a9e08e-baseline-public._ipp._tcp.local"
+          }
+        ],
+        "malformed_packets": 0
+      },
+      "observed_monotonic": 15565.909425865
+    },
+    {
+      "check": "client discovers private",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "instances": [
+          "nf3-e8a9e08e-baseline-private._ssh._tcp.local",
+          "nf3-e8a9e08e-baseline-public._ipp._tcp.local"
+        ],
+        "records": [
+          {
+            "name": "_ssh._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-e8a9e08e-baseline-private._ssh._tcp.local"
+          },
+          {
+            "name": "_ipp._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-e8a9e08e-baseline-public._ipp._tcp.local"
+          }
+        ],
+        "malformed_packets": 0
+      },
+      "observed_monotonic": 15565.910220516
+    },
+    {
+      "check": "restricted discovers public",
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "evidence": {
+        "instances": [],
+        "records": [],
+        "malformed_packets": 0
+      },
+      "observed_monotonic": 15568.940533067
+    },
+    {
+      "check": "restricted discovers private",
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "evidence": {
+        "instances": [],
+        "records": [],
+        "malformed_packets": 0
+      },
+      "observed_monotonic": 15568.941341607
+    }
+  ],
+  "completed_monotonic": 15568.941690423
+}

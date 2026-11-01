@@ -1,0 +1,52 @@
+{
+  "config": "small",
+  "fault": "MDNS_SERVICE_FILTER_LEAK",
+  "family": "mdns",
+  "directory": "/home/dev/info-sec-netfish/Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK",
+  "experiment_hash": "62e5728946d32b1cd4abcdc56f26cf03c1f0342c87576e95d33d070e1fe05733",
+  "status": "passed",
+  "started_at": "2026-11-01T18:46:21.648414+00:00",
+  "phases": [
+    {
+      "phase": "baseline",
+      "passed": true,
+      "scanner": {
+        "exit_code": 0,
+        "counts": {
+          "pass": 4
+        },
+        "results": "/home/dev/info-sec-netfish/Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/results.json"
+      },
+      "scanner_expected_exit": 0,
+      "scanner_validated": true
+    },
+    {
+      "phase": "fault",
+      "passed": true,
+      "scanner": {
+        "exit_code": 1,
+        "counts": {
+          "pass": 3,
+          "violation": 1
+        },
+        "results": "/home/dev/info-sec-netfish/Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/fault/scanner/results.json"
+      },
+      "scanner_expected_exit": 1,
+      "scanner_validated": true
+    },
+    {
+      "phase": "restored",
+      "passed": true,
+      "scanner": {
+        "exit_code": 0,
+        "counts": {
+          "pass": 4
+        },
+        "results": "/home/dev/info-sec-netfish/Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/restored/scanner/results.json"
+      },
+      "scanner_expected_exit": 0,
+      "scanner_validated": true
+    }
+  ],
+  "completed_at": "2026-11-01T18:47:22.767471+00:00"
+}

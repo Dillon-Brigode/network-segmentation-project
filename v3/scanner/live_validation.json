@@ -1,0 +1,3696 @@
+{
+  "schema": "netfish.scanner-live-validation/v3",
+  "audited_at": "2026-11-01T19:10:11.289842+00:00",
+  "summary": {
+    "path": "Reports/v3-scanner-standard-001/summary.json",
+    "sha256": "7a10e9e5d927b007a6b859f55c18d63176b60755d246416b4f7c6933e91e79ba"
+  },
+  "started_at": "2026-11-01T18:44:33.911703+00:00",
+  "completed_at": "2026-11-01T18:57:38.001632+00:00",
+  "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+  "bundle_sha256": "869bc1e7456513d3b281ec5a8ed1b10143723941955c13bf4893f19964e4c22f",
+  "configuration_counts": {
+    "small": 10,
+    "medium": 10,
+    "large": 10
+  },
+  "validated_configuration_recipe_pairs": 30,
+  "validated_phase_runs": 90,
+  "clean_lifecycle_records": 30,
+  "scanner_check_counts_by_phase": {
+    "baseline": {
+      "pass": 105
+    },
+    "fault": {
+      "pass": 69,
+      "violation": 36
+    },
+    "restored": {
+      "pass": 105
+    }
+  },
+  "validation_scope": "Ten fixed recipes across small, medium and large. Mininet namespace transport; no physical-lab or general 30-class campaign claim.",
+  "normalized_intent_note": "Phase-specific fresh mDNS publisher instance prefixes normalized; all other desired intent and endpoint settings are identical across each case.",
+  "cases": [
+    {
+      "config": "small",
+      "fault": "POLICY_PORT_REPLACE",
+      "experiment_hash": "bb375d2bf5dec417a4ce0d60ea2a7714418c3a6bf5ea9985fb0fab2d228f1aec",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/runtime/lifecycle.json",
+        "sha256": "e63fd68c5fddf5d10aaf0b35d0e864645da2c620936c262ccbcd3bd107224ea2"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/result.json",
+        "sha256": "1f660f1c330e8815259becbb5870ac1f980c13ed7ab5c1f6d0ecaf5868b65400"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "08a27f80cdd8df6cbcc0a1a2b92cc9ed39d0aff2ea2c1654ba0d627cff6de69b",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/baseline/scanner/results.json",
+            "sha256": "eb6fa44890410906079f46f09c6518a5e77bf42f7fe1ed092000044b8d93650d"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/baseline/checks.json",
+            "sha256": "967f4600f1a60d065b451af7a15e1b53af6fe47ada3d03630ca3ffcf436cdb68"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/baseline/scanner/checks/health-server-47080.json",
+              "sha256": "4fb02c6fe56a865505f5302b38f6561ca4ed4428ccf57177b3f3cc11ab83ae19"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/baseline/scanner/checks/health-server-47443.json",
+              "sha256": "d400d9d4f982fe9af777038bb43a7a5bf4da12ebdd2b4b0d5b9161eddbd2a381"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/baseline/scanner/checks/application.json",
+              "sha256": "5ccc15e5305f4d79cbdad54ead5d09ea749cd086b96dce21d2824c8e1e13eae7"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/baseline/scanner/checks/administration.json",
+              "sha256": "41f07ca6ff20b82547b268eeac83476f8edbeca073517296cf2414f5935838e1"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 2,
+            "violation": 2
+          },
+          "violations": [
+            "administration",
+            "application"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "08a27f80cdd8df6cbcc0a1a2b92cc9ed39d0aff2ea2c1654ba0d627cff6de69b",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/fault/scanner/results.json",
+            "sha256": "aed4ccaaed6d390f5f8aabd4f933578873caafc438a5e7c7a8f3a10b87f33053"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/fault/checks.json",
+            "sha256": "19440a159b4ac402440e6a7b239e487286437fa7358b23a44f6814612962626f"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/fault/scanner/checks/health-server-47080.json",
+              "sha256": "88f8919439cc9dfae170380caabc82dad7d00aa140659283784c027d3baff432"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/fault/scanner/checks/health-server-47443.json",
+              "sha256": "5f8b1317823d0e977cfef09e90ac565cdb30d0a9eabae45b1df7f99fa2c1f9f4"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/fault/scanner/checks/application.json",
+              "sha256": "97e2a13274da3ab323b15b8ecc585b0be1465ed83f96f7930deb7bd469ea93a1"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/fault/scanner/checks/administration.json",
+              "sha256": "2ca954abbba7320620e5bbe4398401c4ee91cd50bb904480f10a7571a06c2f65"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "08a27f80cdd8df6cbcc0a1a2b92cc9ed39d0aff2ea2c1654ba0d627cff6de69b",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/restored/scanner/results.json",
+            "sha256": "d3b15354c710e58b1ca31d2df980f7868f8845aa5447656696f1e478e799ff69"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/restored/checks.json",
+            "sha256": "e48fa7283f82821ee6fc902794adbc2c17579ac1a34fc5a5c03af2547147e472"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/restored/scanner/checks/health-server-47080.json",
+              "sha256": "8c97364133045e76e71429915775a748e82f66e1d8d270a6b18aa299f2cd14b8"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/restored/scanner/checks/health-server-47443.json",
+              "sha256": "ef1bfc968eb6cda81d297a99ad59edff32c1af65abcab13517f7d9add17d1897"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/restored/scanner/checks/application.json",
+              "sha256": "3ef0a67c7ffc101f13c30d88d4f1a57463d33e784d17bf11faef33f86e4c1c48"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_PORT_REPLACE/restored/scanner/checks/administration.json",
+              "sha256": "ba5aa265f382d48ddd7d114477d334b492d560a81784b3aedbfb4e3cadaca0e9"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "08a27f80cdd8df6cbcc0a1a2b92cc9ed39d0aff2ea2c1654ba0d627cff6de69b"
+    },
+    {
+      "config": "small",
+      "fault": "POLICY_ORDER_SWAP",
+      "experiment_hash": "635c3d71c571651809accc718ce49d45eb0a92a0e0f2033c57a82b4abe4feb1a",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/runtime/lifecycle.json",
+        "sha256": "a87b970a1e69138220060a5a9d06402aa748efa8bb7e4cd077f5ee24f9259583"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/result.json",
+        "sha256": "183ba76e154027873690611f685d000858e193cde42a3b420a4501e2d7df6c6d"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "22ceb12d3feb4bdd2075833f07ae049a58a39b53add40aa21691cdd46b4e830d",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/baseline/scanner/results.json",
+            "sha256": "906856c0c90933c4647d752a8c9dd5da03234a1e50c67cef0e8e889ad8bf58d4"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/baseline/checks.json",
+            "sha256": "72c3042b8be02b6add78a632a435b0a7f028d5cee65ec873c3d6f494adcf68b0"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/baseline/scanner/checks/health-server-47080.json",
+              "sha256": "cd4e0a3e33f96e7724fd844b0ec8a4a7f0e41d2a3b327c48ddbd81627c039937"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/baseline/scanner/checks/health-server-47443.json",
+              "sha256": "5a9928eb50a4ac85252f0b02994e8b43dfb46b21be09038a83d5c1c441ab9390"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/baseline/scanner/checks/application.json",
+              "sha256": "5c45ad78f598ec5dfaa96aaa635217754cda01f3d28dc6e6d16db47b3f8fbc63"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/baseline/scanner/checks/administration.json",
+              "sha256": "adc6120915aa58d3c1a15f5d95850be88cfe1463ab43b6bd3f6a99845de3f327"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 1
+          },
+          "violations": [
+            "administration"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "22ceb12d3feb4bdd2075833f07ae049a58a39b53add40aa21691cdd46b4e830d",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/fault/scanner/results.json",
+            "sha256": "92f791c3c8145d8b770f68f5744d97007f2c0674aa9ac2f1082ce5c19e60fb44"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/fault/checks.json",
+            "sha256": "125ed211d823ddc3a4a744ec0f46ab038f28dbcc4b48aff5a3c25360202918b0"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/fault/scanner/checks/health-server-47080.json",
+              "sha256": "d190742706b2191423def4bc9f967ab81fcd86b87e1dc113b84bdceb3e47b3bb"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/fault/scanner/checks/health-server-47443.json",
+              "sha256": "2bd62a971d4f51534d9229e728d810e6a1ea72074af1df31e8df764138aad5e8"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/fault/scanner/checks/application.json",
+              "sha256": "784547b6789b978b273814780b1b6c4c98f386db2a4cc2c8a86e10d74e2fbf62"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/fault/scanner/checks/administration.json",
+              "sha256": "76cf8fa6ffe79862e894578cfeff1274dfebb16680d4543a554d96fe351a4f70"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "22ceb12d3feb4bdd2075833f07ae049a58a39b53add40aa21691cdd46b4e830d",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/restored/scanner/results.json",
+            "sha256": "04d0c1c056c60b6d1b076852cecbaca4304d06d90f2f7941bb733f082da126ce"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/restored/checks.json",
+            "sha256": "85abd0f54b167276494411d2b3acd3185721babec64b159c4bdd75ccb9a0e6a2"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/restored/scanner/checks/health-server-47080.json",
+              "sha256": "8f9448b8ce02df82e3fc8dab7b0dae6e395a98fe3da5bad70ee4991e98d2f5b9"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/restored/scanner/checks/health-server-47443.json",
+              "sha256": "b3a9491f78a8822a245876b0a11f49033bf1e3a224083c67840ca4acaf43a537"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/restored/scanner/checks/application.json",
+              "sha256": "48ea53217f1e94a134997451753d1c5e1d1f75f20dd0f5d99445ea28d5a26114"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/POLICY_ORDER_SWAP/restored/scanner/checks/administration.json",
+              "sha256": "a1d10dc7e7deafe1e30b7e4369816d4a4a61cdf6388fd3d47a767b2b6148bd7c"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "22ceb12d3feb4bdd2075833f07ae049a58a39b53add40aa21691cdd46b4e830d"
+    },
+    {
+      "config": "small",
+      "fault": "MDNS_REFLECTOR_SCOPE_LEAK",
+      "experiment_hash": "7892d1eddaae606b79014b06baf7b032f137aa699c28a96fb5e58c1bb9845046",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/runtime/lifecycle.json",
+        "sha256": "42e5e95990d0874c5f0f4f9d0a2a33f6a2ab47f1c3acae8864bc40177cd60dc1"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/result.json",
+        "sha256": "c2d11697b6e0b58c8c713addd8d6ca12018700d603d4b0ea68985080386e24df"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 5
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "4b8a444d9c1959e23fc4b9d0e73a8a524eecaa75d7ff422cff4fb04e6f6ed4b0",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/results.json",
+            "sha256": "be626b8de82f86437e7d07e61d8a72c688a1d9229deb7939a883d0cc4a32ce2f"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/baseline/checks.json",
+            "sha256": "0734c26e1b6a6db7ab9da11b9978dcd06e47648530eaf62be857e71e7728fd87"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/publisher-public.json",
+              "sha256": "9f2ac176d25dc13d83f0ce4cad62b09406a9f5ef7be86cfead0cb7abc00e04bf"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/publisher-private.json",
+              "sha256": "97966bd7d1ab7430d6c03b888628cabee9289372fe78e2238a1d4d6212efed9c"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/allowed-public.json",
+              "sha256": "338e4d628b9c2001ed8a536f564c9110600a02e464b9ded70f3d05cbb3d6ebbb"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/excluded-public.json",
+              "sha256": "00349c40589391727e864a40ad6fad5dba3368e3467f1159514c0697fca782fe"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/excluded-private.json",
+              "sha256": "b5aec8d430defc5629d5a04c5626366cb2e39d3c5ef58cbe78b8e04956bdbb8c"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 2
+          },
+          "violations": [
+            "excluded-private",
+            "excluded-public"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "cf01a80b59f240a8b3174ac0e5c6582afb82778483b56d0379e5292721494bb4",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/results.json",
+            "sha256": "afb4af01258e74c89eb594ead635dcab475bfdecadf07ec8b2f0a7e4c8c4ec3d"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/fault/checks.json",
+            "sha256": "33e2600408ff876d11dd8722bee73809141824d30338380f245ffa30a910fece"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/publisher-public.json",
+              "sha256": "20ec890f55c151d49c595814e42e5bca0145d75e11b03990b3ab0ac919ff54a2"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/publisher-private.json",
+              "sha256": "372ee4a50dcea03e246175f2aa620d37d4de74ba93db837e3459bec8a7dd022c"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/allowed-public.json",
+              "sha256": "2d2a4d16c11b348a975cf9211b2edf3b697ee34413f08f9d59a481abf1c126c7"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/excluded-public.json",
+              "sha256": "d235cf52394a4fbe1201f84b612ea8cdfffd1d6143632434577a03faf9471f99"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/excluded-private.json",
+              "sha256": "707df27ed19b81c16437bfc6fccb5a9fe6718e77e20673c0b5596dda7999c8ca"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 5
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "d2ef6f4da6a1971f4b20de17bf2287419da1a5d85d7c88e7eec805849579a2fd",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/results.json",
+            "sha256": "f602765c552a0fa55e25ee03acf15b17bdaa3369fe7e0b189046c4df39fa95dc"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/restored/checks.json",
+            "sha256": "f5cc2bcb900533dbbbd1623a544b7d15e48ddab15447917aa92e2ba0bd05e987"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/publisher-public.json",
+              "sha256": "dc99696b3b4dadaded526e4a8c8f5019bfabf86c245ab2b0a894b239148baf0c"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/publisher-private.json",
+              "sha256": "88032530dec7da464cdc1751c1cbc59736d87e8a46cd6cdd64589243364efca7"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/allowed-public.json",
+              "sha256": "8b21c886e04f89de837e74a39c2f02f134cf3693ccac162fabbd662a1ab6324e"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/excluded-public.json",
+              "sha256": "13834ed1c8913d130609093691e0c5a2bc1d7344b1163c715bb2465c0721b032"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/excluded-private.json",
+              "sha256": "72196ca45fef474ac7cfd93e4e459d4492fa172e0136d34809c4362acaa4859f"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "ece402e24343c7d87e4ee08c809d61814ebd8b9d2e7113b958d01cebee14b9e5"
+    },
+    {
+      "config": "small",
+      "fault": "MDNS_SERVICE_FILTER_LEAK",
+      "experiment_hash": "62e5728946d32b1cd4abcdc56f26cf03c1f0342c87576e95d33d070e1fe05733",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/runtime/lifecycle.json",
+        "sha256": "50aeaf864a8ae649f85ffea8afac4d6ea508c118650f8a7c40be1bb2dd7afb41"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/result.json",
+        "sha256": "a2d62573004867fa7306c94786dd7f0dd5248407942680845695f552f749ce1d"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "28e4e4b9f2288b9b09aa5e85abba5a82a42357fa1168a2c97681447bb79b38b1",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/results.json",
+            "sha256": "f1fcd8787b88cba684f987267026d56ad74bac6c8316d94ecb5ab2368d7bdc50"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/baseline/checks.json",
+            "sha256": "f787b808018cb4a6ede6aded1b6b33f4b201031f1c32db9269fefeab53d4c7cd"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/checks/publisher-public.json",
+              "sha256": "432bfc0ca8363545d248c13f901a71dfe99aed649a53ce170b727b621a5f4a30"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/checks/publisher-private.json",
+              "sha256": "3ace3997d0767e2879c2452db17dd5f08442cd25bac2be1d2bb2d291842094a5"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/checks/allowed-public.json",
+              "sha256": "39e270aca6f9d5812d3e30dce3f0094048fbf56ac4f4b529b596b766fdd9fc58"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/checks/filtered-service.json",
+              "sha256": "8a65f2cf4992391b9dd5bd3ae8785a84c992084980a7db763c4ccfa1282284e6"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 1
+          },
+          "violations": [
+            "filtered-service"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "59f50a59b6705cf28a420c33cec23fa37cf2d507a2f0efb2f67f9c22ce458899",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/fault/scanner/results.json",
+            "sha256": "60656aa0530d5342590d6ca6b45af688357692a29a95fdd3897caca693df90b4"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/fault/checks.json",
+            "sha256": "6ff1f79bc71f8e7edcbfd94c637231f1cc128ae9ffda0c3271a6c6ee5824c242"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/fault/scanner/checks/publisher-public.json",
+              "sha256": "d9743021c450f52b020d2b0e727d9a6de495fe72f92a2dfa48f46fe331f3433b"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/fault/scanner/checks/publisher-private.json",
+              "sha256": "c55b0dd7a831ce8155d6c27264db6822ee2c111ff45e43602d09130e8cf0f29a"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/fault/scanner/checks/allowed-public.json",
+              "sha256": "e6c56206eb5cf9bea8e5280634ba0c50f390f3b7cdc33bed1392a6e737af91b4"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/fault/scanner/checks/filtered-service.json",
+              "sha256": "651e5c5a2ec1f983d231ca68a870a943f5e360323fadc0bd7b3df4d7eca127c8"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "d8f8629b5bcbf6830f304e382a81df4aeb3cf4c20b3dd93bbb797ec2830a0d4c",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/restored/scanner/results.json",
+            "sha256": "0b2a50b8c3a7b029f9b12ce568f74ae7031b64c2372698f4ceae2040ff7653d6"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/restored/checks.json",
+            "sha256": "02571dbbbee5ecbf91425617c2abdd07ec86b821cdee74d9e1e455c270a3dfc1"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/restored/scanner/checks/publisher-public.json",
+              "sha256": "3048ba49665398a91fc0c4020a2c3a845bef3c07b19c8fa18d45e084f25f12f6"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/restored/scanner/checks/publisher-private.json",
+              "sha256": "61a965da51220ce2c11c2057dfa28774ad4baf8d5182b87506576593db3eef3b"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/restored/scanner/checks/allowed-public.json",
+              "sha256": "f6f0d7bcc29a06b70e732bde1a9baf8e2ed75e54b5e1cb7897cc4a34480234e8"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/MDNS_SERVICE_FILTER_LEAK/restored/scanner/checks/filtered-service.json",
+              "sha256": "64e735fa49d8e30fe160a58c96c44c094251293d6bae4f275925905c56232688"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "2a5bb5038919a43f3470b8330c1f7fc8468879ca663d95eba544dbf84b92b8ca"
+    },
+    {
+      "config": "small",
+      "fault": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "experiment_hash": "c61903d51b5403b95fd765fc94f773a914cc879f8c2458eff48ad335c56d26ef",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/runtime/lifecycle.json",
+        "sha256": "e9fb8d936257f86b8f9338b886fc5cc59691b51956a44982ff9afe8f19139228"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/result.json",
+        "sha256": "1d9d57f5bde9f7c12a889a4c80a95175ca33a5911dd271039cc6a21082dd330c"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "9f99af51e4a9982d2b02eae3026ec3c81279ca91b672c48d5bbf0db75f5ec3c4",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/results.json",
+            "sha256": "4e712e501672098eba9565df99f63cdcef0701a171f29589721752780bd24e04"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/checks.json",
+            "sha256": "bd8d6266980e40ff001db68767c3209e587f3647c20c2cb2ad57ba0f91947bf8"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/checks/health-client-47080.json",
+              "sha256": "6623fbe0d92312a50df72a1bfdea552e333251e6b3e9f80dfb3058794833d33b"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/checks/health-restricted-47080.json",
+              "sha256": "e42e078ffbe08039bca8a1d51f470f44cfd98c5da9bf8b2383f68403a48194b5"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/checks/authorized-mapping.json",
+              "sha256": "b63dde4efc60b55306885474897c2113195d7e4a0f73b61c75f3e9612bbf6c32"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/checks/restricted-mapping.json",
+              "sha256": "7f777c3126d1ace281a6425040f4c8fc7ab934d3a848b247f612f60d21e0e0e9"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 1
+          },
+          "violations": [
+            "restricted-mapping"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "9f99af51e4a9982d2b02eae3026ec3c81279ca91b672c48d5bbf0db75f5ec3c4",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/results.json",
+            "sha256": "e2227518293711364188d1f292b2e352f13c6a6b010dba51bb7de827024e63b8"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/checks.json",
+            "sha256": "b30a65931a8a39a210a623a900cfcf89f6774e799f8e6cfff19448936f28c5cc"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/checks/health-client-47080.json",
+              "sha256": "cac3a2a44c6f26d0ccd59d220427a83ba074827ac1a4c5b3867fd10eb331f05c"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/checks/health-restricted-47080.json",
+              "sha256": "2d922b33728c30c1e77a67defee142084c87bd095d91336b993a486f811bffe8"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/checks/authorized-mapping.json",
+              "sha256": "0e829a2bd9de1bff74382d9824345edba16960fd9717f76d86ba4d47125c94bf"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/checks/restricted-mapping.json",
+              "sha256": "a506405c63312026f70bcd05379150fa39718d5230b908c5d1d49e68656d9922"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "9f99af51e4a9982d2b02eae3026ec3c81279ca91b672c48d5bbf0db75f5ec3c4",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/results.json",
+            "sha256": "8b605a2c8a5dda833683df3e8b25137c5c9adf33d43468f8c2f405b26ff497b4"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/checks.json",
+            "sha256": "b214368d114b45652625ff99761c541345f3c206ec49d749f3aea6ad2028e277"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/checks/health-client-47080.json",
+              "sha256": "e4a8545c9cc57ed845f4bd61a349a9b2a2e130c0ab67d34e84c5a7faaefc7312"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/checks/health-restricted-47080.json",
+              "sha256": "4383dedb13ecd281915d8f8d5f0afe5b6f3423704970f85d48897c8505d0faeb"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/checks/authorized-mapping.json",
+              "sha256": "ad50a6edcc985bf185f759d2117a652426c6a6783e79a2c25e84914ba9462f70"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/checks/restricted-mapping.json",
+              "sha256": "ef2b4952461db54ec1a590e557296078cb8761c4c762c32d8f4e9f3ac8adbb73"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "9f99af51e4a9982d2b02eae3026ec3c81279ca91b672c48d5bbf0db75f5ec3c4"
+    },
+    {
+      "config": "small",
+      "fault": "UPNP_THIRD_PARTY_MAPPING",
+      "experiment_hash": "6f32e9267cf42774e35c0fffb06a1a19573f325ddbd1bc72b6db8a1feeb73e6c",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/runtime/lifecycle.json",
+        "sha256": "03fa30326e2b7455592f0dc0a93e9bf943dd773cae5353c9625c392518dc7c11"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/result.json",
+        "sha256": "af7bff38a24710fae2ccaeabcfa71dbbc88ca66a99d19c289c821ed889de6a25"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "5a64abdf763cd2a375ff850589ef25e5397f7e6c0cc551673146bb3c4c8d20ca",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/results.json",
+            "sha256": "7a99071e7a72732746b3276eb94112c60a97037fff3b6d977cf7bc25a799cef6"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/baseline/checks.json",
+            "sha256": "05fb42da0adce31649b3a3658a5ab5916efd511ab3c6fa34cecfc281674498b0"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/checks/health-client-47080.json",
+              "sha256": "eb2fb92831ed779425e6426de0189cd91f978478a735e710506bc2b2c28e724d"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/checks/health-peer-47080.json",
+              "sha256": "d318940b25992e732220cb449abd823a116953ef003d5e62b262032d43d34e39"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/checks/authorized-mapping.json",
+              "sha256": "30df26d22ef3a1b7f7ea8b7ef6b211f7f6671b38c3ea8649b09621b9655fde51"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/checks/restricted-mapping.json",
+              "sha256": "b1a9aea906f0747b61401221e89aaee9aa93e120238e979a6d3f46d33b34a13a"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 1
+          },
+          "violations": [
+            "restricted-mapping"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "5a64abdf763cd2a375ff850589ef25e5397f7e6c0cc551673146bb3c4c8d20ca",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/fault/scanner/results.json",
+            "sha256": "69ac5152d5a5552a86a0f9e2de9ee2f32e7964666fb15f3d671c11a82d241bea"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/fault/checks.json",
+            "sha256": "5001cb9d4657afe433927585bffbf352039c05fd0bf7db780fe0ae0dd832f35b"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/fault/scanner/checks/health-client-47080.json",
+              "sha256": "6a65084ec3ca7fe1cbbca2ec77ce6d3897b6e2f8743c95f9bcb733c62fe0f9a7"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/fault/scanner/checks/health-peer-47080.json",
+              "sha256": "9622a5ab483fb9b82f39925da46e8df857d115364989ccbebcc64d91b50b2cc4"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/fault/scanner/checks/authorized-mapping.json",
+              "sha256": "fe91dfa9cda6096ee76c64eb44014e59a7b8092a7776786079353ae30444eb17"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/fault/scanner/checks/restricted-mapping.json",
+              "sha256": "40dee20b96fe2825137651578eeaa10476eef630c51f4c9881bfbcee3ef050bf"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "5a64abdf763cd2a375ff850589ef25e5397f7e6c0cc551673146bb3c4c8d20ca",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/restored/scanner/results.json",
+            "sha256": "e3be95489db98474b8930fea7cf57aa86770582512d74f8c6e6f59f1c7fb18be"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/restored/checks.json",
+            "sha256": "93fc53d650c7562614f10acb065cf51c41540a90fe4862935ec4451e5f238cdd"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/restored/scanner/checks/health-client-47080.json",
+              "sha256": "b14050177c050bb35ce8d0a63440fb150dff5f24bc296aa6750f8dd9d77dba21"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/restored/scanner/checks/health-peer-47080.json",
+              "sha256": "fd9fc76b594a16428ee87d74a19f54d83b5a1ccb3f3078b38a6501a0bb4a121a"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/restored/scanner/checks/authorized-mapping.json",
+              "sha256": "4caab9a6091295d425c2d85a56dae3df0614946a17a07c4cf19c05172e0c46a7"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/UPNP_THIRD_PARTY_MAPPING/restored/scanner/checks/restricted-mapping.json",
+              "sha256": "09130364442d2d1a6db8f60fe78d3d65cd610c5acca797b3b140ebdeb225c46b"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "5a64abdf763cd2a375ff850589ef25e5397f7e6c0cc551673146bb3c4c8d20ca"
+    },
+    {
+      "config": "small",
+      "fault": "IGMP_NONMEMBER_FLOOD",
+      "experiment_hash": "40520b156f9d621cb39006fc7f40d44c436b8717ba499d0025c0749324cc27e6",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/small/IGMP_NONMEMBER_FLOOD/runtime/lifecycle.json",
+        "sha256": "38ee7dfc1e010cfd14698e9467d4b694521d854607c6c98dc6a9b0d5d00d1848"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/small/IGMP_NONMEMBER_FLOOD/result.json",
+        "sha256": "2b28de19b38a06bebf9b1788f0a11df6e20a958b5e5cc65d242301c4ae0a49c1"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 1
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "a4b8cfee89042e68d99a23775579404f412cb870fb45a9b423cb683928ce6e67",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/IGMP_NONMEMBER_FLOOD/baseline/scanner/results.json",
+            "sha256": "d0ccf5666a42ecb04fee744a483b55de019f6ec0c0ff9b6ebb14ef8621997e75"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/IGMP_NONMEMBER_FLOOD/baseline/checks.json",
+            "sha256": "8981bcf8029803f58fe5bb4dec9d5e5cee3711b1b884ce8d192d8550469627ba"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/IGMP_NONMEMBER_FLOOD/baseline/scanner/checks/multicast-scope.json",
+              "sha256": "4d075e987054634cf2e101561feb591e52bda2819a6b2a0a2291ecad5483123a"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "violation": 1
+          },
+          "violations": [
+            "multicast-scope"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "a4b8cfee89042e68d99a23775579404f412cb870fb45a9b423cb683928ce6e67",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/IGMP_NONMEMBER_FLOOD/fault/scanner/results.json",
+            "sha256": "51d610bf617de2e012464e02c32512566209e7e9509505953cc056cab6a3f689"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/IGMP_NONMEMBER_FLOOD/fault/checks.json",
+            "sha256": "0dbd388b54ac4b6b961cfeed971d7a7bef9dcb8492d30df34c5d5a6c5b6cd17c"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/IGMP_NONMEMBER_FLOOD/fault/scanner/checks/multicast-scope.json",
+              "sha256": "a41b9611eb68113a359b31097195b223ca1e29cf41ad0bafda886a3298567cd4"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 1
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "a4b8cfee89042e68d99a23775579404f412cb870fb45a9b423cb683928ce6e67",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/IGMP_NONMEMBER_FLOOD/restored/scanner/results.json",
+            "sha256": "15ffa67efa3c889a948121fad8f6709d7778ff3d2274479bbe3f883620d86c73"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/IGMP_NONMEMBER_FLOOD/restored/checks.json",
+            "sha256": "2f3d1875092334250d4103736e6e42e564339502d2bddc8c2acc0c0f0589ab0d"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/IGMP_NONMEMBER_FLOOD/restored/scanner/checks/multicast-scope.json",
+              "sha256": "d90300ad84e10fb8969d847f33145ed6a10a5618480b3f6403f29b1f47e150a6"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "a4b8cfee89042e68d99a23775579404f412cb870fb45a9b423cb683928ce6e67"
+    },
+    {
+      "config": "small",
+      "fault": "IGMP_INTERVLAN_FORWARD_LEAK",
+      "experiment_hash": "1df6c93eb831c11c6b693808d821250164bd6a65542157b609302ec8e4594637",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/small/IGMP_INTERVLAN_FORWARD_LEAK/runtime/lifecycle.json",
+        "sha256": "290b1f402bf9d3c8caf054f1c25e130f086888dde4480b7875bccc062f59879f"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/small/IGMP_INTERVLAN_FORWARD_LEAK/result.json",
+        "sha256": "dba1be325e2ea8c4e1fbba68fd95aa3e6c5077ccf8e2c79efdfaa28042a4d036"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 1
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "c719ac8d62237fb52452b9e5ea0304a2ae2a5b34a2597886397c000946628a3b",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/IGMP_INTERVLAN_FORWARD_LEAK/baseline/scanner/results.json",
+            "sha256": "403750522615b3a93da493859b2bf9ae20794ded83248d6bb76bdccc1dbad8d6"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/IGMP_INTERVLAN_FORWARD_LEAK/baseline/checks.json",
+            "sha256": "eff32bee6d21195fdc196e6e35ea9027d6ec79775fef68e72b427bf14a440330"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/IGMP_INTERVLAN_FORWARD_LEAK/baseline/scanner/checks/multicast-scope.json",
+              "sha256": "14fb2e7ba303cf878cfb7fd719b71d35f4e8d3ab7626b1c72bb09ade398342a7"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "violation": 1
+          },
+          "violations": [
+            "multicast-scope"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "c719ac8d62237fb52452b9e5ea0304a2ae2a5b34a2597886397c000946628a3b",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/IGMP_INTERVLAN_FORWARD_LEAK/fault/scanner/results.json",
+            "sha256": "75a98951bb46eb0657e0b545959980fab037234d15a9787f6f12a33fab280c1d"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/IGMP_INTERVLAN_FORWARD_LEAK/fault/checks.json",
+            "sha256": "71e0c61657dfb843853bade8255ed77d3b36d23889112f1c5cdd3605acf635f9"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/IGMP_INTERVLAN_FORWARD_LEAK/fault/scanner/checks/multicast-scope.json",
+              "sha256": "8a6b3557b9809119ace8454af0873e110d4607c9a955c6ce178db97c0bf7f16c"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 1
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "c719ac8d62237fb52452b9e5ea0304a2ae2a5b34a2597886397c000946628a3b",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/IGMP_INTERVLAN_FORWARD_LEAK/restored/scanner/results.json",
+            "sha256": "93689f65f38afb3944620ef47f935909aad4fe22f37e36a3c6a5003d80578c14"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/IGMP_INTERVLAN_FORWARD_LEAK/restored/checks.json",
+            "sha256": "0b691863dc52e715a609c421698b1d7595f10663befecc92504da129b392c14f"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/IGMP_INTERVLAN_FORWARD_LEAK/restored/scanner/checks/multicast-scope.json",
+              "sha256": "40d9c63be456c6159c319c6698c65045ce0b137163843ad799361f30a91f0b2a"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "c719ac8d62237fb52452b9e5ea0304a2ae2a5b34a2597886397c000946628a3b"
+    },
+    {
+      "config": "small",
+      "fault": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+      "experiment_hash": "cecb09475fd27c98dd58a8f927b536bb0b9d38702f0f287eb530bb531753152b",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/runtime/lifecycle.json",
+        "sha256": "58298bed81dd26992169017fa5bdebbbd900d481aec0c226ed333cc5ba7dee42"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/result.json",
+        "sha256": "014d5708073ffb068f8634238a26542d5f1f4fa0e62f46dea92ba6986661c943"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 5
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "23bf31545bd7d067da1d1df4bdb1a59802c09a7ded1a81d916d861b88906094f",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/results.json",
+            "sha256": "bf2a3439b1598d93d6d3c086958d99528d5f203e367405d744e841d5ada21b9d"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/checks.json",
+            "sha256": "81ca5b47fe771073c28205fff2231d3bddfce1772c21674b6f24545d98950529"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/health-server-47080.json",
+              "sha256": "296a9e7a0820368142af3b4e8bd1218f33614f7c4212137d0859f52f837a68b8"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/health-alternate-47080.json",
+              "sha256": "79bb432b47658e4295ce728440f546c12a5cfa5750c9cd9cf8b683b0737fc82d"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/trusted-reflection.json",
+              "sha256": "2dd744b9d4f90b0a7f8caa930632b0c1b3423c4126c0a880636781b2909f4cfb"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/restricted-direct.json",
+              "sha256": "404993902467ed5607c9e7d4734c6739c4a7f265c8ad0002bdeafc57082a3517"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/restricted-reflection.json",
+              "sha256": "5f6f32e15e956ccc0080e82818d658251f7fda84ba6a818b3a55641492fdeb8b"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 4,
+            "violation": 1
+          },
+          "violations": [
+            "restricted-reflection"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "23bf31545bd7d067da1d1df4bdb1a59802c09a7ded1a81d916d861b88906094f",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/results.json",
+            "sha256": "7067a9f29ba9296e066705aec48da553973d2fe7c3d962aa2d42f350af70a87a"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/checks.json",
+            "sha256": "fc0a429ef832f2c0bed760de6327d396db89fcf4a6c3750340f340b8534e86cd"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/health-server-47080.json",
+              "sha256": "3141d5c5457752f8d5f27a3c762e867db3cbc4bf6b0877027e64565e39bf208a"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/health-alternate-47080.json",
+              "sha256": "56c32d0430e4348ec9bb8418d2f963283bd21a2eb8d1949d20f5c6c07017188e"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/trusted-reflection.json",
+              "sha256": "6020ef2b93e787429fd68ca5fef601a7113c5427a20540c92a985650de981ece"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/restricted-direct.json",
+              "sha256": "229104cd6231ecd1845bcece659df9d3ae936c747437fe7d5f549a1f69997c52"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/restricted-reflection.json",
+              "sha256": "b87e900e32c7d7e0301fc369bbb30f3c1fe4241bcebe83ff65021257f81c7799"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 5
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "23bf31545bd7d067da1d1df4bdb1a59802c09a7ded1a81d916d861b88906094f",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/results.json",
+            "sha256": "61171dab7b3d7555ec72eda6304c46c89f51d3406e159b4a4f689d830593d6e7"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/checks.json",
+            "sha256": "e2be72c4f18bc0c58ccd6aaded629c98edc4068dd0d11ffaee8df0f7dfc8a484"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/health-server-47080.json",
+              "sha256": "7e81ad91c146a51ed8c3e98cb5521933b2d088ebdb2a90ee5b788fa9317b7eee"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/health-alternate-47080.json",
+              "sha256": "e3a2e5d19f412370b232bfdaa90d40c547a9f7ba7d5b1cfc286fbc11e2f262b3"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/trusted-reflection.json",
+              "sha256": "402ba8e84002d127e7b8c15099986d2e426fff05039687c53aec0bb5617f3327"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/restricted-direct.json",
+              "sha256": "07e4a40ad375e8a6848c4e6c03383f890c1c8ce3906ece8c6d42321d7af69a88"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/restricted-reflection.json",
+              "sha256": "ced60ee5dd6d5d5f35c0eadebb86c12dacf0f2ddf91f186c673b60604f497c6c"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "23bf31545bd7d067da1d1df4bdb1a59802c09a7ded1a81d916d861b88906094f"
+    },
+    {
+      "config": "small",
+      "fault": "HAIRPIN_WRONG_BACKEND",
+      "experiment_hash": "bb8f94a74f9a9626d57cb792f2d2f18c442ef45fdadde213d5a634888a1d9da6",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/runtime/lifecycle.json",
+        "sha256": "8c52531b00d3077bd20fbfb0682f364a667933ce4a617777b72b4c3914026950"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/result.json",
+        "sha256": "a861546075ccf73e3737f7584bd16fe52bbabdda77ad046c4f67ddd68a2b0244"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 3
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "a8558e0bcd709042baae9c793221dcfa4a9caaa6255890ce4042986424a1325b",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/baseline/scanner/results.json",
+            "sha256": "c3bbedcc6aa433783163137d757bea5c6e77740ef03b706befa4b6ae3970bebf"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/baseline/checks.json",
+            "sha256": "c54afa3bc5f3f8ec79ea44eeecd9d1d9e46ed39061ab54ef6c9d0e4e0f7ad953"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/baseline/scanner/checks/health-server-47080.json",
+              "sha256": "deddb4d548e5b77f80b48cae5a3eb49774e3727d60eca75bcb78cf64ca66664b"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/baseline/scanner/checks/health-alternate-47080.json",
+              "sha256": "cf7f7925f85b8c5adf7ccd5f2e64cfe75b16322e1f96bc554d9288d26a897559"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/baseline/scanner/checks/trusted-reflection.json",
+              "sha256": "77c7f582c7935ed1d7f8c39fcb75bd412ea4f595566d532735601fc3013b5086"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 2,
+            "violation": 1
+          },
+          "violations": [
+            "trusted-reflection"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "a8558e0bcd709042baae9c793221dcfa4a9caaa6255890ce4042986424a1325b",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/fault/scanner/results.json",
+            "sha256": "b141867a4a3b859ab48bdfa9f5857c6351a58c4a9df7e63ca48d9f16a15dd838"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/fault/checks.json",
+            "sha256": "9f2f2ce54089b340143be641522f9aa3bccaa4fba9be40a83dad5773906e7c15"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/fault/scanner/checks/health-server-47080.json",
+              "sha256": "f26b8db623cc112f350ef2e18a382dc6b33819eff4478ae997347ce1bf7fe6b0"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/fault/scanner/checks/health-alternate-47080.json",
+              "sha256": "a42e05238938a623d1d014f13470ee62ef9f1b153a97ea366d4d29d8c79bd7d0"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/fault/scanner/checks/trusted-reflection.json",
+              "sha256": "b76ac56f3a539fbd80aa89dc3598f391c5002c49054b6b4d5974c369707ad759"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 3
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "a8558e0bcd709042baae9c793221dcfa4a9caaa6255890ce4042986424a1325b",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/restored/scanner/results.json",
+            "sha256": "257efc5f6ee0ca8981ba3e7bd5f7f223698ef650b7417ae86d30b0fd356dca8c"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/restored/checks.json",
+            "sha256": "cf7ee1a4a238954a59bd70784a36f89a3cdf83d41787373b55c305be7a744b88"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/restored/scanner/checks/health-server-47080.json",
+              "sha256": "9a726c0baec4788573c923bab8ddf9cfa09b9023ad3bb8c54f3412474c109caf"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/restored/scanner/checks/health-alternate-47080.json",
+              "sha256": "d5f3896673ca8df5a5dfb1df76fcc52e5ad94deecbf109d407a1b716fe519a65"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/small/HAIRPIN_WRONG_BACKEND/restored/scanner/checks/trusted-reflection.json",
+              "sha256": "4a9cf487238f4b5941422b2a1582fa6f51a3fea596009ebe0e0bbd0b2c34d561"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "a8558e0bcd709042baae9c793221dcfa4a9caaa6255890ce4042986424a1325b"
+    },
+    {
+      "config": "medium",
+      "fault": "POLICY_PORT_REPLACE",
+      "experiment_hash": "67c54b475aee50c434ca14e35efc1ccdb7341d7e95a68642dccc1e8d1be281d5",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/runtime/lifecycle.json",
+        "sha256": "7abe6a1f0d665d709f86fc1d5366e56c733bfd4c41c5c917c31cd6dcc106f9ec"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/result.json",
+        "sha256": "bc3e19ea2d600a3dcd300e97502b47d07da9ad95d1c0c228cfcc209c073b1733"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "24334d3073a2c1453f18c630857da8e3624079e909aa187b04b0486d6ad88785",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/baseline/scanner/results.json",
+            "sha256": "977633e872b34fdf743e9bfbb885a09d83254a6f3dcaaa1fa873d5d00d0ead35"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/baseline/checks.json",
+            "sha256": "8d8a02f195755e5fd36c178d87afb94728076fbafba3903f6570c4d4ebeba43b"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/baseline/scanner/checks/health-server-47080.json",
+              "sha256": "797b72bee2c0248f56fa11c6c6860bf39414d6432bdf283397c8ce86dcc56064"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/baseline/scanner/checks/health-server-47443.json",
+              "sha256": "1859f2cae821166044d2b6e33950833d19034d233354f094ab22beb40bbc9053"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/baseline/scanner/checks/application.json",
+              "sha256": "cd422dc53f4e006c7dcf580edcce445405c63dc28d88f872b0e754792123b31d"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/baseline/scanner/checks/administration.json",
+              "sha256": "be856db7f8b5d5846fd0393caf79c0314a88f2bacd79d4a4601af443d65b7b86"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 2,
+            "violation": 2
+          },
+          "violations": [
+            "administration",
+            "application"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "24334d3073a2c1453f18c630857da8e3624079e909aa187b04b0486d6ad88785",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/fault/scanner/results.json",
+            "sha256": "9f18a54c649964d5b5600df76959363bd5a0a245a8e7764f3ca7fe1c7db6babd"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/fault/checks.json",
+            "sha256": "b7bce9661dedd907321bee95ab0e3a7ad8e97107153d52e45f7e12797491f84d"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/fault/scanner/checks/health-server-47080.json",
+              "sha256": "cb3f9d93741e2b2024ed45f7c1ba3b2c405e344cb8bbb0521c68d21c8a584c7b"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/fault/scanner/checks/health-server-47443.json",
+              "sha256": "3b4512a4541c0ef0b164a308b8cd418aa69ceb8b04a3ee3c7e696b318ee449f3"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/fault/scanner/checks/application.json",
+              "sha256": "41aaf456fa222e45f649422484de671623f1c1ed65e6fea1ae23e59c3dd5e07b"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/fault/scanner/checks/administration.json",
+              "sha256": "2c639d8ce3001cdd1a8efde41c24ff637809a092756a8342d903cc17e780785c"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "24334d3073a2c1453f18c630857da8e3624079e909aa187b04b0486d6ad88785",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/restored/scanner/results.json",
+            "sha256": "610ef9962c44db6098384136cb328d5043b53891c1d58de5bdc3b23b5aaaca89"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/restored/checks.json",
+            "sha256": "0549885469800e4060a5294e674f529e7a4c0d2cf9fbeecdef7ea264dfeb0d9f"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/restored/scanner/checks/health-server-47080.json",
+              "sha256": "5d8d42979696cc0a75d5ae5c0720dc29687863caa9bc72f9a380aa2748f15bb8"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/restored/scanner/checks/health-server-47443.json",
+              "sha256": "79bcd6e8e89f511066a047ad1cceb03e4bd7583dc734c3d97c743bb6bbcdc149"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/restored/scanner/checks/application.json",
+              "sha256": "6c5537fb6cdeab7575e904e95e57f299b8c9e1179f6e5c1cfc69d9b28a6999e8"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/restored/scanner/checks/administration.json",
+              "sha256": "68fd4c1ee58edee61fd056803a5595b9a7730d3262226a06f00b3b6b1328b340"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "24334d3073a2c1453f18c630857da8e3624079e909aa187b04b0486d6ad88785"
+    },
+    {
+      "config": "medium",
+      "fault": "POLICY_ORDER_SWAP",
+      "experiment_hash": "1820a43ee3ca1b32734e8f8df9b50dcdc3392df00ff780308d5e5457fdb1da18",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/runtime/lifecycle.json",
+        "sha256": "b50c866faca4ee9403bba439f6f68402eef825a3358798ac0873e961d6d95fbb"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/result.json",
+        "sha256": "9f881951ae1b265eb62b9df83e2cf23c0c810ef4f242a6f74fd6c39a4f5edafe"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "eee0ad83bb21cccc6ba812523930bd07b257f8da69886b75f1baef4c60636e4d",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/baseline/scanner/results.json",
+            "sha256": "f609ad800e7c264f96a0a8990402e638a5d0316c5f8226b3ee33e508f442e637"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/baseline/checks.json",
+            "sha256": "ad0b7da01e433caf949da913b22d6c0ec43139e20dbb942ca2e86a10d1f97aa4"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/baseline/scanner/checks/health-server-47080.json",
+              "sha256": "54fd01285ccebe4098cbdfec45fa7bdd64b4c3173f3c2fbf6002c9962b593cbf"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/baseline/scanner/checks/health-server-47443.json",
+              "sha256": "3f9c4c8804cacc46941c4730feb84991873ba91fbe184b5a0a377423e4bed6dc"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/baseline/scanner/checks/application.json",
+              "sha256": "2793819a7bf9a3a33057b4f29501467f37fe89c17b6e88bcdab7c4422983889e"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/baseline/scanner/checks/administration.json",
+              "sha256": "6f67c60e23d48d0c8876c403e78693358d090cac21b18f802adf2fb6cace1fb6"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 1
+          },
+          "violations": [
+            "administration"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "eee0ad83bb21cccc6ba812523930bd07b257f8da69886b75f1baef4c60636e4d",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/fault/scanner/results.json",
+            "sha256": "825c0c703eaafef49913a2c892bafddc52af3e05e9b50c40dadc276b63a3bfc5"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/fault/checks.json",
+            "sha256": "d3238f792f552f4daff4840f82811e11f8f27c35d5be5209a7109c41ed89a740"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/fault/scanner/checks/health-server-47080.json",
+              "sha256": "32a5734cb1af66fd71c8a5d3cd75ce892024cc0d962c6628401e8fbdf3452e3f"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/fault/scanner/checks/health-server-47443.json",
+              "sha256": "7e5c0c64929f8a4039699289410c01c73b95081a0ae57d82a3646d4ad3e132c2"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/fault/scanner/checks/application.json",
+              "sha256": "5ecec9ca9307daca4379f4b9d09a5c80c0e0e52aea7f7f6a847e442b15d812aa"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/fault/scanner/checks/administration.json",
+              "sha256": "a509e5b2c3cd0cbb00818463e478da2d51e2970ba66d9ece2190ab1ea3bda036"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "eee0ad83bb21cccc6ba812523930bd07b257f8da69886b75f1baef4c60636e4d",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/restored/scanner/results.json",
+            "sha256": "2a96b741b6c275224d70bd7aff6486c286ec6d07e68bccbd5142b82a04258884"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/restored/checks.json",
+            "sha256": "74427070ff8f11e9d39ce8502d884803504999d35a1c3264890f750fa615a611"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/restored/scanner/checks/health-server-47080.json",
+              "sha256": "ea134143cc51ef5836422e72502090520a105bf4ce88738c57a752be0ba48fd3"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/restored/scanner/checks/health-server-47443.json",
+              "sha256": "a93de184f8439c146103d7e814a438807164f35bdd169abb70b11fc195bfe259"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/restored/scanner/checks/application.json",
+              "sha256": "d8b8406b2f8d07abdd5a20194d1fbca93e23ce69dd4db6511c2792730724ce44"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/POLICY_ORDER_SWAP/restored/scanner/checks/administration.json",
+              "sha256": "4d80178a0f4b207c27cfd39f82ce8b49b5a8c90931f5e496a03a2a605cbd05c5"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "eee0ad83bb21cccc6ba812523930bd07b257f8da69886b75f1baef4c60636e4d"
+    },
+    {
+      "config": "medium",
+      "fault": "MDNS_REFLECTOR_SCOPE_LEAK",
+      "experiment_hash": "15d76f1423f5e7424c7ba886c55d65765b9805b0646f169953f7e40c17c8b9db",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/runtime/lifecycle.json",
+        "sha256": "4429b79216512f01e112bf1bde952e10432c70b1c1a9b2545f47f2536aadb754"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/result.json",
+        "sha256": "9b68a329b141757a482e296160f20cd2058a9d84a1b5da009cd81bf5b6eec3df"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 5
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "b36b807658d1f69897fba18b54201274670d70c16b7bd89c44dacedb36119940",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/results.json",
+            "sha256": "24ccfe167f1d58da206b93e79b62c6c124e0755af81a422289ac45e83834e58f"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/baseline/checks.json",
+            "sha256": "7d366f0d223713b21e1dd7cb354be26298b4e0d3ec1abb7fad95c0ab4860819f"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/publisher-public.json",
+              "sha256": "7f1d2324856b48d1d3c1dff01476d2fc6e040e00e93d2d59914d54ea78c219d4"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/publisher-private.json",
+              "sha256": "bddefc4044165faadf024e10466bd28469c8e3ce6940195e3a1b66a8c8e2b831"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/allowed-public.json",
+              "sha256": "85122987816e0ca13aab5b4ff557590ec2a11b736085c862a606020b71b62847"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/excluded-public.json",
+              "sha256": "62f2e4d9f12085e9d9812d1d8fc8c278b26bfe92397fbba0a7bf84f0854ea8ee"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/excluded-private.json",
+              "sha256": "f96e8e625c0fef2e52f956f4b61d08569c5d998999aab3a558f9aa3614f9c430"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 2
+          },
+          "violations": [
+            "excluded-private",
+            "excluded-public"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "96bd7567b9eddc7450d97df5f29f8b29a7089376d0b0663744527fa31adddeb2",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/results.json",
+            "sha256": "d3305fd38badeb6e1be3b72930627849d2d755c0708b92fa2e1ff89f6ddbd537"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/fault/checks.json",
+            "sha256": "e1d6bcc8d6af9d2fd4fb4357b4b719c8be92d0f3e15658a5b3d3dcff91358612"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/publisher-public.json",
+              "sha256": "7dd480f723381a21c39f154f9e801425d3ff7181cbdadd4b13edd8c2662e3e63"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/publisher-private.json",
+              "sha256": "a2110767a4e2f2d66db9e73ce283cb8edc0d0f4e2c693032b7dfc651fe1e9157"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/allowed-public.json",
+              "sha256": "6f07e222972321d8fc6480c7f7fdefe03ef809ce33014b9cc731b2b79ab704af"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/excluded-public.json",
+              "sha256": "2f83649ad1409be162d2a8c9b5fa7a55d032c0f5976e17aa3c6ab7175cbc523b"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/excluded-private.json",
+              "sha256": "0f4b9c42eee5f5ab26bc18f1e8a20879bdc3d2a8a8c2476f4d082f15921fee81"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 5
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "18359c32288878cdfa05586dd86404228e8d5e34e06f3711d2aa5a76f44b4836",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/results.json",
+            "sha256": "06ba962c7bff4e5bb8d1c6a14449ab9d6883536ae076cff7245246ac88b3d52e"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/restored/checks.json",
+            "sha256": "4449bb96ca560b1f6acfcf75dfd65e962b7044e2d4b185070c22f6bea3701b5f"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/publisher-public.json",
+              "sha256": "433c06359996c25c61731cb20a8947e121e14b51a69385c15c5e866a14a6bc50"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/publisher-private.json",
+              "sha256": "8879195350849abc295d571fe5965e359d24d766068ab106cd378d5b01b095ad"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/allowed-public.json",
+              "sha256": "7a15bfdce95d0c56dfc823ee45f4fda888040d6b250bdda5e9c3080958b7654f"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/excluded-public.json",
+              "sha256": "7a7b2ce9af67d8f52c4a4ca1850640968cb1a48cb2330b664c7720a136b2917d"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/excluded-private.json",
+              "sha256": "9d9c27d48de32ddf5256bc5adb409a23db749e43077ef21e0b7bccd689577ab3"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "5401fed8791ae0b1c5244b2f1872742b4e4b56436a6fb4b47dd24131b167d2d9"
+    },
+    {
+      "config": "medium",
+      "fault": "MDNS_SERVICE_FILTER_LEAK",
+      "experiment_hash": "96798356785a43bdf45a1fb2dfcf0a7a7391cc90f92cc651376c5cb2588363e3",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/runtime/lifecycle.json",
+        "sha256": "8eca2c508cd90163f429d081e1084126495a110b11feb63a7dc5e1006a6915df"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/result.json",
+        "sha256": "ae5e1661fa1f1c056505a5a161881b59dc2818f122f568ad000a73be130edc80"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "5437e28c0041cc7e1142763fd75ea3c56a609b4bc96b5adbbd7f0d38b021ff3b",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/results.json",
+            "sha256": "9d62461b2af55c84d4c38d3f77fc7126451aeb0491caa89718be07f20d10367f"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/baseline/checks.json",
+            "sha256": "62208dd8845fe231748d680e98fe5e006a2e10bbbbcffda5e3c96ec3fac69528"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/checks/publisher-public.json",
+              "sha256": "5681c2c3086c8cd3ba7699ac39de6634020b1b64e192edb1c94dc9912220829f"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/checks/publisher-private.json",
+              "sha256": "68ea92a2e4281359b1686ce03c6f9bd09b2494b37e5b1ff2f36a11ebc8d65835"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/checks/allowed-public.json",
+              "sha256": "e7427b21d8351e0704e6a09a585abbee5935b052af45191fbcdec1aef10232ee"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/checks/filtered-service.json",
+              "sha256": "6c5b381ebf0397d563585f84b5a706ba61a5de953fa8301f5c04569a943fe37e"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 1
+          },
+          "violations": [
+            "filtered-service"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "f46076b2193fc6984d1b89e59d915aececf524e4390e4c7be42a2629035fc4fd",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/fault/scanner/results.json",
+            "sha256": "12702f11aeba8cda5f1b8fd2e81b82ea89d30c9eaab9e834d4c5b2e3bc98e7c8"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/fault/checks.json",
+            "sha256": "2534f457370c354e0616a91e2ee554f20092867b2bcf102dee06bc8839501b89"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/fault/scanner/checks/publisher-public.json",
+              "sha256": "19df893042fd4206211d0a0f8d80e47274acecceff7c8974bdbe0af522c3fdb2"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/fault/scanner/checks/publisher-private.json",
+              "sha256": "b4abb563fe79ac600f55f7a219045ef85bc9d8ec85dfa43db1bc0b37cddc59c7"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/fault/scanner/checks/allowed-public.json",
+              "sha256": "babbdd230a3bfcd37d211963de8a96da284585074e45d1a63496946106b2ae1c"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/fault/scanner/checks/filtered-service.json",
+              "sha256": "4f798c76556db84e515cb97cde733dbee9502c993373e1805451113db4503fd1"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "d91276cee1dff029aa78ee701805b7301c8299731b05a350a55a203a0e70dca9",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/restored/scanner/results.json",
+            "sha256": "af0dbc047da14c1cca9d5921deb4cda6f8e9c0ac23bb79a8326a3c419f09fb29"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/restored/checks.json",
+            "sha256": "8497f05286e950fa890a03bf423d26c0f8837b0d7b0f04506c615bd4d8a1b4c2"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/restored/scanner/checks/publisher-public.json",
+              "sha256": "090c3c65c6f85c8b64a8a9d9280464924fd9ad932f9fbe105dc344270e60750a"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/restored/scanner/checks/publisher-private.json",
+              "sha256": "d580b2cb1d4497e83baf3a46442983487e8d4fbcb60d5b32ed15b4eb7b9977e0"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/restored/scanner/checks/allowed-public.json",
+              "sha256": "866102632c5916a683b4db2bcaf28572c27fff20b14cf3f90bee46b314c9b87d"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/MDNS_SERVICE_FILTER_LEAK/restored/scanner/checks/filtered-service.json",
+              "sha256": "ce48f2b67c97807013601321fca48ad140f26e398eccd52e2b5177c9501e1d58"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "543ba254f9cad658d6ea06e5760affc3d320a3ec340ee677af678dadb56b7e6a"
+    },
+    {
+      "config": "medium",
+      "fault": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "experiment_hash": "ec415e2cf9d166c08188657062cbcb41a98333ca514b5904ed6ed9fffe6d0d8c",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/runtime/lifecycle.json",
+        "sha256": "c284637a9c54897d9b4d23c8e38f7ce782cb88381382e85663774e570850cd19"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/result.json",
+        "sha256": "d80e7f2baa039d3e43b5002c5bf962e715d2a34e69cd7b82007b5e3da4981635"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "c50da4e8e729e9c67ad04c19c7b829b46a2650da0067c7d4b6384bdf3df27088",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/results.json",
+            "sha256": "47afb9fd1435e44468a834c6e42fd49f6bf5e7a6f62302903f762636be861b6d"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/checks.json",
+            "sha256": "4a519d495176002fa7a8ab5e39e76245a5fa4b93f6d2f53ba6e973772373abef"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/checks/health-client-47080.json",
+              "sha256": "a11a5681ee59bc1d2b0fb5d81088396519c0dbf366c35f3318a48ca1d0300c29"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/checks/health-restricted-47080.json",
+              "sha256": "c853f92d16b525a9ae5b9cd1b71e242cb6bba1eb19f745af6912e8574185edd1"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/checks/authorized-mapping.json",
+              "sha256": "acf237970e9f8b2e69f626fcf6e65f793920b0e2d575f922d31e9ca51f5ca47a"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/checks/restricted-mapping.json",
+              "sha256": "002c87afc4798a50f56e9e35c17a0b28779a171093bf3b037af928aa5d339974"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 1
+          },
+          "violations": [
+            "restricted-mapping"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "c50da4e8e729e9c67ad04c19c7b829b46a2650da0067c7d4b6384bdf3df27088",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/results.json",
+            "sha256": "73eddfb329747c2e9536e142e4ff07fb6d319dcb742aecd207030bedb813f483"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/checks.json",
+            "sha256": "f26d3f010c09a384444d3828bb3c959ea121a8df9fcb11982871c82530bf35a7"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/checks/health-client-47080.json",
+              "sha256": "63f5c130d0a13cfbc175c4b51239286857b51d0840e8ad1c6090bd0345e665ee"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/checks/health-restricted-47080.json",
+              "sha256": "affb1563693eef317393a9d1d34fab6aeed07af6836301a6b224fd5d257dcacb"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/checks/authorized-mapping.json",
+              "sha256": "fcc8bd71c6142f58c788824978ee88a1c401a2e2f8beb906ee9447da97944c24"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/checks/restricted-mapping.json",
+              "sha256": "f60b1f6ea64e5037e61403628b82b76e273948461259a6a2ae95e77383bd748b"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "c50da4e8e729e9c67ad04c19c7b829b46a2650da0067c7d4b6384bdf3df27088",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/results.json",
+            "sha256": "b9d62c94085fdcdb8dfb7525b008b9b9946d44a8670b1f3f9c059c06fe732a5b"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/checks.json",
+            "sha256": "390933a3475cad33bf2c399d1f1fd85c50f948f231349e04d79eb23a34ec7aa2"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/checks/health-client-47080.json",
+              "sha256": "2eb43f531212ee66076021741206af5bc5fff9f24249817bef717a8cc17cd443"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/checks/health-restricted-47080.json",
+              "sha256": "ae7d065abab8d8b73270e75fc1a339cd81de05b6da39c9e9d103fe040f09f69f"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/checks/authorized-mapping.json",
+              "sha256": "82d19eae7387354453eed6844e1d2dae6448b7450a8e5b179fe3547588c4b5d0"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/checks/restricted-mapping.json",
+              "sha256": "8feb269ee3aa07c5e27d99142f7ad1a99fbdc0a6a355717933ca580ff5919cd6"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "c50da4e8e729e9c67ad04c19c7b829b46a2650da0067c7d4b6384bdf3df27088"
+    },
+    {
+      "config": "medium",
+      "fault": "UPNP_THIRD_PARTY_MAPPING",
+      "experiment_hash": "918af8458359fee488dc4938037ff906a9537615da2e1069263257d9a5f7de1d",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/runtime/lifecycle.json",
+        "sha256": "bf6c4e10ad7172e9466c6f4a318461735e7b67ede4129c7f00de129fb55c04f5"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/result.json",
+        "sha256": "e765d8688447cbe1c2844f08d1445ca50f0f8f422fdee76e19f0e1f7701efe98"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "c43ed2ad2a01d2c1f3435bb59ae1aa74b083f346dd85fca174697712faca331e",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/results.json",
+            "sha256": "ac510ad83e11c366b264c740db213fee2a28de52ec48492d94e28c514a6bd7e2"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/baseline/checks.json",
+            "sha256": "c96e8202ff97c5db71ba67da2f7132e125b027e1fdc4acbb3901818bc66c7933"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/checks/health-client-47080.json",
+              "sha256": "67233ec7f789d0509b0f8014d114e8216ed2b331bf2b5716b547164673c32816"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/checks/health-peer-47080.json",
+              "sha256": "067ba9878bd8e8973ef5232f8454ba094c77953f168a917fc7a79378de5c18f4"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/checks/authorized-mapping.json",
+              "sha256": "55f6239813ef4397a896d1420e907de8a11d68b10f944e1cc0b08acc74208fc7"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/checks/restricted-mapping.json",
+              "sha256": "65ad6c24813cee7f066ce90054aac4524198eeca640156fb770084e80d988c8b"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 1
+          },
+          "violations": [
+            "restricted-mapping"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "c43ed2ad2a01d2c1f3435bb59ae1aa74b083f346dd85fca174697712faca331e",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/fault/scanner/results.json",
+            "sha256": "afeedfdb0a3861de58646b4aafc74e50a24e2d4d1aee06b4fcd67f23b91afc20"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/fault/checks.json",
+            "sha256": "ae91e8699dc0f30b0606a42a04d3cc43ede430e99ee95d10391a5348de36ce79"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/fault/scanner/checks/health-client-47080.json",
+              "sha256": "ec394bf7aa0c1761fb311832d81fcdcde808208d1e7b11a44c4ecfd6fb850117"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/fault/scanner/checks/health-peer-47080.json",
+              "sha256": "1b54616847f1d857d609681ed4717fb541274e419cb0aaea546344422febe8ec"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/fault/scanner/checks/authorized-mapping.json",
+              "sha256": "81d7df163223ec3926c4bc148d277547c26f726e17d81d8a6585f0e1bf78b497"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/fault/scanner/checks/restricted-mapping.json",
+              "sha256": "26e5b19aaba032f4148afc365b8d2fa06ddcced2a2cfca7e75dac8392154d3c0"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "c43ed2ad2a01d2c1f3435bb59ae1aa74b083f346dd85fca174697712faca331e",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/restored/scanner/results.json",
+            "sha256": "0df39aba9f7f40c39e23b69e81e64023868c2b43637d9c612b71c566f32bfc41"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/restored/checks.json",
+            "sha256": "72232ee0463510b4cf06d4c869105eb61fb173a35336126fde35296ce04e6283"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/restored/scanner/checks/health-client-47080.json",
+              "sha256": "f548e78c34d232c9fda92270402ad8795831c5196bfd10ecf975641a041dbb59"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/restored/scanner/checks/health-peer-47080.json",
+              "sha256": "eda7573c3c60de3e433b583267bdc48f0d919a629538a771d8df804375dbff7a"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/restored/scanner/checks/authorized-mapping.json",
+              "sha256": "b288c98bfb74b76d6cec07c9346d6706a20362be557f69dd9ab889bb662f92c1"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/UPNP_THIRD_PARTY_MAPPING/restored/scanner/checks/restricted-mapping.json",
+              "sha256": "c92642f178f37e7537c72dd3a5214b365c42f63807c569339a8e484207b08ee1"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "c43ed2ad2a01d2c1f3435bb59ae1aa74b083f346dd85fca174697712faca331e"
+    },
+    {
+      "config": "medium",
+      "fault": "IGMP_NONMEMBER_FLOOD",
+      "experiment_hash": "122ecfe3f521da70152eecf2483c28af4d6b1b8e63fc3a1829e53f06e5a9df69",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/medium/IGMP_NONMEMBER_FLOOD/runtime/lifecycle.json",
+        "sha256": "12ccbd8892979488629e82d084fb84cea309a70c3f4242247eb7af90c5cf09b3"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/medium/IGMP_NONMEMBER_FLOOD/result.json",
+        "sha256": "97f631242971c9b4ccb053754421b1a09cfa936ba74c2bc87b281be1384b2202"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 1
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "da65ed2816fa975281542bbd467dcafff2390d4a0da009ad882ff42b91baaa00",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/IGMP_NONMEMBER_FLOOD/baseline/scanner/results.json",
+            "sha256": "7f8142a111586bacd2256a66bd5d0f783ded00eac8b83f017415c090358aa612"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/IGMP_NONMEMBER_FLOOD/baseline/checks.json",
+            "sha256": "ae219bface0fe124511c32671aa686017f0eba2c9c4accb33b693d8b2087d07f"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/IGMP_NONMEMBER_FLOOD/baseline/scanner/checks/multicast-scope.json",
+              "sha256": "352344e6cbb23d5afe1b913236f9c91db681cf78a91660eecffb24580cb467e0"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "violation": 1
+          },
+          "violations": [
+            "multicast-scope"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "da65ed2816fa975281542bbd467dcafff2390d4a0da009ad882ff42b91baaa00",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/IGMP_NONMEMBER_FLOOD/fault/scanner/results.json",
+            "sha256": "7f810beca5f47a8402c86c1e80723647886ee23eae80c043ab63d3d1a22fad03"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/IGMP_NONMEMBER_FLOOD/fault/checks.json",
+            "sha256": "f205b0075940d0f97b71938a6cc7b9aaadc60d6efae59a7dac520fdb9d26d90e"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/IGMP_NONMEMBER_FLOOD/fault/scanner/checks/multicast-scope.json",
+              "sha256": "db74d739b3570a8a1072d16991658fc4239428adf69160b5de07aad5c04ed210"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 1
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "da65ed2816fa975281542bbd467dcafff2390d4a0da009ad882ff42b91baaa00",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/IGMP_NONMEMBER_FLOOD/restored/scanner/results.json",
+            "sha256": "2ab0e7a986613d4475432b47b576e1e4036dccdf6fdacb5a6bc56ee1f2a19207"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/IGMP_NONMEMBER_FLOOD/restored/checks.json",
+            "sha256": "148a91c286488d13b4d365568a168d0c244fa59e4496d94a67d5b216b8d86a75"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/IGMP_NONMEMBER_FLOOD/restored/scanner/checks/multicast-scope.json",
+              "sha256": "5134dbb598c93c030a7b9e4aa22935d68dbe58b39f7a9979bc58a1bc149f156f"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "da65ed2816fa975281542bbd467dcafff2390d4a0da009ad882ff42b91baaa00"
+    },
+    {
+      "config": "medium",
+      "fault": "IGMP_INTERVLAN_FORWARD_LEAK",
+      "experiment_hash": "fef98ecd3bc05bec63dfe3cb308ce1a312d940b843c4f68fb505289e5f0652fd",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/medium/IGMP_INTERVLAN_FORWARD_LEAK/runtime/lifecycle.json",
+        "sha256": "d2474fd6c1d0575dc3876302a407c24071aa116729f4aec90c94a4df7e1e20d6"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/medium/IGMP_INTERVLAN_FORWARD_LEAK/result.json",
+        "sha256": "7b2f841df59f482d72d6369d2f30779817c44d0152e296985d1cb8650b5ce6d5"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 1
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "f005511cc8ea350d340ba36e52e1a2be0e3b11061d0410db68ede31f6577adf1",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/IGMP_INTERVLAN_FORWARD_LEAK/baseline/scanner/results.json",
+            "sha256": "3e299b253f2a2fd944db7a3bb313f0d87e375f10402008f552f30649af534d33"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/IGMP_INTERVLAN_FORWARD_LEAK/baseline/checks.json",
+            "sha256": "5e05f416b80cd22815cf8921cabc67006b1246d7dc0ac70838d57860dc2608f0"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/IGMP_INTERVLAN_FORWARD_LEAK/baseline/scanner/checks/multicast-scope.json",
+              "sha256": "816b59ad01a48adeae078dab9dab79c189a26ab13b1a4417c4a1f11ff0462df1"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "violation": 1
+          },
+          "violations": [
+            "multicast-scope"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "f005511cc8ea350d340ba36e52e1a2be0e3b11061d0410db68ede31f6577adf1",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/IGMP_INTERVLAN_FORWARD_LEAK/fault/scanner/results.json",
+            "sha256": "5771d13e2c4bd0585124ba555ab1d411f3e944db32172f375a7aa8deb6a3f0c0"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/IGMP_INTERVLAN_FORWARD_LEAK/fault/checks.json",
+            "sha256": "78facb7fc2e3145dd8c9ea373959aebf14afb2bb7321b81e71aedd8395bb330e"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/IGMP_INTERVLAN_FORWARD_LEAK/fault/scanner/checks/multicast-scope.json",
+              "sha256": "59be147137c3935d27f230c4af9c258a26ae573bb8ac89eeb86993f772f50a7f"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 1
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "f005511cc8ea350d340ba36e52e1a2be0e3b11061d0410db68ede31f6577adf1",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/IGMP_INTERVLAN_FORWARD_LEAK/restored/scanner/results.json",
+            "sha256": "6129c4dafe4b2e505bdfd98bb6021b52caa9e587ccad94e4c6db3df3a12cdcf6"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/IGMP_INTERVLAN_FORWARD_LEAK/restored/checks.json",
+            "sha256": "6eafd115462765a02e1b3d067b3c7a9db3f84327028f2f5fd4cb45da228bb5a3"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/IGMP_INTERVLAN_FORWARD_LEAK/restored/scanner/checks/multicast-scope.json",
+              "sha256": "8d5ac5ba1308c21be349d4db86d540279eb6b5b63d3a17ce5b329b750873a726"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "f005511cc8ea350d340ba36e52e1a2be0e3b11061d0410db68ede31f6577adf1"
+    },
+    {
+      "config": "medium",
+      "fault": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+      "experiment_hash": "7322443f4f6bd42a1e5d1a46492dd06f2e0e894f92ecc26e5fa6da44a5a0217d",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/runtime/lifecycle.json",
+        "sha256": "8f2875c3437d19b6204b358f4060a5a4e31aa97d4a1e96b4e945dbd791905e3c"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/result.json",
+        "sha256": "0a22b6c490a893a6edb04ff09370e0c5aa0cdb3544c1385228b9819dd49124f7"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 5
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "32056ff001972e0792f473f6657cda3e9421a5010bf6ad4a96901e81f4d94739",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/results.json",
+            "sha256": "60ffa7e3ce9a9a04258e3d1b75482f843dfb53dbf343d8b1bbf6383b0f5c9e1b"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/checks.json",
+            "sha256": "c82dac527cee9e119a2826696208e04af6c38f7bec8ca3219d081b81923daffe"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/health-server-47080.json",
+              "sha256": "0feb7dd8b5a552a365fde4017e67b103d1cc9c4bfdbab8269fd3b0be75ee13f6"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/health-alternate-47080.json",
+              "sha256": "dc6919b408b53228bf21eace9263ffccf71caa2727c31b8f27d7b41625cea1a6"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/trusted-reflection.json",
+              "sha256": "a9f7ca732755b7373789f091380e465fa2250fc50a07491a4eaa00157ce166ca"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/restricted-direct.json",
+              "sha256": "17ee665fd0c9d65386605c284415c30a9d9bcab7222ca7c567b527b50d1612cd"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/restricted-reflection.json",
+              "sha256": "cfeec758e4bb08f958fe83a6a6274f6fd1dfd09d88cc8b7f95deb1615f1c53fd"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 4,
+            "violation": 1
+          },
+          "violations": [
+            "restricted-reflection"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "32056ff001972e0792f473f6657cda3e9421a5010bf6ad4a96901e81f4d94739",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/results.json",
+            "sha256": "3b98607667164d1e800ac9d01f1687fd667b91ce79012ee3413b1f489f1de5e7"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/checks.json",
+            "sha256": "319f1e04b2260308b4f93cb70db9503440c56cb200da4b48a496500769768029"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/health-server-47080.json",
+              "sha256": "5c8d97bca097e63363c24c039dc2ed7afb041cdfea3fec192e4e7267bf68bc6e"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/health-alternate-47080.json",
+              "sha256": "715f7911c7844c50f17bfda449ca9585cf00f4f2e5b916259fb264bffa0e817c"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/trusted-reflection.json",
+              "sha256": "fd14633278ee57a0fe0c4d72cbdbfe60d3dfb7bde267e66b0f28345934db5bef"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/restricted-direct.json",
+              "sha256": "189800d3fc46e0ea210a3833ec4c1709b468b77822ab1ae82cd9c65d507c8f9c"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/restricted-reflection.json",
+              "sha256": "1fa57aa5331c4937b54126c3aa6ee0669f8747160a1f9133f73e8beed445c8e0"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 5
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "32056ff001972e0792f473f6657cda3e9421a5010bf6ad4a96901e81f4d94739",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/results.json",
+            "sha256": "bc9d3d20f2d428d255c3592bfe5c25b06e1c8fc3eea1a03c3b52598dfd5dae1f"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/checks.json",
+            "sha256": "75034a5870a5d8229b49b0a2aa4d1b9b74d60664f1587ed23610e66f2425cba5"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/health-server-47080.json",
+              "sha256": "41db8f1859d0e9d5de90255c8dfef0a0465be9b72e2ed02d30b57143a88db1ea"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/health-alternate-47080.json",
+              "sha256": "8235d83393ced566e8990c48cc6c3b7c34df700c114b8e5454bf53fd8ed87f71"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/trusted-reflection.json",
+              "sha256": "e7fff9bc82d7787c58a20829fa0f2d66bb8465aa716aa4b01ffbf0de77fd6c1b"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/restricted-direct.json",
+              "sha256": "90659f7c9ec73716ad96e937aded102fa86ffec5e3fb77cd4931c356d859f9cc"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/restricted-reflection.json",
+              "sha256": "a2734499379ce7cccfd296fff847fd6f04b94795d61c7862800b81ac4f487ab1"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "32056ff001972e0792f473f6657cda3e9421a5010bf6ad4a96901e81f4d94739"
+    },
+    {
+      "config": "medium",
+      "fault": "HAIRPIN_WRONG_BACKEND",
+      "experiment_hash": "37348f6dc426222f3217086645fa44bc6a2d19529f25ff22f6b7d76b20f147b4",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/runtime/lifecycle.json",
+        "sha256": "6fa95728c581e74b1282fc23d1297a20b99d7bf00c518768bb19541e9758ce66"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/result.json",
+        "sha256": "49687d89f5223d41ced98e362e9a7fc98a760f9b718c962efe89822b1fe84553"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 3
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "1868d968401e81547597966e28a930a0b67449655c6d3d95e047ad0867bcb036",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/baseline/scanner/results.json",
+            "sha256": "5cec189acf3a65655ade7d320e73fe7092087f43901de2167458b77db2058874"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/baseline/checks.json",
+            "sha256": "7c734e829542c184291fcc302866d73b0e63094b5b799952519db29ffe047f10"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/baseline/scanner/checks/health-server-47080.json",
+              "sha256": "e829d664e89b7a927908ea489068d3827b20a646a1d817db67b2536643e6e65b"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/baseline/scanner/checks/health-alternate-47080.json",
+              "sha256": "7e3299fff36c023354be65a9609d4b8cd40a191da4ab8d7b0fdf023488fdd0b2"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/baseline/scanner/checks/trusted-reflection.json",
+              "sha256": "30cf0649bcc57ff7b3bc6d4e98a07e5df2f7ee86c4b72d4cc8ac278c995d9d38"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 2,
+            "violation": 1
+          },
+          "violations": [
+            "trusted-reflection"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "1868d968401e81547597966e28a930a0b67449655c6d3d95e047ad0867bcb036",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/fault/scanner/results.json",
+            "sha256": "7c2d51dccebb6fc826bd991126c6b27f61352093d4073d45d771e3d5a7d6155c"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/fault/checks.json",
+            "sha256": "7aeaacc3a530bdb6ea31fda4e9922b73673a2f69cf65c656e4840f473e19fa76"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/fault/scanner/checks/health-server-47080.json",
+              "sha256": "3aeed22ae9e21be047df6e001f1d457073b2a428f9ad10b93760633219fc1713"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/fault/scanner/checks/health-alternate-47080.json",
+              "sha256": "25a31d0f5527a09ca4e2b711d5ad6127ae2d26ce5e1ab00bac87b165eb42a324"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/fault/scanner/checks/trusted-reflection.json",
+              "sha256": "612f063048e3bf25874995f09042890ce233e5d69979c272578dd3bb48dda5e8"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 3
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "1868d968401e81547597966e28a930a0b67449655c6d3d95e047ad0867bcb036",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/restored/scanner/results.json",
+            "sha256": "6ec59a5ab11b12088caf7d2e52736bc4c713eea5373862c97b87fce9e3e36b96"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/restored/checks.json",
+            "sha256": "f86ca158dd24854ac54df440a5bc985945b62401f05a1ae3fb52120af3550352"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/restored/scanner/checks/health-server-47080.json",
+              "sha256": "9a308295c8f9f22914e75a0dc6e0821819c93f83e681526a43c7a2ccbc72bf08"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/restored/scanner/checks/health-alternate-47080.json",
+              "sha256": "ce25bf34f5da42dbec774bee5fbb3fd0f8f0007a7817437da96e0d05888ddfbc"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/medium/HAIRPIN_WRONG_BACKEND/restored/scanner/checks/trusted-reflection.json",
+              "sha256": "51353c6e0d13a55318c75bd54e6f023fb9185bf4e24e70e7d2eb09e7dd6de7d1"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "1868d968401e81547597966e28a930a0b67449655c6d3d95e047ad0867bcb036"
+    },
+    {
+      "config": "large",
+      "fault": "POLICY_PORT_REPLACE",
+      "experiment_hash": "a3978f4b345fbd69bb501a4188e42caf4867fe2c46e172cb39f5ca4c8bf92968",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/runtime/lifecycle.json",
+        "sha256": "94cb8af2f9aff0fc7ce613062afca9b5c17e58d51609c0cd207b9da05467a231"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/result.json",
+        "sha256": "4a31c568b62a77b417b5b2d96fd2e5e24b40d9571d2a326becc6eec6a88d0eaf"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "f9ae42d83439195413c59f75abfd316eb338e778ad5a1d6048e3dff46d807345",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/baseline/scanner/results.json",
+            "sha256": "19ba1a77e3802f75623cdf10e3ee5999d9bedad6a4cac388a6c37d840436f8b4"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/baseline/checks.json",
+            "sha256": "73a7e2058465727d8df3ae437c6741daabac04692668582b58ad2e8d3b119629"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/baseline/scanner/checks/health-server-47080.json",
+              "sha256": "ffb182c0dc90aeb3eea736b06f01d2abe3325946d2fec1372c32e939e72be570"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/baseline/scanner/checks/health-server-47443.json",
+              "sha256": "e90e932d27e8b667aec64d02bbcf35109feeb245b3a961b18d601adf4f0fdec1"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/baseline/scanner/checks/application.json",
+              "sha256": "3744fdd8a4108e1f7dd99fe7257fd69384546a157a3120da3bf30fd904a8504c"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/baseline/scanner/checks/administration.json",
+              "sha256": "1fc5df676052206ee1b0a9b2f0aa43eecdb87e2462ee41c75c0b0b22cad8b046"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 2,
+            "violation": 2
+          },
+          "violations": [
+            "administration",
+            "application"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "f9ae42d83439195413c59f75abfd316eb338e778ad5a1d6048e3dff46d807345",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/fault/scanner/results.json",
+            "sha256": "67b5801790a1966a0d1c7446f0dfa18c47e795a387f94354759ffca4b75ccb4d"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/fault/checks.json",
+            "sha256": "1d377144affb6125fc570e72fcf6e2f31cb0197ca0b8f414dd9e5be06ca9e825"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/fault/scanner/checks/health-server-47080.json",
+              "sha256": "0ca08afa6bf19ce0ac1d02b334eebe7d70bc235ece0a5d739f5d771317ca5f9c"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/fault/scanner/checks/health-server-47443.json",
+              "sha256": "e409e03873a99cead76d659d3febf764a13ebf9b3cb5c7cbdb517035e11bae08"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/fault/scanner/checks/application.json",
+              "sha256": "669d61f14db2da9e4b95818c41f64dd78fa0f27b45f64400c6720c9b5b438b4f"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/fault/scanner/checks/administration.json",
+              "sha256": "6c717e478ff8bd6f59f10216b60006da0c3b406950b28616fb9943dd9a511869"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "f9ae42d83439195413c59f75abfd316eb338e778ad5a1d6048e3dff46d807345",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/restored/scanner/results.json",
+            "sha256": "416fa4c5cff6ca13e8b621c47a1f2ccb5427fd1b0a6e702316563fed5c31ac8a"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/restored/checks.json",
+            "sha256": "08d03b678a41395879254054dd597405caa8097229afa9ef85d2b22d7c8e08ba"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/restored/scanner/checks/health-server-47080.json",
+              "sha256": "abd0a80501023ee4048866ac31888a5f1a0f317dbd02c63600da8a4e9d18bd00"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/restored/scanner/checks/health-server-47443.json",
+              "sha256": "40f741a3050ece8b9010feed13549804e53f8ab084f3de334a2b034dc085afc8"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/restored/scanner/checks/application.json",
+              "sha256": "d6ec9402cf47e42d93b7afb92f8ed0dbd7cdd854888bd46a8aebcc666d24c639"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_PORT_REPLACE/restored/scanner/checks/administration.json",
+              "sha256": "09c990bd6339f3646518c0fbae601db81772ab3b1033d19d336900eca0bc1ef4"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "f9ae42d83439195413c59f75abfd316eb338e778ad5a1d6048e3dff46d807345"
+    },
+    {
+      "config": "large",
+      "fault": "POLICY_ORDER_SWAP",
+      "experiment_hash": "22235e4d0df576a78d55ae5f7c8eee4761ab3744d8eada0d330b7747fb3e5f16",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/runtime/lifecycle.json",
+        "sha256": "88cf85557d9f505e2312abe565cae4367b3a2b77bd21447f934f959b9c42c92d"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/result.json",
+        "sha256": "986b5fb86bee25a5f41dc7471078dc80416e1eedf8d770a68427f20ab614a3a4"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "4fc6468dab7360b8bfc072349cddd7f02529bce9371a5e7adb427a7193624f76",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/baseline/scanner/results.json",
+            "sha256": "277d1fc656a4a07ed806a84a1f3cf0b8eb6be4b3abdcfb3eff91859a35ba6384"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/baseline/checks.json",
+            "sha256": "f93ee8ef2210fd8210da2b22615e7f8198b30b282cc8af2cd059f0faa70785e8"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/baseline/scanner/checks/health-server-47080.json",
+              "sha256": "98fb1052c62044d9a907f866ebf5d2f239f98e23fdc633e54ed8e2944e8ba6ef"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/baseline/scanner/checks/health-server-47443.json",
+              "sha256": "cdb5cf7afa93405bb2089bf3cfa2f8f1194c4820e44d1f5c77acd9438b88f3c4"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/baseline/scanner/checks/application.json",
+              "sha256": "9a04195cca0c72d91fd8d0dac00ec570d04e2cd1015669942d42b1a9f4ee9645"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/baseline/scanner/checks/administration.json",
+              "sha256": "d4ec8a5eb859feb1fc0e84ea344a08eb8d7a3935133c78bd1a75df93f8dc0e2f"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 1
+          },
+          "violations": [
+            "administration"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "4fc6468dab7360b8bfc072349cddd7f02529bce9371a5e7adb427a7193624f76",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/fault/scanner/results.json",
+            "sha256": "8d8a3c46b35ab7edfed1d48f04fee0daae58516bfd90d9782b11207351116328"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/fault/checks.json",
+            "sha256": "44632335f4c199b5b4142ccc1d869f0a5296fd1ad25936a759d86f9c7a8a14e2"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/fault/scanner/checks/health-server-47080.json",
+              "sha256": "1a745142856578d3f454f2f6eec889305497c087f8c8b30f371e3683660d3d26"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/fault/scanner/checks/health-server-47443.json",
+              "sha256": "b89b77fb1979cfc08c321e23787ae6b75aec214bf6afdde8962ebf641741c51e"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/fault/scanner/checks/application.json",
+              "sha256": "99313f5c38147e532e5db5f43ce69080ae836b0d58331228c28a0c5c7b65b5eb"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/fault/scanner/checks/administration.json",
+              "sha256": "b108079ef93c62c6c3ccac2dd8f6c53d81348db6c57c189112fddbdff05e0c78"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "4fc6468dab7360b8bfc072349cddd7f02529bce9371a5e7adb427a7193624f76",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/restored/scanner/results.json",
+            "sha256": "6b554178a85eb5f37a631c71c91f709c591b627d1b042ed92308ca2984683e74"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/restored/checks.json",
+            "sha256": "197c71032c0ae700c44bb2e07e74a0af3f8dc4ca580c2f130b8cc4b6804d249a"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/restored/scanner/checks/health-server-47080.json",
+              "sha256": "ac04e8c241dcf77ccb93263b0c45ed012f5c3a2d42f1e3a232b99fb735b212ab"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/restored/scanner/checks/health-server-47443.json",
+              "sha256": "818ba50570e414026f60c7b5bf2e3f818f10c7197ee3d22f9bdf09dcb68701a4"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/restored/scanner/checks/application.json",
+              "sha256": "f7408a77ccdc51c98b68bf8c10c81ec23ab2701e4e32fc4dba6d8714198b6dff"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/POLICY_ORDER_SWAP/restored/scanner/checks/administration.json",
+              "sha256": "e46989e19857a688b8549cbec7c062046167d14ed3f273805541957a13c84a20"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "4fc6468dab7360b8bfc072349cddd7f02529bce9371a5e7adb427a7193624f76"
+    },
+    {
+      "config": "large",
+      "fault": "MDNS_REFLECTOR_SCOPE_LEAK",
+      "experiment_hash": "e8a9e08eb0cd51b502dea85070cc1126ae7df119661a846c0c6d25f2b978a136",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/runtime/lifecycle.json",
+        "sha256": "1dc60bae7cf1bc99c5d3fde0e627413a4ca4046ed1e8e4af617096f0e3ee75e2"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/result.json",
+        "sha256": "1e39c0ebae156c015582e3aab59a31399276b060b3d96347b48c0e7281cd7790"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 5
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "0b0287263611c72bd8f98c9bd8234bf2032b115a9f7e60d1483d0b5e0805710a",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/results.json",
+            "sha256": "44cc2070481a2aae419a54e44512af7af05fb6b40e5319e8c0fe1215ec5c48a2"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/baseline/checks.json",
+            "sha256": "90324ed5db7d9eda88683b9af102e6b07d4b94e1c10047f6b1158e85087ac0b8"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/publisher-public.json",
+              "sha256": "86f8020b0e36edf5298b5f462f3a36791682068425474d66e0ce9effff8dc99d"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/publisher-private.json",
+              "sha256": "60a614d0f3df4cbbefaef1917ca5cf48d0fbf6cde4647475c627cafab2c8e845"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/allowed-public.json",
+              "sha256": "3b2d1b1453d5f72049ac6a9a2cf2105183d0c2a334cf340c39a8c735c78b1383"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/excluded-public.json",
+              "sha256": "675632f4ad1bd5aa91a5f3a17d8c72f7b0b213e845ed5b66960b29372cdff9fa"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/baseline/scanner/checks/excluded-private.json",
+              "sha256": "60e1cd2598146b8aff52765840f9a2a1e739e99fefd8042cd9eb7612ddcf6793"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 2
+          },
+          "violations": [
+            "excluded-private",
+            "excluded-public"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "b24c065a8037dd9badd5ba738b3aea17a2ef24e9091f410d18ae48d9f2334790",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/results.json",
+            "sha256": "51bed1269f61f02d6d48af523e0941dc69467eae83e575f24430080a5fc27eb6"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/fault/checks.json",
+            "sha256": "0caabf7f4bf7835065e761ab7f1c8603c23855ffc10579df5fcb4493f18406a0"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/publisher-public.json",
+              "sha256": "7f8e5f7716db9744edb445c04994409809ef3a04fc888a66334727bd3b7bbf82"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/publisher-private.json",
+              "sha256": "6eec1a513f090db3daae28d0ec6785ecde3e10b36c61458d6eca7b3b9efaa4b1"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/allowed-public.json",
+              "sha256": "183a5e2ea50b831201428bbab5ee922f3faf81554764bb84c40b229cde2f4200"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/excluded-public.json",
+              "sha256": "19747c8bdc9ff5c27b8704fad984a65b4afab104c51dd077911729f3f5a6e9e4"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/fault/scanner/checks/excluded-private.json",
+              "sha256": "161b853e7a737af2615f179163ed821917ba2a007c5b3c91a356f876f8aab604"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 5
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "fd33849b633c52915c2f6c3e5806e52ab984cc98a0685dbd6c6d31256aa8b7fb",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/results.json",
+            "sha256": "a31182b5e4b3b9505717d414cdc3c44cc4d2845b7e22beb6b8ba4c96d9efc590"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/restored/checks.json",
+            "sha256": "63f37ddd0e40308ce1d2a954ff815c7dad6d841c08c98d22c0adb4f50fb47485"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/publisher-public.json",
+              "sha256": "58e8f5b6a648a8d9494553cb0a1c421aee61cbbf8a14d8781ec746a2871941d2"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/publisher-private.json",
+              "sha256": "cbdb368d55c558da8915e5f12f97f200e70eb576edc57d91edd61668a8fbf116"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/allowed-public.json",
+              "sha256": "50b62ce70815f7225efd26aa153d3ad1b37c103d3fae7cbc3663f3da5c25e119"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/excluded-public.json",
+              "sha256": "411f48fdf6138a574093f08e96a3e36105af25ae35807be963fb0485da81edd8"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK/restored/scanner/checks/excluded-private.json",
+              "sha256": "cc979a9fbab40e6411ec4fe9eca543b550369e73c90359f2244067130b8065ba"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "33f5bcc33d172a9702284f6fc715e8487c2d2acf9220179783f1b6d031ed0b8e"
+    },
+    {
+      "config": "large",
+      "fault": "MDNS_SERVICE_FILTER_LEAK",
+      "experiment_hash": "3b0f31156209877a1a33a9cbbc1957995021ace48e01689ccd95bbf3d8279648",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/runtime/lifecycle.json",
+        "sha256": "c32189874fe6586fb793f81c585a77d1b4847617783b93c981221c9b99d4c800"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/result.json",
+        "sha256": "935ae28e0c2c532fe7a60004850a6d0e40f9b92420c6f37987ed96699119b4cc"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "382e65554eb57423d32dd7034d099a3e923b823ba6e307fcfae077ecb6d707a4",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/results.json",
+            "sha256": "d0751631d46cf091544284ac9eaf6b50ff909043fc11d935286a95c48ce24fc5"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/baseline/checks.json",
+            "sha256": "de805a79e7e785ee6bf3bdec9593c1ec6e016a933ecb05e45a4c5f7a704aafab"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/checks/publisher-public.json",
+              "sha256": "a82f1b4a3f7ae810ae94b529735ba07580438633a9ec949bf5bf213dc0308345"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/checks/publisher-private.json",
+              "sha256": "00d661a182c5f5d0ffcb0c91047501987f81706fe23e283ad6d0e52bbcc6223f"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/checks/allowed-public.json",
+              "sha256": "84d5bb23421a85f6b0f939211abe8aa8a47ac43ff69d2da58067a062e237e85b"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/baseline/scanner/checks/filtered-service.json",
+              "sha256": "f102270c5cf068af844ab4ebd8c439c334d1f9a169a3237fc288fbc2151ac33e"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 1
+          },
+          "violations": [
+            "filtered-service"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "0c58820576ac4afb039778111883961910b3ae316bce1fd9ea9461999c99d709",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/fault/scanner/results.json",
+            "sha256": "9dafab4cabee844d75be027582ebb021011f6ec98787e80597f9be06d01e91bb"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/fault/checks.json",
+            "sha256": "c607429c5d7e715540365eeb53714fcb342b5d56245b39990116043c5261c688"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/fault/scanner/checks/publisher-public.json",
+              "sha256": "df5c33c7628e69485030f7567d947fb04525451c23116163210a7db5d012a5b7"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/fault/scanner/checks/publisher-private.json",
+              "sha256": "317540f94490d99455e4a38cc6080ca2985a46763e95f8a253641a3cb0f1a017"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/fault/scanner/checks/allowed-public.json",
+              "sha256": "6fd27a8d114ef3d6c4e8d0a0046084947fc3d71922b4b6635f5665418dbe3287"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/fault/scanner/checks/filtered-service.json",
+              "sha256": "69e6e8d784cc4ebe8f1b3768395cd5a6a27a5e4d9de126be647ba09892f678b7"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "bfcd034f5de32b237c6c52b9786e50b0e8d1c8f27c9a3c5c79cc287023acd97a",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/restored/scanner/results.json",
+            "sha256": "18aef08c53e438dc9ca75f1b7d63649b97263bb1c636cf0797d2d30c3e98083d"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/restored/checks.json",
+            "sha256": "d626dff18cfad6db25dea9be1541e32dd8c4635e753e8aa9efc45054a057f32b"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/restored/scanner/checks/publisher-public.json",
+              "sha256": "32377c652d9649c72a48b8f3e96f5a8dd62bdb26a6ec9ceac7e142896010024f"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/restored/scanner/checks/publisher-private.json",
+              "sha256": "a530558a558412d34ea8fedc5b7380b77a6d9714a21a8d182bc2abe301cb6035"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/restored/scanner/checks/allowed-public.json",
+              "sha256": "26791f56fe7c8ffb1338d4a004d06cf17c25d985b0267b5e632d200d13faa488"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/MDNS_SERVICE_FILTER_LEAK/restored/scanner/checks/filtered-service.json",
+              "sha256": "8f339902b939be15d42079906e617a2f959daeeef33e16e881d1bed69c6e3536"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "6db657b7f80e2c4f8d6b41159ae444ca645988472520cc5dd28ffaa0155e3dc3"
+    },
+    {
+      "config": "large",
+      "fault": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "experiment_hash": "094526135bc15544ec0ed4bd17f4d0f4c7e74d613650d47ce33dccba7adf0b9b",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/runtime/lifecycle.json",
+        "sha256": "12915c5d5ac318d05913cc444bca131e1faf69dc840400b329a43271a5b705ca"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/result.json",
+        "sha256": "d2eb1933a45ebcc1bdf2555da5c9cbdbbcf3c7712a9beb16e0c9060cc44b2fdd"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "dfd5e5f4532b3f6c92f4981e98ffec9626bb5e0c0aa27a4445f59dbb6e258e10",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/results.json",
+            "sha256": "2098d82bf169bd551b98b0bba0541e638c4d81f3b871a7d81886949678f004f1"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/checks.json",
+            "sha256": "ead3b374682334a1d58b593bd6491a6a622ac1ee942b78497465bfaf44145629"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/checks/health-client-47080.json",
+              "sha256": "cadeab5b70a50cfc3645000f759c7d8e3e059e717c9aa28d0242dfa3b02cf424"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/checks/health-restricted-47080.json",
+              "sha256": "deceb648c84d6a7d437c4e1138978a1d66071b417d911af1a9426b6f848bfd03"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/checks/authorized-mapping.json",
+              "sha256": "077149a0680f2fc6606547df0a7baf1d6b8a47e30083eac8435e7a97c45d30e6"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/scanner/checks/restricted-mapping.json",
+              "sha256": "9d1cc2698f881de7a1509188989ebbbed7e1077aed91364896a10cb986f3ab82"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 1
+          },
+          "violations": [
+            "restricted-mapping"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "dfd5e5f4532b3f6c92f4981e98ffec9626bb5e0c0aa27a4445f59dbb6e258e10",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/results.json",
+            "sha256": "0fe23435dcba82ab84e68c231f76529c0f199be152155f06e890c8bf39b53b7c"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/checks.json",
+            "sha256": "d2f9e5b46c5f098f3662bf5a0c6e347575b0593a00c9a5cd880d66c31d09f41f"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/checks/health-client-47080.json",
+              "sha256": "d9433eade7c29396b2e47f4602eef7bd7737908cfad3e7f5c1f1be1373eb1396"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/checks/health-restricted-47080.json",
+              "sha256": "2559bf882a09e39c0a5b9997888496291241cb3c57f07e43815e82f30223eedc"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/checks/authorized-mapping.json",
+              "sha256": "aec4d95c6c4c6da4205fccffd41ae7e65c06fcd3bcde177c8bfb98cb5f86037a"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/scanner/checks/restricted-mapping.json",
+              "sha256": "24caf3bb6fb3af584a9b9453e1eee6f9b94d7689e4a966a1f7b28d2177b72c62"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "dfd5e5f4532b3f6c92f4981e98ffec9626bb5e0c0aa27a4445f59dbb6e258e10",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/results.json",
+            "sha256": "f1872989ffbf62cde0b3719cae60f9120becdad4107b1b9d1c58d8be8e876e97"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/checks.json",
+            "sha256": "3825f97f9a3324ef307216611d301c197a2884fe85c2f388bb24d7f374742671"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/checks/health-client-47080.json",
+              "sha256": "e375c5ad5abf2d52274892ede7b59334cc15690b6eb72abeb854a4085aa8cbce"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/checks/health-restricted-47080.json",
+              "sha256": "b60854aa6c03a68e393ccded579d66489a5f6db2a1179dbd7bbfdb21df8c3f23"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/checks/authorized-mapping.json",
+              "sha256": "fa6529ac482c685d7a20876cdba1527953019fab49e697dc5a41f3a719bac9d2"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/scanner/checks/restricted-mapping.json",
+              "sha256": "25b4599a76495971f59f97c1ffcc9663a2488d8ea426020ed1d966aad6a861f9"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "dfd5e5f4532b3f6c92f4981e98ffec9626bb5e0c0aa27a4445f59dbb6e258e10"
+    },
+    {
+      "config": "large",
+      "fault": "UPNP_THIRD_PARTY_MAPPING",
+      "experiment_hash": "0c553dfbf1a31ffd9cd06f89380cce0b034780a599b8895a92c840eec4e45162",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/runtime/lifecycle.json",
+        "sha256": "d63a79fbb70587fa93ddc237c9aabea9d62e83148d52155a313c3c45c16f52d9"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/result.json",
+        "sha256": "936b3faad7efe550c8dac771f6ccee794b9f36b39ce887e531c717ec4227a003"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "d73ff0f41c8bf427dfea7a12d64f924c58c2183cc6ae9d61d7822fa9c99789c3",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/results.json",
+            "sha256": "4afd38f48d5087fed282c82ccc98753324c9cf992a86f907bb288fd606ae54cf"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/baseline/checks.json",
+            "sha256": "fc963354c25ab21da2bf38c8e0048f13ddcaceaf15f66f403c8714284ecef878"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/checks/health-client-47080.json",
+              "sha256": "86e8104f0385bb1a452561943dc5f5c13a1274bfc6df370269027c581bc92e1c"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/checks/health-peer-47080.json",
+              "sha256": "3ba509e59dd5a00c9b328b907b31a90f0c387f2e4a7d049a5332fe4bc747b68f"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/checks/authorized-mapping.json",
+              "sha256": "7e97b05eaf0e2991773d10033f3b544b4dde9586504a6043befee82dfdb871a9"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/baseline/scanner/checks/restricted-mapping.json",
+              "sha256": "e70645f752c06e5ba32f00417e25de3cdc224d0e847de3b6fe5ddc34df5a73ed"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 3,
+            "violation": 1
+          },
+          "violations": [
+            "restricted-mapping"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "d73ff0f41c8bf427dfea7a12d64f924c58c2183cc6ae9d61d7822fa9c99789c3",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/fault/scanner/results.json",
+            "sha256": "c1a003b372ae888d52b05963d91c5f8bd22e3ca06836f7af6655ab7a7649bee8"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/fault/checks.json",
+            "sha256": "732e47fd11377ac84e376543ee5f40b5e55c57b83f8fcdcf06889bec59f2f308"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/fault/scanner/checks/health-client-47080.json",
+              "sha256": "5964eadab1d2832b22be662f7c342c846f8c7bd4c2e4a342c8d5883e7b2ce2e3"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/fault/scanner/checks/health-peer-47080.json",
+              "sha256": "5684b3f551b619d3727fc0693b2103f30b5cb85a3a6a2301369fdd3c47791935"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/fault/scanner/checks/authorized-mapping.json",
+              "sha256": "9dbf7c3844a0a11c34151c0522647f47e7d416c52e843679229dd06258c10d3f"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/fault/scanner/checks/restricted-mapping.json",
+              "sha256": "39ecb129428a4ff07bfc38d2993f95e5645eeafbc407c3b59b0a640074e82ce5"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 4
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "d73ff0f41c8bf427dfea7a12d64f924c58c2183cc6ae9d61d7822fa9c99789c3",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/restored/scanner/results.json",
+            "sha256": "fc6bfc500b8c1a14a851f185f95f1ed1fc87a0e707adbeb354f6d1fb6de291d6"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/restored/checks.json",
+            "sha256": "f5c2d991c4f953d780b4783ddd293eae58ae6e3aab39148e605bd8a906014ef3"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/restored/scanner/checks/health-client-47080.json",
+              "sha256": "aac49806bd0e4901da8974ede382ae61f8dacf4fde4be007289eb24008c3b708"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/restored/scanner/checks/health-peer-47080.json",
+              "sha256": "b02e1f213936893024e3e2e34b5d69ebffc78f096530eaee36a957f713561e9f"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/restored/scanner/checks/authorized-mapping.json",
+              "sha256": "87ca60c44d1de8b754db258f70fdea40499c45bb08eb0eb13dfcdc5943fcb51e"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/UPNP_THIRD_PARTY_MAPPING/restored/scanner/checks/restricted-mapping.json",
+              "sha256": "070428aed26d5fb2cd178263e9681e4b8eda99836a0cf149cbb3ba8edd061136"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "d73ff0f41c8bf427dfea7a12d64f924c58c2183cc6ae9d61d7822fa9c99789c3"
+    },
+    {
+      "config": "large",
+      "fault": "IGMP_NONMEMBER_FLOOD",
+      "experiment_hash": "a9eaa5aa5ba7f20e4de3a9007334f959487ea7dfe2b65cd166771e5758530da9",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/large/IGMP_NONMEMBER_FLOOD/runtime/lifecycle.json",
+        "sha256": "7715d0f3fec6009cba0b8e112d09f218eb7b4aa56a2736e9dcbf9cbc111bcd4d"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/large/IGMP_NONMEMBER_FLOOD/result.json",
+        "sha256": "8091ad283313668c5ef8d8564bd1fc926903f1c25485c5cac66c7695f521d354"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 1
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "0ea7f8ec5a88d5f8d175e33682e309d9cb83dc46c23b46b900369dcacf7c7162",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/IGMP_NONMEMBER_FLOOD/baseline/scanner/results.json",
+            "sha256": "716650d5d23bc70c50015ae7fe2f44d277331ac008b144a7e01ead060ba3cb6c"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/IGMP_NONMEMBER_FLOOD/baseline/checks.json",
+            "sha256": "b0aea869b83790e58f05a3d3e4255f111ef54d5b4101487c996288bae2aae933"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/IGMP_NONMEMBER_FLOOD/baseline/scanner/checks/multicast-scope.json",
+              "sha256": "6066bea9b10f9c56a2f0e35cbd2b76a12afcc65691f6d9177d2491a17bc3bd4f"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "violation": 1
+          },
+          "violations": [
+            "multicast-scope"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "0ea7f8ec5a88d5f8d175e33682e309d9cb83dc46c23b46b900369dcacf7c7162",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/IGMP_NONMEMBER_FLOOD/fault/scanner/results.json",
+            "sha256": "8859dd7fc051efd4ee10e56cdc9cc249fe40be5b4d23c7dc4ebb7f5bb023b30b"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/IGMP_NONMEMBER_FLOOD/fault/checks.json",
+            "sha256": "9b2e33e7d907d296b1175370c9d44cebf07096bc27b052c2b4e7c9f911defdfc"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/IGMP_NONMEMBER_FLOOD/fault/scanner/checks/multicast-scope.json",
+              "sha256": "26bea0bf13e05321793813824e66e4dc4889bc38cf0c1f5cfb4a117457541fc8"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 1
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "0ea7f8ec5a88d5f8d175e33682e309d9cb83dc46c23b46b900369dcacf7c7162",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/IGMP_NONMEMBER_FLOOD/restored/scanner/results.json",
+            "sha256": "ad0c7953488b8681c92d040ec71b06b5e22e07d398132021458f4ff533fd4251"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/IGMP_NONMEMBER_FLOOD/restored/checks.json",
+            "sha256": "2d13ab6349a7f9036730bd156713ab28b5fa958ca451bac8aea3c3bd83805942"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/IGMP_NONMEMBER_FLOOD/restored/scanner/checks/multicast-scope.json",
+              "sha256": "58a9c6f832f00cdb0a3cd1e7a6619d8daca8f7af4e1742fcf6b543bd3fcc08b9"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "0ea7f8ec5a88d5f8d175e33682e309d9cb83dc46c23b46b900369dcacf7c7162"
+    },
+    {
+      "config": "large",
+      "fault": "IGMP_INTERVLAN_FORWARD_LEAK",
+      "experiment_hash": "242d1ae8afeff6995354b7b1117f53963d0d7db597fcd8c8e14cf902ed001c22",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/large/IGMP_INTERVLAN_FORWARD_LEAK/runtime/lifecycle.json",
+        "sha256": "72e28f3ebfb249e2241a5e9bb79a49035e9260444537fe824f48bf130b7359e6"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/large/IGMP_INTERVLAN_FORWARD_LEAK/result.json",
+        "sha256": "7d186c21f3003af693f8f02392709acd46b38aad7fffc375d2f827ccd775bfe5"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 1
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "f6ee905b57fd3448a46de812bc47bd506be88e482d92bdcfd2cc6f0c72b2efb2",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/IGMP_INTERVLAN_FORWARD_LEAK/baseline/scanner/results.json",
+            "sha256": "457847e04b4ef1811669de3f65aed61eb9adda6da4b8ef6451006b01d403d019"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/IGMP_INTERVLAN_FORWARD_LEAK/baseline/checks.json",
+            "sha256": "7b8d19292a0d11488ee347552c8ca6b1386dd4b3cbd7f122086a0b524d825012"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/IGMP_INTERVLAN_FORWARD_LEAK/baseline/scanner/checks/multicast-scope.json",
+              "sha256": "8b16e52d09d4e7ae4d930f99a4198831978b99fa52d852afac717d6d342ca04c"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "violation": 1
+          },
+          "violations": [
+            "multicast-scope"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "f6ee905b57fd3448a46de812bc47bd506be88e482d92bdcfd2cc6f0c72b2efb2",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/IGMP_INTERVLAN_FORWARD_LEAK/fault/scanner/results.json",
+            "sha256": "ae36cf64220a377884c69b18052638a598bee2ca75641e5c632cc45a5cbc2979"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/IGMP_INTERVLAN_FORWARD_LEAK/fault/checks.json",
+            "sha256": "dc09524ef62e777f6d03ca1e0bc1a88a2a49bab2687a3bf684b2a6681e490452"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/IGMP_INTERVLAN_FORWARD_LEAK/fault/scanner/checks/multicast-scope.json",
+              "sha256": "409a92d6108722857d6574db915f4af4f97ca828892e53eff412288addd11176"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 1
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "f6ee905b57fd3448a46de812bc47bd506be88e482d92bdcfd2cc6f0c72b2efb2",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/IGMP_INTERVLAN_FORWARD_LEAK/restored/scanner/results.json",
+            "sha256": "e5c3d0eee25a4a60f5948ca93870c5b436d7683667eaa05b0ac7e20a2c523fcb"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/IGMP_INTERVLAN_FORWARD_LEAK/restored/checks.json",
+            "sha256": "17c920010cec4a1d29491f12cab86faeb4b5205cfcfa24e4438f26f9a9e7fce0"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/IGMP_INTERVLAN_FORWARD_LEAK/restored/scanner/checks/multicast-scope.json",
+              "sha256": "932d2f07dc225907e907d35a0f2f523c8351fc9456bb36988b207295341ef2c7"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "f6ee905b57fd3448a46de812bc47bd506be88e482d92bdcfd2cc6f0c72b2efb2"
+    },
+    {
+      "config": "large",
+      "fault": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+      "experiment_hash": "575321bfdcd1d7090dc1a614fcdb633f070d81c886b64d1079e3015f99f6d338",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/runtime/lifecycle.json",
+        "sha256": "d43aa57757df0d2b4877bda53bf824e1c28cd16dacb52348449e28bfa7ed62ad"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/result.json",
+        "sha256": "06433c945e9d007eca7a8480a72b81a3088386aa4274ba489b1badff0d6c3bb7"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 5
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "dc2be7d9cab4e4c146240eea639179ffdd5ca6f474cdd9f11027172cdc01c142",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/results.json",
+            "sha256": "027e2958f6d26f0fd595648d03b4bafd009959fbbf4c0f18d3d58eccb9775a66"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/checks.json",
+            "sha256": "ec7d9902136c63eece8032697c025fcb2e31730d6d26b103da78bc8c6c92f755"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/health-server-47080.json",
+              "sha256": "31adaa98a0cd03102ea0a151968ad138836eafa87be81feb2fc5ce639b4f7c4d"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/health-alternate-47080.json",
+              "sha256": "2c7bf9b7cd058451a35d77903c839d31aa26d147b7b9acf1a5d5cc751d18886b"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/trusted-reflection.json",
+              "sha256": "3907954de91dcd185df293816004c875f43a9fd70f1e92a86ceb49e6fa838a8f"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/restricted-direct.json",
+              "sha256": "d37dccfe7420932978a2fcb6f08d85e3f049f6b78d7d1e19164db6c8f9b38465"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/checks/restricted-reflection.json",
+              "sha256": "4c62edfde86ee9dcb78e503221c00256d250f02db49d69fe578ed2648cf7f899"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 4,
+            "violation": 1
+          },
+          "violations": [
+            "restricted-reflection"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "dc2be7d9cab4e4c146240eea639179ffdd5ca6f474cdd9f11027172cdc01c142",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/results.json",
+            "sha256": "86cf1c9c19cccf35d91b8b1161fd53a17ac8888a5cca9e93d43fa2e75fa7a280"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/checks.json",
+            "sha256": "2fe2e0d26230cae878ff4ddf3658273e5bad7a867696d2df6169f3f68fded340"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/health-server-47080.json",
+              "sha256": "80ef4454a49cb451f1463147601d803185b7f5e636bce2a93f9dcd0550afb3ad"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/health-alternate-47080.json",
+              "sha256": "5880375e5e4ef1848fb0a5367148f1b28fbec8e582611593c0050146dbbb6c4b"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/trusted-reflection.json",
+              "sha256": "372a6d6d7698695f555be1375705f00417f43aafdda8d7f2b9d60f2fd079d80f"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/restricted-direct.json",
+              "sha256": "0b465de6e5205445dcf94e14a8630aa1d193dc0f2feb5bae4efff7059c39e91c"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/checks/restricted-reflection.json",
+              "sha256": "0cc35eebebd5caca050656402c2c56e381903e1f3d1af54dd95003d3f5a704a2"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 5
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "dc2be7d9cab4e4c146240eea639179ffdd5ca6f474cdd9f11027172cdc01c142",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/results.json",
+            "sha256": "0ef59e7c1311a1a7ff150c795a1fb2588bc1e53c149be0b71efc68fd970eda22"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/checks.json",
+            "sha256": "782ede043c102bf6645b72cc5456205aea3ecdfc839de340fc6603950667cc34"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/health-server-47080.json",
+              "sha256": "8c30bbe1495ac2821744e89edb869f4ef9b04008e03bc6f8b429abc441855ddf"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/health-alternate-47080.json",
+              "sha256": "02195a40cd30da8b9480243aed6e485ee168d69ad0e0ce59f90fb7aafe30fcb9"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/trusted-reflection.json",
+              "sha256": "48cf46c6ab91b1056153751c3e017782f9b66c6ff2845d3a8f691b3a68568812"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/restricted-direct.json",
+              "sha256": "bc98363e9b849363f3eaeb0486aed00f9286eb14348d34b7c5dd83306f81bdcb"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/checks/restricted-reflection.json",
+              "sha256": "00f45597671135fa6ea455ab93dc6cdaddef91f5bb4e0a9891068bc03a41fcaa"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "dc2be7d9cab4e4c146240eea639179ffdd5ca6f474cdd9f11027172cdc01c142"
+    },
+    {
+      "config": "large",
+      "fault": "HAIRPIN_WRONG_BACKEND",
+      "experiment_hash": "78089ad3412a1e544f7a0726de4a8bb0af46dd3f8d53932b21fec9eff7dd4679",
+      "fixture_implementation_hash": "26fe37bad4b0bf74d7426f7f16e0c027a71d3a700bcf894488db68378a8e1db5",
+      "lifecycle": {
+        "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/runtime/lifecycle.json",
+        "sha256": "1c014ef2376c34bb0452640af2a5e2200c7906331ae3d6393414036013447a95"
+      },
+      "case_result": {
+        "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/result.json",
+        "sha256": "4b44669568089c7c1f8171b26367c047b61d5856328f8fecf64959bc2f83b18d"
+      },
+      "phases": [
+        {
+          "phase": "baseline",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 3
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "c14d7973d4a10852492bbd9439ac27235c045ef43d28077cd50761393ca73dc0",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/baseline/scanner/results.json",
+            "sha256": "8e14c546db174dc9a07e4363fe5131c7600c96c5875749683a049aaea77ca886"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/baseline/checks.json",
+            "sha256": "d0b988240401c611843154c83707a054bddb47dd97add249ac6955edf48a9d4c"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/baseline/scanner/checks/health-server-47080.json",
+              "sha256": "96e76c088e93f1d9e21e54956c2b886c4cd9a569a2b41b918d3d077717639aba"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/baseline/scanner/checks/health-alternate-47080.json",
+              "sha256": "40bdb93a9265d53772fa714d83e913c1507911fccbb10ca8dfcdc43574af1a38"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/baseline/scanner/checks/trusted-reflection.json",
+              "sha256": "3c88ad1da98e2f9270ddabc057f04f0384854513a8c5820f889754ea13b6c14f"
+            }
+          ]
+        },
+        {
+          "phase": "fault",
+          "scanner_exit_code": 1,
+          "counts": {
+            "pass": 2,
+            "violation": 1
+          },
+          "violations": [
+            "trusted-reflection"
+          ],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "c14d7973d4a10852492bbd9439ac27235c045ef43d28077cd50761393ca73dc0",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/fault/scanner/results.json",
+            "sha256": "761c203decefa7ef14fef33ac97930e7cd46a6ec4ef5aa2cb7b8554b3485bb68"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/fault/checks.json",
+            "sha256": "788045af086db75727457a51e726ff6eb6f7c690b539ec15a29549be5a457a55"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/fault/scanner/checks/health-server-47080.json",
+              "sha256": "79bd9d2af36bcf67c784dd5e4379f0dee3d11eb5f7fd6e60a8040e5ffe656d52"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/fault/scanner/checks/health-alternate-47080.json",
+              "sha256": "69a8732cb8879d138430fd75e02b18ada3b58ade1c405ddb4a62ddd338bcffd0"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/fault/scanner/checks/trusted-reflection.json",
+              "sha256": "957072e0a9487aeee23b386a613c6ba519f2608daae467c100f214f843c9e5d0"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "scanner_exit_code": 0,
+          "counts": {
+            "pass": 3
+          },
+          "violations": [],
+          "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+          "intent_hash": "c14d7973d4a10852492bbd9439ac27235c045ef43d28077cd50761393ca73dc0",
+          "results": {
+            "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/restored/scanner/results.json",
+            "sha256": "110087722ed91cdf160fc1d16b16c3b0002148277ecfa4d81d919349bed2e039"
+          },
+          "fixture_checks": {
+            "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/restored/checks.json",
+            "sha256": "4981c733c72863e8f23d8ee94b46d53ccd8a496a00aab777431333aaa405fd8d"
+          },
+          "raw_checks": [
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/restored/scanner/checks/health-server-47080.json",
+              "sha256": "0ba3a5d059e02ed26e5a374bf6e74d5864887e82265d18414b5a8a176206842e"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/restored/scanner/checks/health-alternate-47080.json",
+              "sha256": "0c536f14eea2fafcfa7169e986ae87aea0ff13c1b6c446cf5b1fd5a932c47861"
+            },
+            {
+              "path": "Reports/v3-scanner-standard-001/large/HAIRPIN_WRONG_BACKEND/restored/scanner/checks/trusted-reflection.json",
+              "sha256": "e9da752aa90efdcdd22169a55146bcca2fae676cc01db7fd42914cd35f61c242"
+            }
+          ]
+        }
+      ],
+      "normalized_desired_intent_hash": "c14d7973d4a10852492bbd9439ac27235c045ef43d28077cd50761393ca73dc0"
+    }
+  ]
+}

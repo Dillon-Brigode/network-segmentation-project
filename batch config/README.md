@@ -1,8 +1,9 @@
 # Batch runner v2
 
 This directory provides a v2 planner, distributed Mininet scanner, and batch
-runner. It reuses the existing TCP probe workers, permutation engine, and
-verifier without changing any v1 source files. Start with `smoke` on one known
+runner. It reuses v1 job validation, planning helpers, and evidence format with
+async TCP workers, the permutation engine, and the verifier. The v1 scanner
+source remains available unchanged. Start with `smoke` on one known
 fault, then use `batch` for more mutations. Commands below run from the
 repository root on the Linux Mininet machine.
 
@@ -22,11 +23,11 @@ through a separate access port. Workers do not forward traffic, and no links
 between switches are added. This removes the original scanner's requirement
 for one switch carrying every VLAN. Large probe lists are split into jobs with
 at most 256 targets and 4,096 attempts, retaining one combined result per worker
-for the unchanged verifier.
+for the verifier.
 
-VLAN probes now run concurrently: `--workers 4` is the default; select 1 through
-16 workers. `--workers 8` is an option for the larger VM. This overlaps TCP
-timeout waits without shortening the 0.75-second timeout or dropping checks.
+VLAN probes run concurrently: `--workers 4` is the default; select 1 through
+16 workers. `--workers 8` is an option for the larger VM. Each worker overlaps
+TCP socket waits with asyncio, without shortening the 0.75-second timeout or dropping checks.
 Only one network is built at a time. All inventory workers finish before any
 segmentation worker starts, preserving the local-service health control.
 Evidence writes stay ordered and atomic, and partial results save after each
@@ -34,6 +35,60 @@ completed worker. Interruptions cancel and join active probes before lab teardow
 Concurrency does not target a CPU percentage; an I/O-bound scan can still show
 low CPU usage. Higher concurrency can affect measurements, so compare clean
 baselines and retain the recorded `probe_settings` / `scan/execution.json`.
+
+The v2 scanner has one shared budget for **all VLANs, inventory, segmentation,
+job chunks, and retries**. Its defaults are `--max-concurrent-probes 500`,
+`--max-new-connections-per-second 100`, and `--retries 0`. These are independent
+of the number of VLAN workers: 50 VLANs do not each get 500 sockets. Admissions
+are paced without accumulated burst credit. One pending admission per worker
+and tasks created only after grants keep the scheduler bounded. The existing
+`--interval .05` additionally spaces starts within a VLAN; it no longer waits
+for the previous connection to finish. Set `--interval 0` to use just the global
+rate limit. Retries (0..10) apply to timeouts and unreachable networks, each with
+a fresh global permit and full timeout; refusals and local probe errors are not retried.
+
+The proposed starting benchmark settings are selectable without changing the
+existing timeout default:
+
+```bash
+sudo /usr/bin/python3 -B "batch config/run_batch.py" smoke "config/small network" \
+  --workers 4 --max-concurrent-probes 500 --max-new-connections-per-second 100 \
+  --timeout 2 --interval 0 --retries 0 -o /tmp/netfish-resource-smoke
+```
+
+Use a fresh output directory. These settings require validation on the intended
+Linux VM and equipment; they are not a capacity guarantee for a 1 GB gateway.
+No system-wide kernel limits are adjusted. There is still one bounded thread
+per active VLAN and one probe process per job chunk, never per connection.
+All namespace hosts and interfaces are created once per case and reused across
+its probes/chunks/phases. Each mutation keeps a fresh lab so changed topology,
+services, and policy cannot contaminate the next case.
+
+`scan/metrics.json` is refreshed about once per second and at phase completion.
+It contains current/peak active probes, attempt completions per second, outcome
+counts, timeout/error rates, cancelled attempts, process RSS and FD counts,
+sampled peaks for the coordinator and active probe processes, and available RAM.
+The process values exclude Mininet node shells and service processes; available
+system memory and the existing memory guard cover pressure outside the scanner.
+Short-lived peaks may fall between samples. Completion counts include retries;
+saved observations contain one final result per source/target/port.
+
+Local socket exhaustion (including FD, buffer, memory, and source-port/address
+errors) produces `probe_error` evidence and a potential measurement-interference
+warning. Failed observations in a pressured run are inconclusive in both scan
+and verifier reports, including saved partial runs. Successful forbidden
+connections remain scored. Timeouts alone cannot distinguish deny rules from
+gateway pressure. For a controlled comparison, run `scanner_v2.py lab` again
+with `--reference-metrics /path/to/lower-load/scan/metrics.json`. The reference
+must have the same runtime configuration, scope, timeout, interval, and retries.
+With at least 20 completed attempts in each scan, a rise of at least 10 percentage
+points and 2× in timeout or probe-error rate at higher limits/worker count flags
+possible interference. Compare completed runs; a reference from another mutation
+is rejected. Check gateway telemetry separately and repeat at lower limits.
+
+The local [resource benchmark report](../Reports/RESOURCE_SCANNING_BENCHMARK.md)
+records the original measurements, comparison commands, observed tradeoffs,
+and the remaining live VM/equipment validation.
 
 The main batch terminal now prints progress while the scanner log remains in
 the case directory, for example:

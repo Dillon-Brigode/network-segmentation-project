@@ -194,6 +194,9 @@ def _observations(workers, mode, sources, by_vlan, errors):
                 raise ValueError("Inventory must be local; segmentation must cross VLANs")
             port = _integer(row.get("port"), "port", 65535)
             outcome = _text(row.get("outcome"), "outcome")
+            for flag in ("measurement_interference", "resource_exhaustion"):
+                if type(row.get(flag, False)) is not bool:
+                    raise ValueError(f"{flag} must be a boolean")
             if row.get("protocol") != "tcp" or outcome not in OUTCOMES - {"not_observed"}:
                 raise ValueError("Only scanner TCP observations with known outcomes are supported")
             duration = row.get("duration_ms")
@@ -253,7 +256,8 @@ def compare(plan: dict[str, Any], inventory: list[dict[str, Any]],
         expected = expected_action(plan["policy"], source_vlan, vlan, port)
         local_ok = (vlan, ip, port) in healthy
         outcome = row["outcome"] if row else "not_observed"
-        classification = classify(expected, outcome, local_ok)
+        interference = bool(row and (row.get("measurement_interference") or row.get("resource_exhaustion")))
+        classification = classify(expected, outcome, local_ok, interference)
         records.append(ProbeResult(
             name, source_vlan, ip, vlan, "tcp", port, expected, outcome, local_ok,
             **asdict(classification),

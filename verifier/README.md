@@ -39,11 +39,15 @@ always inspect both metrics and errors. Valid partial runs still produce reports
 | Deny | Timeout/refused/network unreachable | Connected | `consistent_with_deny` |
 | Either | Failed connection | No successful control | `inconclusive` |
 | Either | Probe error or missing probe | Either | `inconclusive` |
+| Either | Failed connection with resource/measurement-interference evidence | Either | `inconclusive` |
 
 The first and fourth verdicts count as agreement with intent. Unexpected
 reachability is a security violation; unexpected unreachability is an
 availability violation. A failed connection does not identify its cause. Local
 controls precede segmentation and do not guarantee continuous service health.
+V2 resource warnings in `metrics.json`, pressure-marked `failure.json`, and
+per-observation flags keep failures inconclusive even if a scan stops before
+writing final worker annotations. Successful connections retain their verdicts.
 
 The comparison follows the scanner's scope: NEW IPv4 TCP connections from
 dedicated observer IPs. Named-host exceptions do not match those IPs and are not

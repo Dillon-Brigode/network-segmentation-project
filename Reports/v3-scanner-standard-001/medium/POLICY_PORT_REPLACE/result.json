@@ -1,0 +1,52 @@
+{
+  "config": "medium",
+  "fault": "POLICY_PORT_REPLACE",
+  "family": "firewall",
+  "directory": "/home/dev/info-sec-netfish/Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE",
+  "experiment_hash": "67c54b475aee50c434ca14e35efc1ccdb7341d7e95a68642dccc1e8d1be281d5",
+  "status": "passed",
+  "started_at": "2026-11-01T18:48:53.128416+00:00",
+  "phases": [
+    {
+      "phase": "baseline",
+      "passed": true,
+      "scanner": {
+        "exit_code": 0,
+        "counts": {
+          "pass": 4
+        },
+        "results": "/home/dev/info-sec-netfish/Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/baseline/scanner/results.json"
+      },
+      "scanner_expected_exit": 0,
+      "scanner_validated": true
+    },
+    {
+      "phase": "fault",
+      "passed": true,
+      "scanner": {
+        "exit_code": 1,
+        "counts": {
+          "pass": 2,
+          "violation": 2
+        },
+        "results": "/home/dev/info-sec-netfish/Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/fault/scanner/results.json"
+      },
+      "scanner_expected_exit": 1,
+      "scanner_validated": true
+    },
+    {
+      "phase": "restored",
+      "passed": true,
+      "scanner": {
+        "exit_code": 0,
+        "counts": {
+          "pass": 4
+        },
+        "results": "/home/dev/info-sec-netfish/Reports/v3-scanner-standard-001/medium/POLICY_PORT_REPLACE/restored/scanner/results.json"
+      },
+      "scanner_expected_exit": 0,
+      "scanner_validated": true
+    }
+  ],
+  "completed_at": "2026-11-01T18:49:09.423982+00:00"
+}

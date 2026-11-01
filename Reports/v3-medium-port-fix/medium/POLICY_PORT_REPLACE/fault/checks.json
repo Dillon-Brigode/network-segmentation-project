@@ -1,0 +1,157 @@
+{
+  "phase": "fault",
+  "passed": true,
+  "checks": [
+    {
+      "check": "application health",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "connected": true,
+        "backend": {
+          "nonce": "nf3-2ef15b3d-fault",
+          "identity": "server",
+          "peer": [
+            "192.168.2.11",
+            49385
+          ],
+          "local": [
+            "192.168.2.11",
+            47080
+          ]
+        },
+        "outcome": "connected"
+      },
+      "observed_monotonic": 12995.833424003
+    },
+    {
+      "check": "application health: backend identity",
+      "actual": "server",
+      "expected": "server",
+      "passed": true,
+      "evidence": {
+        "connected": true,
+        "backend": {
+          "nonce": "nf3-2ef15b3d-fault",
+          "identity": "server",
+          "peer": [
+            "192.168.2.11",
+            49385
+          ],
+          "local": [
+            "192.168.2.11",
+            47080
+          ]
+        },
+        "outcome": "connected"
+      },
+      "observed_monotonic": 12995.833520432
+    },
+    {
+      "check": "administration health",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "connected": true,
+        "backend": {
+          "nonce": "nf3-2ef15b3d-fault",
+          "identity": "server",
+          "peer": [
+            "192.168.2.11",
+            35841
+          ],
+          "local": [
+            "192.168.2.11",
+            47443
+          ]
+        },
+        "outcome": "connected"
+      },
+      "observed_monotonic": 12995.844425774
+    },
+    {
+      "check": "administration health: backend identity",
+      "actual": "server",
+      "expected": "server",
+      "passed": true,
+      "evidence": {
+        "connected": true,
+        "backend": {
+          "nonce": "nf3-2ef15b3d-fault",
+          "identity": "server",
+          "peer": [
+            "192.168.2.11",
+            35841
+          ],
+          "local": [
+            "192.168.2.11",
+            47443
+          ]
+        },
+        "outcome": "connected"
+      },
+      "observed_monotonic": 12995.844587172
+    },
+    {
+      "check": "client->server:47080",
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "evidence": {
+        "connected": false,
+        "outcome": "timeout",
+        "error": ""
+      },
+      "observed_monotonic": 12997.857501131
+    },
+    {
+      "check": "client->server:47443",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "connected": true,
+        "backend": {
+          "nonce": "nf3-2ef15b3d-fault",
+          "identity": "server",
+          "peer": [
+            "192.168.1.11",
+            38233
+          ],
+          "local": [
+            "192.168.2.11",
+            47443
+          ]
+        },
+        "outcome": "connected"
+      },
+      "observed_monotonic": 12997.858701915
+    },
+    {
+      "check": "server: backend identity",
+      "actual": "server",
+      "expected": "server",
+      "passed": true,
+      "evidence": {
+        "connected": true,
+        "backend": {
+          "nonce": "nf3-2ef15b3d-fault",
+          "identity": "server",
+          "peer": [
+            "192.168.1.11",
+            38233
+          ],
+          "local": [
+            "192.168.2.11",
+            47443
+          ]
+        },
+        "outcome": "connected"
+      },
+      "observed_monotonic": 12997.858967021
+    }
+  ],
+  "completed_monotonic": 12997.859279237
+}

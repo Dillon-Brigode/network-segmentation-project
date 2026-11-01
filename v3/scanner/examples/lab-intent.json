@@ -1,0 +1,360 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "client": {
+      "ip": "192.168.10.10",
+      "interface": "eth0",
+      "transport": {
+        "kind": "ssh",
+        "host": "netfish@192.168.10.10",
+        "bundle": "/opt/netfish/netfish-scanner-v3.pyz"
+      }
+    },
+    "peer": {
+      "ip": "192.168.10.11",
+      "interface": "eth0",
+      "transport": {
+        "kind": "ssh",
+        "host": "netfish@192.168.10.11",
+        "bundle": "/opt/netfish/netfish-scanner-v3.pyz"
+      }
+    },
+    "nonmember": {
+      "ip": "192.168.10.12",
+      "interface": "eth0",
+      "transport": {
+        "kind": "ssh",
+        "host": "netfish@192.168.10.12",
+        "bundle": "/opt/netfish/netfish-scanner-v3.pyz"
+      }
+    },
+    "server": {
+      "ip": "192.168.20.10",
+      "interface": "eth0",
+      "transport": {
+        "kind": "ssh",
+        "host": "netfish@192.168.20.10",
+        "bundle": "/opt/netfish/netfish-scanner-v3.pyz"
+      }
+    },
+    "alternate": {
+      "ip": "192.168.20.11",
+      "interface": "eth0",
+      "transport": {
+        "kind": "ssh",
+        "host": "netfish@192.168.20.11",
+        "bundle": "/opt/netfish/netfish-scanner-v3.pyz"
+      }
+    },
+    "restricted": {
+      "ip": "192.168.30.10",
+      "interface": "eth0",
+      "transport": {
+        "kind": "ssh",
+        "host": "netfish@192.168.30.10",
+        "bundle": "/opt/netfish/netfish-scanner-v3.pyz"
+      }
+    },
+    "wan": {
+      "ip": "192.0.2.2",
+      "interface": "eth0",
+      "transport": {
+        "kind": "ssh",
+        "host": "netfish@192.0.2.2",
+        "bundle": "/opt/netfish/netfish-scanner-v3.pyz"
+      }
+    }
+  },
+  "settings": {
+    "workers": 4,
+    "max_concurrent_probes": 32,
+    "max_new_connections_per_second": 25,
+    "min_free_mib": 128
+  },
+  "checks": [
+    {
+      "id": "health-server",
+      "kind": "tcp",
+      "source": "server",
+      "host": "192.168.20.10",
+      "port": 47080,
+      "identity": "server",
+      "expect": true
+    },
+    {
+      "id": "health-alternate",
+      "kind": "tcp",
+      "source": "alternate",
+      "host": "192.168.20.11",
+      "port": 47080,
+      "identity": "alternate",
+      "expect": true
+    },
+    {
+      "id": "health-client",
+      "kind": "tcp",
+      "source": "client",
+      "host": "192.168.10.10",
+      "port": 47080,
+      "identity": "client",
+      "expect": true
+    },
+    {
+      "id": "health-peer",
+      "kind": "tcp",
+      "source": "peer",
+      "host": "192.168.10.11",
+      "port": 47080,
+      "identity": "peer",
+      "expect": true
+    },
+    {
+      "id": "health-restricted",
+      "kind": "tcp",
+      "source": "restricted",
+      "host": "192.168.30.10",
+      "port": 47080,
+      "identity": "restricted",
+      "expect": true
+    },
+    {
+      "id": "health-admin",
+      "kind": "tcp",
+      "source": "server",
+      "host": "192.168.20.10",
+      "port": 47443,
+      "identity": "server",
+      "expect": true
+    },
+    {
+      "id": "application",
+      "kind": "tcp",
+      "source": "client",
+      "host": "192.168.20.10",
+      "port": 47080,
+      "identity": "server",
+      "expect": true,
+      "controls": [
+        "health-server"
+      ],
+      "classes": [
+        "POLICY_PORT_REPLACE"
+      ]
+    },
+    {
+      "id": "administration",
+      "kind": "tcp",
+      "source": "client",
+      "host": "192.168.20.10",
+      "port": 47443,
+      "identity": "server",
+      "expect": false,
+      "controls": [
+        "health-admin"
+      ],
+      "classes": [
+        "POLICY_PORT_REPLACE",
+        "POLICY_ORDER_SWAP"
+      ]
+    },
+    {
+      "id": "publisher-public",
+      "kind": "mdns",
+      "source": "server",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "netfish-public._ipp._tcp.local",
+      "expect": true
+    },
+    {
+      "id": "publisher-private",
+      "kind": "mdns",
+      "source": "server",
+      "types": [
+        "_ssh._tcp.local"
+      ],
+      "instance": "netfish-private._ssh._tcp.local",
+      "expect": true
+    },
+    {
+      "id": "allowed-discovery",
+      "kind": "mdns",
+      "source": "client",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "netfish-public._ipp._tcp.local",
+      "expect": true,
+      "controls": [
+        "publisher-public"
+      ]
+    },
+    {
+      "id": "restricted-discovery",
+      "kind": "mdns",
+      "source": "restricted",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "netfish-public._ipp._tcp.local",
+      "expect": false,
+      "controls": [
+        "publisher-public",
+        "allowed-discovery"
+      ],
+      "classes": [
+        "MDNS_REFLECTOR_SCOPE_LEAK"
+      ]
+    },
+    {
+      "id": "filtered-discovery",
+      "kind": "mdns",
+      "source": "client",
+      "types": [
+        "_ssh._tcp.local"
+      ],
+      "instance": "netfish-private._ssh._tcp.local",
+      "expect": false,
+      "controls": [
+        "publisher-private",
+        "allowed-discovery"
+      ],
+      "classes": [
+        "MDNS_SERVICE_FILTER_LEAK"
+      ]
+    },
+    {
+      "id": "trusted-hairpin",
+      "kind": "tcp",
+      "source": "client",
+      "host": "192.0.2.1",
+      "port": 48080,
+      "identity": "server",
+      "expect": true,
+      "controls": [
+        "health-server",
+        "health-alternate"
+      ],
+      "classes": [
+        "HAIRPIN_WRONG_BACKEND"
+      ]
+    },
+    {
+      "id": "restricted-hairpin",
+      "kind": "tcp",
+      "source": "restricted",
+      "host": "192.0.2.1",
+      "port": 48080,
+      "identity": "server",
+      "expect": false,
+      "controls": [
+        "health-server",
+        "trusted-hairpin"
+      ],
+      "classes": [
+        "HAIRPIN_SOURCE_SCOPE_BYPASS"
+      ]
+    },
+    {
+      "id": "multicast-nonmember",
+      "kind": "multicast",
+      "sender": "client",
+      "member": "peer",
+      "excluded": "nonmember",
+      "group": "239.252.3.1",
+      "port": 47001,
+      "nonmember": true,
+      "expect": false,
+      "classes": [
+        "IGMP_NONMEMBER_FLOOD"
+      ]
+    },
+    {
+      "id": "multicast-intervlan",
+      "kind": "multicast",
+      "sender": "server",
+      "member": "client",
+      "excluded": "restricted",
+      "group": "239.252.3.2",
+      "port": 47002,
+      "nonmember": false,
+      "expect": false,
+      "classes": [
+        "IGMP_INTERVLAN_FORWARD_LEAK"
+      ]
+    },
+    {
+      "id": "mapping-control",
+      "kind": "upnp",
+      "source": "client",
+      "witness": "wan",
+      "gateway": "192.168.10.1",
+      "gateway_addresses": [
+        "192.168.10.1",
+        "192.168.30.1"
+      ],
+      "target": "192.168.10.10",
+      "internal_port": 47080,
+      "external_host": "192.0.2.1",
+      "external_port": 48181,
+      "identity": "client",
+      "expect": true,
+      "controls": [
+        "health-client"
+      ],
+      "classes": [],
+      "allow_temporary_mapping": true
+    },
+    {
+      "id": "mapping-untrusted",
+      "kind": "upnp",
+      "source": "restricted",
+      "witness": "wan",
+      "gateway": "192.168.30.1",
+      "gateway_addresses": [
+        "192.168.10.1",
+        "192.168.30.1"
+      ],
+      "target": "192.168.30.10",
+      "internal_port": 47080,
+      "external_host": "192.0.2.1",
+      "external_port": 48180,
+      "identity": "restricted",
+      "expect": false,
+      "controls": [
+        "health-restricted",
+        "mapping-control"
+      ],
+      "classes": [
+        "UPNP_UNTRUSTED_CLIENT_MAPPING"
+      ],
+      "allow_temporary_mapping": true
+    },
+    {
+      "id": "mapping-third-party",
+      "kind": "upnp",
+      "source": "client",
+      "witness": "wan",
+      "gateway": "192.168.10.1",
+      "gateway_addresses": [
+        "192.168.10.1",
+        "192.168.30.1"
+      ],
+      "target": "192.168.10.11",
+      "internal_port": 47080,
+      "external_host": "192.0.2.1",
+      "external_port": 48182,
+      "identity": "peer",
+      "expect": false,
+      "controls": [
+        "health-peer",
+        "mapping-control"
+      ],
+      "classes": [
+        "UPNP_THIRD_PARTY_MAPPING"
+      ],
+      "allow_temporary_mapping": true
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "format_version": 3,
+  "kind": "protocol_fixture",
+  "config": "large",
+  "recipe": {
+    "id": "POLICY_PORT_REPLACE",
+    "family": "firewall",
+    "mechanism": "A permitted destination port is replaced by a restricted service port",
+    "prerequisites": [],
+    "native": true
+  },
+  "original_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+  "fixture_hash": "6b36cd73d46972d72b7a685a97183e899519f8496849e7a5ce2dd5eba7e7ac98",
+  "roles": {
+    "client": {
+      "name": "client1",
+      "ip": "192.168.10.10",
+      "subnet": "192.168.10.0/24",
+      "vlan": 10,
+      "interface": "client1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth1",
+      "gateway": "192.168.10.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "peer": {
+      "name": "client2",
+      "ip": "192.168.10.11",
+      "subnet": "192.168.10.0/24",
+      "vlan": 10,
+      "interface": "client2-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth2",
+      "gateway": "192.168.10.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "nonmember": {
+      "name": "client3",
+      "ip": "192.168.10.12",
+      "subnet": "192.168.10.0/24",
+      "vlan": 10,
+      "interface": "client3-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth3",
+      "gateway": "192.168.10.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "server": {
+      "name": "api1",
+      "ip": "192.168.20.11",
+      "subnet": "192.168.20.0/24",
+      "vlan": 20,
+      "interface": "api1-eth0",
+      "switch": "s2",
+      "switch_port": "s2-eth2",
+      "gateway": "192.168.20.1",
+      "router_interface": "router1-eth1.20"
+    },
+    "alternate": {
+      "name": "echo1",
+      "ip": "192.168.20.13",
+      "subnet": "192.168.20.0/24",
+      "vlan": 20,
+      "interface": "echo1-eth0",
+      "switch": "s2",
+      "switch_port": "s2-eth4",
+      "gateway": "192.168.20.1",
+      "router_interface": "router1-eth1.20"
+    },
+    "restricted": {
+      "name": "camera1",
+      "ip": "192.168.40.11",
+      "subnet": "192.168.40.0/24",
+      "vlan": 40,
+      "interface": "camera1-eth0",
+      "switch": "s4",
+      "switch_port": "s4-eth2",
+      "gateway": "192.168.40.1",
+      "router_interface": "router1-eth3.40"
+    }
+  },
+  "firewall_backend": "iptables",
+  "wan": null,
+  "intent": {
+    "source": "client1",
+    "destination": "api1",
+    "allow_tcp_ports": [
+      47080
+    ],
+    "deny_tcp_ports": [
+      47443
+    ]
+  },
+  "expected_fault_effect": {
+    "class": "POLICY_PORT_REPLACE",
+    "mechanism": "A permitted destination port is replaced by a restricted service port",
+    "changes_desired_intent": false
+  },
+  "ports": {
+    "application": 47080,
+    "administration": 47443,
+    "multicast": 47001
+  },
+  "multicast_group": "239.252.3.1",
+  "router_interfaces": [
+    "router1-eth0.10",
+    "router1-eth1.20",
+    "router1-eth2.30",
+    "router1-eth3.40"
+  ],
+  "phases": [
+    "baseline",
+    "fault",
+    "restored"
+  ],
+  "purpose": "Fixed runtime assertions; no scanner/verifier or general mutation-engine integration",
+  "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+  "experiment_hash": "56442294888886f1499178d06b28c47631d89304575ffd9f028902b12d5995fe"
+}

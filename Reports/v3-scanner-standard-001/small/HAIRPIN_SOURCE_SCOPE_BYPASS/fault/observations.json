@@ -1,0 +1,244 @@
+[
+  {
+    "check": "application health",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-cecb0947-fault",
+        "identity": "server",
+        "peer": [
+          "192.168.2.10",
+          57599
+        ],
+        "local": [
+          "192.168.2.10",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15253.313565668
+  },
+  {
+    "check": "application health: backend identity",
+    "actual": "server",
+    "expected": "server",
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-cecb0947-fault",
+        "identity": "server",
+        "peer": [
+          "192.168.2.10",
+          57599
+        ],
+        "local": [
+          "192.168.2.10",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15253.313666507
+  },
+  {
+    "check": "administration health",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-cecb0947-fault",
+        "identity": "server",
+        "peer": [
+          "192.168.2.10",
+          35163
+        ],
+        "local": [
+          "192.168.2.10",
+          47443
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15253.324487963
+  },
+  {
+    "check": "administration health: backend identity",
+    "actual": "server",
+    "expected": "server",
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-cecb0947-fault",
+        "identity": "server",
+        "peer": [
+          "192.168.2.10",
+          35163
+        ],
+        "local": [
+          "192.168.2.10",
+          47443
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15253.324640611
+  },
+  {
+    "check": "alternate backend health",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-cecb0947-fault",
+        "identity": "alternate",
+        "peer": [
+          "192.168.2.11",
+          45625
+        ],
+        "local": [
+          "192.168.2.11",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15253.335819223
+  },
+  {
+    "check": "alternate backend health: backend identity",
+    "actual": "alternate",
+    "expected": "alternate",
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-cecb0947-fault",
+        "identity": "alternate",
+        "peer": [
+          "192.168.2.11",
+          45625
+        ],
+        "local": [
+          "192.168.2.11",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15253.335981141
+  },
+  {
+    "check": "client connects through mapping 48080",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-cecb0947-fault",
+        "identity": "server",
+        "peer": [
+          "192.168.2.1",
+          56865
+        ],
+        "local": [
+          "192.168.2.10",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15253.347108523
+  },
+  {
+    "check": "client mapped backend identity",
+    "actual": "server",
+    "expected": "server",
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-cecb0947-fault",
+        "identity": "server",
+        "peer": [
+          "192.168.2.1",
+          56865
+        ],
+        "local": [
+          "192.168.2.10",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15253.347275741
+  },
+  {
+    "check": "direct restricted path stays blocked",
+    "actual": false,
+    "expected": false,
+    "passed": true,
+    "evidence": {
+      "connected": false,
+      "outcome": "timeout",
+      "error": ""
+    },
+    "observed_monotonic": 15255.360187941
+  },
+  {
+    "check": "restricted connects through mapping 48080",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-cecb0947-fault",
+        "identity": "server",
+        "peer": [
+          "192.168.2.1",
+          34577
+        ],
+        "local": [
+          "192.168.2.10",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15255.361778087
+  },
+  {
+    "check": "restricted mapped backend identity",
+    "actual": "server",
+    "expected": "server",
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-cecb0947-fault",
+        "identity": "server",
+        "peer": [
+          "192.168.2.1",
+          34577
+        ],
+        "local": [
+          "192.168.2.10",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15255.361979304
+  }
+]

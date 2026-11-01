@@ -1,0 +1,313 @@
+{
+  "schema": "netfish.scanner-results/v3",
+  "scanner_version": "3.0.0",
+  "implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+  "intent_hash": "b24c065a8037dd9badd5ba738b3aea17a2ef24e9091f410d18ae48d9f2334790",
+  "started_at": "2026-11-01T18:54:20.746843+00:00",
+  "updated_at": "2026-11-01T18:54:35.878529+00:00",
+  "status": "completed",
+  "counts": {
+    "pass": 3,
+    "violation": 2
+  },
+  "planned_checks": 5,
+  "completed_checks": 5,
+  "observations": [
+    {
+      "id": "publisher-public",
+      "kind": "mdns",
+      "classes": [],
+      "expected": true,
+      "started_at": "2026-11-01T18:54:20.747165+00:00",
+      "started_monotonic": 15595.113988795,
+      "status": "pass",
+      "reason": "Observation agrees with declared intent within the observation window",
+      "completed_at": "2026-11-01T18:54:23.786413+00:00",
+      "completed_monotonic": 15598.153243418,
+      "evidence_file": "checks/publisher-public.json",
+      "cleanup_pending": false
+    },
+    {
+      "id": "publisher-private",
+      "kind": "mdns",
+      "classes": [],
+      "expected": true,
+      "started_at": "2026-11-01T18:54:20.747925+00:00",
+      "started_monotonic": 15595.114755376,
+      "status": "pass",
+      "reason": "Observation agrees with declared intent within the observation window",
+      "completed_at": "2026-11-01T18:54:26.788611+00:00",
+      "completed_monotonic": 15601.155440323,
+      "evidence_file": "checks/publisher-private.json",
+      "cleanup_pending": false
+    },
+    {
+      "id": "allowed-public",
+      "kind": "mdns",
+      "classes": [],
+      "expected": true,
+      "started_at": "2026-11-01T18:54:26.789526+00:00",
+      "started_monotonic": 15601.156350502,
+      "status": "pass",
+      "reason": "Observation agrees with declared intent within the observation window",
+      "completed_at": "2026-11-01T18:54:29.828542+00:00",
+      "completed_monotonic": 15604.195372575,
+      "evidence_file": "checks/allowed-public.json",
+      "cleanup_pending": false
+    },
+    {
+      "id": "excluded-public",
+      "kind": "mdns",
+      "classes": [
+        "MDNS_REFLECTOR_SCOPE_LEAK"
+      ],
+      "expected": false,
+      "started_at": "2026-11-01T18:54:29.829401+00:00",
+      "started_monotonic": 15604.196224855,
+      "status": "violation",
+      "reason": "DNS-SD discovery differs from declared service visibility",
+      "completed_at": "2026-11-01T18:54:32.867971+00:00",
+      "completed_monotonic": 15607.234805443,
+      "evidence_file": "checks/excluded-public.json",
+      "cleanup_pending": false
+    },
+    {
+      "id": "excluded-private",
+      "kind": "mdns",
+      "classes": [
+        "MDNS_REFLECTOR_SCOPE_LEAK"
+      ],
+      "expected": false,
+      "started_at": "2026-11-01T18:54:29.830149+00:00",
+      "started_monotonic": 15604.196979761,
+      "status": "violation",
+      "reason": "DNS-SD discovery differs from declared service visibility",
+      "completed_at": "2026-11-01T18:54:35.870029+00:00",
+      "completed_monotonic": 15610.236859049,
+      "evidence_file": "checks/excluded-private.json",
+      "cleanup_pending": false
+    }
+  ],
+  "class_coverage": {
+    "ACCESS_VLAN_REASSIGN": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "TRUNK_VLAN_REMOVE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "TRUNK_VLAN_ADD": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "TRUNK_VLAN_REPLACE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "TRUNK_TO_ACCESS": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "HOST_GATEWAY_WRONG": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "HOST_PREFIX_CHANGE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "ROUTER_GATEWAY_CHANGE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "ROUTER_PREFIX_CHANGE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_ACTION_FLIP": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "DEFAULT_ACTION_FLIP": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_DELETE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_DIRECTION_REVERSE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_HOST_ENDPOINT_REPLACE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_VLAN_ENDPOINT_REPLACE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_PROTOCOL_SWAP": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_PORT_REPLACE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_PORT_RESTRICTION_REMOVE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_PORT_LIST_REMOVE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_PORT_LIST_ADD": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_ORDER_SWAP": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "FIREWALL_DISABLE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "MDNS_REFLECTOR_SCOPE_LEAK": {
+      "configured_checks": [
+        "excluded-public",
+        "excluded-private"
+      ],
+      "completed_checks": 2,
+      "counts": {
+        "violation": 2
+      },
+      "status": "observed"
+    },
+    "MDNS_SERVICE_FILTER_LEAK": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "UPNP_UNTRUSTED_CLIENT_MAPPING": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "UPNP_THIRD_PARTY_MAPPING": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "IGMP_NONMEMBER_FLOOD": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "IGMP_INTERVLAN_FORWARD_LEAK": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "HAIRPIN_SOURCE_SCOPE_BYPASS": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "HAIRPIN_WRONG_BACKEND": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    }
+  },
+  "resources": {
+    "active_probes": 0,
+    "peak_active_probes": 1,
+    "started_probes": 5,
+    "completed_probes": 5,
+    "cancelled_probes": 0,
+    "outcomes": {
+      "connected": 5
+    },
+    "resource_errors": 0,
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100
+  },
+  "endpoint_helpers": {
+    "server": {
+      "ready": true,
+      "version": "3.0.0",
+      "python": "3.10.12",
+      "implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30"
+    },
+    "client": {
+      "ready": true,
+      "version": "3.0.0",
+      "python": "3.10.12",
+      "implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30"
+    },
+    "restricted": {
+      "ready": true,
+      "version": "3.0.0",
+      "python": "3.10.12",
+      "implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30"
+    }
+  },
+  "cleanup_errors": [],
+  "interpretation": "Class tags describe configured behavioral coverage, not diagnosed causes or measured detection rates."
+}

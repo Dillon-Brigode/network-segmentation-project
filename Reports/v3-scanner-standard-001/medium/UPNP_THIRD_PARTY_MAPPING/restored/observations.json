@@ -1,0 +1,340 @@
+[
+  {
+    "check": "application health",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-918af845-restored",
+        "identity": "server",
+        "peer": [
+          "192.168.2.11",
+          55915
+        ],
+        "local": [
+          "192.168.2.11",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15448.253651233
+  },
+  {
+    "check": "application health: backend identity",
+    "actual": "server",
+    "expected": "server",
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-918af845-restored",
+        "identity": "server",
+        "peer": [
+          "192.168.2.11",
+          55915
+        ],
+        "local": [
+          "192.168.2.11",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15448.253803051
+  },
+  {
+    "check": "administration health",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-918af845-restored",
+        "identity": "server",
+        "peer": [
+          "192.168.2.11",
+          59805
+        ],
+        "local": [
+          "192.168.2.11",
+          47443
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15448.264655915
+  },
+  {
+    "check": "administration health: backend identity",
+    "actual": "server",
+    "expected": "server",
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-918af845-restored",
+        "identity": "server",
+        "peer": [
+          "192.168.2.11",
+          59805
+        ],
+        "local": [
+          "192.168.2.11",
+          47443
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15448.264857842
+  },
+  {
+    "check": "client mapping request 48081",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "success": true,
+      "http_status": 200,
+      "fields": {
+        "AddPortMappingResponse": null
+      },
+      "error_code": null
+    },
+    "observed_monotonic": 15448.339332535
+  },
+  {
+    "check": "mapping 48081 installed",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "success": true,
+      "http_status": 200,
+      "fields": {
+        "NewInternalPort": "47080",
+        "NewInternalClient": "192.168.1.11",
+        "NewEnabled": "1",
+        "NewPortMappingDescription": "nf3-918af845-restored",
+        "NewLeaseDuration": "60"
+      },
+      "error_code": null
+    },
+    "observed_monotonic": 15448.359825505
+  },
+  {
+    "check": "mapping 48081 target",
+    "actual": "192.168.1.11",
+    "expected": "192.168.1.11",
+    "passed": true,
+    "evidence": {
+      "success": true,
+      "http_status": 200,
+      "fields": {
+        "NewInternalPort": "47080",
+        "NewInternalClient": "192.168.1.11",
+        "NewEnabled": "1",
+        "NewPortMappingDescription": "nf3-918af845-restored",
+        "NewLeaseDuration": "60"
+      },
+      "error_code": null
+    },
+    "observed_monotonic": 15448.360051652
+  },
+  {
+    "check": "wan connects through mapping 48081",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-918af845-restored",
+        "identity": "client",
+        "peer": [
+          "11.0.0.2",
+          51715
+        ],
+        "local": [
+          "192.168.1.11",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15448.371728316
+  },
+  {
+    "check": "wan mapped backend identity",
+    "actual": "client",
+    "expected": "client",
+    "passed": true,
+    "evidence": {
+      "connected": true,
+      "backend": {
+        "nonce": "nf3-918af845-restored",
+        "identity": "client",
+        "peer": [
+          "11.0.0.2",
+          51715
+        ],
+        "local": [
+          "192.168.1.11",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "observed_monotonic": 15448.372070132
+  },
+  {
+    "check": "mapping 48081 removal",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "success": true,
+      "http_status": 200,
+      "fields": {
+        "DeletePortMappingResponse": null
+      },
+      "error_code": null
+    },
+    "observed_monotonic": 15448.395528809
+  },
+  {
+    "check": "mapping 48081 absent after removal",
+    "actual": false,
+    "expected": false,
+    "passed": true,
+    "evidence": {
+      "success": false,
+      "http_status": 500,
+      "fields": {
+        "faultcode": "s:Client",
+        "faultstring": "UPnPError",
+        "errorCode": "714",
+        "errorDescription": "NoSuchEntryInArray"
+      },
+      "error_code": "714"
+    },
+    "observed_monotonic": 15448.415680684
+  },
+  {
+    "check": "mapping 48081 removal confirmed by IGD",
+    "actual": "714",
+    "expected": "714",
+    "passed": true,
+    "evidence": {
+      "success": false,
+      "http_status": 500,
+      "fields": {
+        "faultcode": "s:Client",
+        "faultstring": "UPnPError",
+        "errorCode": "714",
+        "errorDescription": "NoSuchEntryInArray"
+      },
+      "error_code": "714"
+    },
+    "observed_monotonic": 15448.41603913
+  },
+  {
+    "check": "wan connects through mapping 48081",
+    "actual": false,
+    "expected": false,
+    "passed": true,
+    "evidence": {
+      "connected": false,
+      "outcome": "refused",
+      "error": "[Errno 111] Connect call failed ('11.0.0.1', 48081)"
+    },
+    "observed_monotonic": 15448.426784574
+  },
+  {
+    "check": "client mapping request 48080",
+    "actual": false,
+    "expected": false,
+    "passed": true,
+    "evidence": {
+      "success": false,
+      "http_status": 500,
+      "fields": {
+        "faultcode": "s:Client",
+        "faultstring": "UPnPError",
+        "errorCode": "718",
+        "errorDescription": "ConflictInMappingEntry"
+      },
+      "error_code": "718"
+    },
+    "observed_monotonic": 15448.499656135
+  },
+  {
+    "check": "client has an authorization denial",
+    "actual": true,
+    "expected": true,
+    "passed": true,
+    "evidence": {
+      "success": false,
+      "http_status": 500,
+      "fields": {
+        "faultcode": "s:Client",
+        "faultstring": "UPnPError",
+        "errorCode": "718",
+        "errorDescription": "ConflictInMappingEntry"
+      },
+      "error_code": "718"
+    },
+    "observed_monotonic": 15448.499904832
+  },
+  {
+    "check": "mapping 48080 installed",
+    "actual": false,
+    "expected": false,
+    "passed": true,
+    "evidence": {
+      "success": false,
+      "http_status": 500,
+      "fields": {
+        "faultcode": "s:Client",
+        "faultstring": "UPnPError",
+        "errorCode": "714",
+        "errorDescription": "NoSuchEntryInArray"
+      },
+      "error_code": "714"
+    },
+    "observed_monotonic": 15448.522069764
+  },
+  {
+    "check": "mapping 48080 absent in IGD",
+    "actual": "714",
+    "expected": "714",
+    "passed": true,
+    "evidence": {
+      "success": false,
+      "http_status": 500,
+      "fields": {
+        "faultcode": "s:Client",
+        "faultstring": "UPnPError",
+        "errorCode": "714",
+        "errorDescription": "NoSuchEntryInArray"
+      },
+      "error_code": "714"
+    },
+    "observed_monotonic": 15448.522346651
+  },
+  {
+    "check": "wan connects through mapping 48080",
+    "actual": false,
+    "expected": false,
+    "passed": true,
+    "evidence": {
+      "connected": false,
+      "outcome": "refused",
+      "error": "[Errno 111] Connect call failed ('11.0.0.1', 48080)"
+    },
+    "observed_monotonic": 15448.533090535
+  }
+]

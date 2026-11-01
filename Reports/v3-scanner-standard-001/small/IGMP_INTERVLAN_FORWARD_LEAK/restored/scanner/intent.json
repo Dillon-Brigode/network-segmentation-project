@@ -1,0 +1,80 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "client": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 198811
+      }
+    },
+    "peer": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 198809
+      }
+    },
+    "nonmember": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 198813
+      }
+    },
+    "server": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 198815
+      }
+    },
+    "alternate": {
+      "ip": "192.168.2.11",
+      "interface": "printer1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 198817
+      }
+    },
+    "restricted": {
+      "ip": "192.168.3.12",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 198823
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "multicast-scope",
+      "kind": "multicast",
+      "sender": "server",
+      "member": "client",
+      "excluded": "restricted",
+      "nonmember": false,
+      "group": "239.252.3.1",
+      "port": 47001,
+      "expect": false,
+      "duration": 3,
+      "classes": [
+        "IGMP_INTERVLAN_FORWARD_LEAK"
+      ],
+      "controls": [],
+      "timeout": 2,
+      "warmup": 2,
+      "packets_per_second": 25
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "workers": 4,
+    "min_free_mib": 128
+  }
+}

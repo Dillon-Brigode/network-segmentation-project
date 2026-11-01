@@ -1,0 +1,124 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "client": {
+      "ip": "192.168.10.10",
+      "interface": "client1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 213664
+      }
+    },
+    "peer": {
+      "ip": "192.168.10.11",
+      "interface": "client2-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 213666
+      }
+    },
+    "nonmember": {
+      "ip": "192.168.10.12",
+      "interface": "client3-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 213668
+      }
+    },
+    "server": {
+      "ip": "192.168.20.11",
+      "interface": "api1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 213678
+      }
+    },
+    "alternate": {
+      "ip": "192.168.20.13",
+      "interface": "echo1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 213682
+      }
+    },
+    "restricted": {
+      "ip": "192.168.40.11",
+      "interface": "camera1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 213690
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "publisher-public",
+      "kind": "mdns",
+      "source": "server",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "nf3-3b0f3115-baseline-public._ipp._tcp.local",
+      "expect": true,
+      "controls": [],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "publisher-private",
+      "kind": "mdns",
+      "source": "server",
+      "types": [
+        "_ssh._tcp.local"
+      ],
+      "instance": "nf3-3b0f3115-baseline-private._ssh._tcp.local",
+      "expect": true,
+      "controls": [],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "allowed-public",
+      "kind": "mdns",
+      "source": "client",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "nf3-3b0f3115-baseline-public._ipp._tcp.local",
+      "expect": true,
+      "controls": [
+        "publisher-public"
+      ],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "filtered-service",
+      "kind": "mdns",
+      "source": "client",
+      "types": [
+        "_ssh._tcp.local"
+      ],
+      "instance": "nf3-3b0f3115-baseline-private._ssh._tcp.local",
+      "expect": false,
+      "controls": [
+        "publisher-private",
+        "allowed-public"
+      ],
+      "duration": 3,
+      "classes": [
+        "MDNS_SERVICE_FILTER_LEAK"
+      ],
+      "timeout": 2
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "workers": 4,
+    "min_free_mib": 128
+  }
+}

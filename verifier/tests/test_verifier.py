@@ -80,6 +80,13 @@ class ClassificationTests(unittest.TestCase):
             for action in ("allow", "deny"):
                 self.assertEqual(classify(action, outcome, True).verdict, "inconclusive")
 
+    def test_pressure_makes_failures_inconclusive_and_preserves_successful_connections(self):
+        for expected in ("allow", "deny"):
+            for outcome in ("timeout", "refused", "network_unreachable"):
+                self.assertEqual(classify(expected, outcome, True, True).verdict, "inconclusive")
+        self.assertEqual(classify("deny", "connected", True, True).category, "security_violation")
+
+
     def test_unknown_values_rejected(self):
         for args in (("drop", "connected", True), ("deny", "unknown", True), ("allow", "timeout", 1),
                      ([], "connected", True), ("allow", [], True)):
@@ -131,6 +138,17 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(self.report("connected", []).records[0].verdict, "expected_reachability")
         self.plan["policy"]["inter_vlan_default_action"] = "deny"
         self.assertEqual(self.report("timeout").records[0].verdict, "consistent_with_deny")
+
+    def test_pressure_flags_prevent_false_policy_findings(self):
+        self.plan["policy"] = {"inter_vlan_default_action": "allow"}
+        for flag in ("resource_exhaustion", "measurement_interference"):
+            row = dict(observation(self.remote, self.target, "timeout"), **{flag: True})
+            report = compare(self.plan, self.controls, [worker("segmentation", self.remote, [row])])
+            self.assertEqual(report.metrics["violations"], 0)
+            self.assertEqual(report.records[0].verdict, "inconclusive")
+            row[flag] = "yes"
+            with self.assertRaisesRegex(ValueError, "must be a boolean"):
+                compare(self.plan, self.controls, [worker("segmentation", self.remote, [row])])
 
     def test_missing_probes_are_counted(self):
         report = compare(self.plan, [], [])
@@ -319,6 +337,19 @@ class MetricsAndExperimentTests(unittest.TestCase):
             self.assertTrue(any("worker stopped" in e for e in report.errors))
             self.assertEqual(report.metrics["observed"], 0)
             self.assertEqual(self.cli(run, "-o", Path(tmp) / "out"), 2)
+
+    def test_partial_pressure_evidence_survives_missing_final_worker_annotations(self):
+        self.plan["policy"] = {"inter_vlan_default_action": "allow"}
+        for artifact, value in (("metrics", {"warnings": ["Potential measurement interference"]}),
+                                ("failure", {"error": "Low available memory", "measurement_interference": True})):
+            with self.subTest(artifact=artifact), tempfile.TemporaryDirectory() as tmp:
+                run = Path(tmp) / "run"
+                self.write_run(run, "timeout")
+                (run / f"{artifact}.json").write_text(json.dumps(value))
+                report = run_experiment(run)
+                self.assertEqual(report.metrics["violations"], 0)
+                self.assertEqual(report.metrics["inconclusive"], report.metrics["total"])
+                self.assertTrue(report.errors)
 
     def test_cli_malformed_input_does_not_create_output(self):
         with tempfile.TemporaryDirectory() as tmp:

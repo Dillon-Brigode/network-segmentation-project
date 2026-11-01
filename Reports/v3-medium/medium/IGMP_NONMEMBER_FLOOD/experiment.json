@@ -1,0 +1,120 @@
+{
+  "format_version": 3,
+  "kind": "protocol_fixture",
+  "config": "medium",
+  "recipe": {
+    "id": "IGMP_NONMEMBER_FLOOD",
+    "family": "multicast",
+    "mechanism": "An OVS port receives a known group without joining it",
+    "prerequisites": [
+      "ovs-appctl"
+    ],
+    "native": false
+  },
+  "original_hash": "c1f1109a13f225b45e7bf0ae7dfb9573fcfadae7522dd9610ef557c01a6bd6e7",
+  "fixture_hash": "c1f1109a13f225b45e7bf0ae7dfb9573fcfadae7522dd9610ef557c01a6bd6e7",
+  "roles": {
+    "client": {
+      "name": "desktop1",
+      "ip": "192.168.1.11",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "desktop1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth2",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "peer": {
+      "name": "laptop1",
+      "ip": "192.168.1.10",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "laptop1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth1",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "nonmember": {
+      "name": "phone1",
+      "ip": "192.168.1.12",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "phone1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth3",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "server": {
+      "name": "media1",
+      "ip": "192.168.2.11",
+      "subnet": "192.168.2.0/24",
+      "vlan": 20,
+      "interface": "media1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth5",
+      "gateway": "192.168.2.1",
+      "router_interface": "router1-eth0.20"
+    },
+    "alternate": {
+      "name": "nas1",
+      "ip": "192.168.2.10",
+      "subnet": "192.168.2.0/24",
+      "vlan": 20,
+      "interface": "nas1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth4",
+      "gateway": "192.168.2.1",
+      "router_interface": "router1-eth0.20"
+    },
+    "restricted": {
+      "name": "guest1",
+      "ip": "192.168.4.10",
+      "subnet": "192.168.4.0/24",
+      "vlan": 40,
+      "interface": "guest1-eth0",
+      "switch": "s2",
+      "switch_port": "s2-eth3",
+      "gateway": "192.168.4.1",
+      "router_interface": "router1-eth1.40"
+    }
+  },
+  "firewall_backend": "iptables",
+  "wan": null,
+  "intent": {
+    "group": "239.252.3.1",
+    "data_protocol": "udp",
+    "data_port": 47001,
+    "allowed_receiver": "laptop1",
+    "excluded_receiver": "phone1",
+    "property": "no delivery to a nonmember switch port",
+    "excluded_joins_group": false
+  },
+  "expected_fault_effect": {
+    "class": "IGMP_NONMEMBER_FLOOD",
+    "mechanism": "An OVS port receives a known group without joining it",
+    "changes_desired_intent": false
+  },
+  "ports": {
+    "application": 47080,
+    "administration": 47443,
+    "multicast": 47001
+  },
+  "multicast_group": "239.252.3.1",
+  "router_interfaces": [
+    "router1-eth0.10",
+    "router1-eth0.20",
+    "router1-eth1.30",
+    "router1-eth1.40"
+  ],
+  "phases": [
+    "baseline",
+    "fault",
+    "restored"
+  ],
+  "purpose": "Fixed runtime assertions; no scanner/verifier or general mutation-engine integration",
+  "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+  "experiment_hash": "95b4b06af247c8f32a6b86f2396309bdcaccbbdb284c79f01ac6e30422fda883"
+}

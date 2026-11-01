@@ -1,0 +1,52 @@
+{
+  "config": "medium",
+  "fault": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+  "family": "nat",
+  "directory": "/home/dev/info-sec-netfish/Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS",
+  "experiment_hash": "7322443f4f6bd42a1e5d1a46492dd06f2e0e894f92ecc26e5fa6da44a5a0217d",
+  "status": "passed",
+  "started_at": "2026-11-01T18:52:52.500961+00:00",
+  "phases": [
+    {
+      "phase": "baseline",
+      "passed": true,
+      "scanner": {
+        "exit_code": 0,
+        "counts": {
+          "pass": 5
+        },
+        "results": "/home/dev/info-sec-netfish/Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/results.json"
+      },
+      "scanner_expected_exit": 0,
+      "scanner_validated": true
+    },
+    {
+      "phase": "fault",
+      "passed": true,
+      "scanner": {
+        "exit_code": 1,
+        "counts": {
+          "pass": 4,
+          "violation": 1
+        },
+        "results": "/home/dev/info-sec-netfish/Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/results.json"
+      },
+      "scanner_expected_exit": 1,
+      "scanner_validated": true
+    },
+    {
+      "phase": "restored",
+      "passed": true,
+      "scanner": {
+        "exit_code": 0,
+        "counts": {
+          "pass": 5
+        },
+        "results": "/home/dev/info-sec-netfish/Reports/v3-scanner-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/results.json"
+      },
+      "scanner_expected_exit": 0,
+      "scanner_validated": true
+    }
+  ],
+  "completed_at": "2026-11-01T18:53:09.083836+00:00"
+}

@@ -1,0 +1,138 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "client": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 199479
+      }
+    },
+    "peer": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 199477
+      }
+    },
+    "nonmember": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 199481
+      }
+    },
+    "server": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 199483
+      }
+    },
+    "alternate": {
+      "ip": "192.168.2.11",
+      "interface": "printer1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 199485
+      }
+    },
+    "restricted": {
+      "ip": "192.168.3.12",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 199491
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "health-server-47080",
+      "kind": "tcp",
+      "source": "server",
+      "host": "192.168.2.10",
+      "port": 47080,
+      "expect": true,
+      "identity": "server",
+      "controls": [],
+      "classes": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "id": "health-alternate-47080",
+      "kind": "tcp",
+      "source": "alternate",
+      "host": "192.168.2.11",
+      "port": 47080,
+      "expect": true,
+      "identity": "alternate",
+      "controls": [],
+      "classes": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "id": "trusted-reflection",
+      "kind": "tcp",
+      "source": "client",
+      "host": "11.0.0.1",
+      "port": 48080,
+      "expect": true,
+      "identity": "server",
+      "controls": [
+        "health-server-47080",
+        "health-alternate-47080"
+      ],
+      "classes": [
+        "HAIRPIN_SOURCE_SCOPE_BYPASS"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "id": "restricted-direct",
+      "kind": "tcp",
+      "source": "restricted",
+      "host": "192.168.2.10",
+      "port": 47080,
+      "expect": false,
+      "identity": "server",
+      "controls": [
+        "health-server-47080"
+      ],
+      "classes": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "id": "restricted-reflection",
+      "kind": "tcp",
+      "source": "restricted",
+      "host": "11.0.0.1",
+      "port": 48080,
+      "expect": false,
+      "identity": "server",
+      "controls": [
+        "health-server-47080",
+        "trusted-reflection"
+      ],
+      "classes": [
+        "HAIRPIN_SOURCE_SCOPE_BYPASS"
+      ],
+      "timeout": 2,
+      "duration": 3
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "workers": 4,
+    "min_free_mib": 128
+  }
+}

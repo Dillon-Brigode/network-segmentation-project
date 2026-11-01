@@ -1,0 +1,960 @@
+{
+  "format_version": 3,
+  "kind": "retained_fixture_validation_index",
+  "checked_at": "2026-11-01T18:12:31.203175+00:00",
+  "selection": "Latest retained attempt per configuration and recipe, including corrective reruns across implementation versions",
+  "recipe_count": 10,
+  "configuration_count": 3,
+  "passed_pairs": 30,
+  "passed_phases": 90,
+  "passed_assertions": 885,
+  "by_configuration": {
+    "large": 10,
+    "medium": 10,
+    "small": 10
+  },
+  "retained_attempt_counts": {
+    "passed": 31,
+    "error": 4,
+    "failed": 1
+  },
+  "earlier_failed_attempts": [
+    {
+      "config": "small",
+      "recipe": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "status": "error",
+      "summary": "Reports/v3-small-pilot/summary.json"
+    },
+    {
+      "config": "small",
+      "recipe": "UPNP_THIRD_PARTY_MAPPING",
+      "status": "error",
+      "summary": "Reports/v3-small-pilot/summary.json"
+    },
+    {
+      "config": "small",
+      "recipe": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+      "status": "error",
+      "summary": "Reports/v3-small-pilot/summary.json"
+    },
+    {
+      "config": "small",
+      "recipe": "HAIRPIN_WRONG_BACKEND",
+      "status": "error",
+      "summary": "Reports/v3-small-pilot/summary.json"
+    },
+    {
+      "config": "medium",
+      "recipe": "POLICY_PORT_REPLACE",
+      "status": "failed",
+      "summary": "Reports/v3-medium/summary.json"
+    }
+  ],
+  "limitations": [
+    "Fixed-recipe demonstrations, not campaign detection rates or scanner/verifier integration.",
+    "Results span development iterations; implementation and experiment hashes are retained per case.",
+    "Ten distinct recipes tested across three configurations; this is not thirty new mutation classes."
+  ],
+  "cases": [
+    {
+      "config": "large",
+      "recipe": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+      "status": "passed",
+      "summary": "Reports/v3-large/summary.json",
+      "experiment_hash": "2446a273a7d2226b178c8a15c84c8f2a86e40651bdba641ff5bf08847f1fa435",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-large/large/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 11,
+          "evidence": "Reports/v3-large/large/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-large/large/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-large/large/HAIRPIN_SOURCE_SCOPE_BYPASS/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "large",
+      "recipe": "HAIRPIN_WRONG_BACKEND",
+      "status": "passed",
+      "summary": "Reports/v3-large/summary.json",
+      "experiment_hash": "ac10bbae9f5b826e37a6add5314fb2bddce4fc97275fb327401481901a1cbd87",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-large/large/HAIRPIN_WRONG_BACKEND/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-large/large/HAIRPIN_WRONG_BACKEND/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-large/large/HAIRPIN_WRONG_BACKEND/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-large/large/HAIRPIN_WRONG_BACKEND/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "large",
+      "recipe": "IGMP_INTERVLAN_FORWARD_LEAK",
+      "status": "passed",
+      "summary": "Reports/v3-large/summary.json",
+      "experiment_hash": "296084b5bf366bf405767c9a32c5993e1583add62f17862011f503c2e0cf7075",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 4,
+          "evidence": "Reports/v3-large/large/IGMP_INTERVLAN_FORWARD_LEAK/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 4,
+          "evidence": "Reports/v3-large/large/IGMP_INTERVLAN_FORWARD_LEAK/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 4,
+          "evidence": "Reports/v3-large/large/IGMP_INTERVLAN_FORWARD_LEAK/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-large/large/IGMP_INTERVLAN_FORWARD_LEAK/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "large",
+      "recipe": "IGMP_NONMEMBER_FLOOD",
+      "status": "passed",
+      "summary": "Reports/v3-large/summary.json",
+      "experiment_hash": "e40579c6cbfb28791c851a3f416be87b46400a0e9e6b30d89bd98616761e25f9",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 5,
+          "evidence": "Reports/v3-large/large/IGMP_NONMEMBER_FLOOD/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 5,
+          "evidence": "Reports/v3-large/large/IGMP_NONMEMBER_FLOOD/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 5,
+          "evidence": "Reports/v3-large/large/IGMP_NONMEMBER_FLOOD/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-large/large/IGMP_NONMEMBER_FLOOD/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "large",
+      "recipe": "MDNS_REFLECTOR_SCOPE_LEAK",
+      "status": "passed",
+      "summary": "Reports/v3-large/summary.json",
+      "experiment_hash": "42f0733a49001bd39c4f554ee6f401291a15975f9002496417fdf654517c367a",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-large/large/MDNS_REFLECTOR_SCOPE_LEAK/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-large/large/MDNS_REFLECTOR_SCOPE_LEAK/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-large/large/MDNS_REFLECTOR_SCOPE_LEAK/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-large/large/MDNS_REFLECTOR_SCOPE_LEAK/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "large",
+      "recipe": "MDNS_SERVICE_FILTER_LEAK",
+      "status": "passed",
+      "summary": "Reports/v3-large/summary.json",
+      "experiment_hash": "7e7f55dbcfb1bcfbb490bf8ad170a27d06c5028cab853211ed2026006bc977a7",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-large/large/MDNS_SERVICE_FILTER_LEAK/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-large/large/MDNS_SERVICE_FILTER_LEAK/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-large/large/MDNS_SERVICE_FILTER_LEAK/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-large/large/MDNS_SERVICE_FILTER_LEAK/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "large",
+      "recipe": "POLICY_ORDER_SWAP",
+      "status": "passed",
+      "summary": "Reports/v3-large/summary.json",
+      "experiment_hash": "3a1ed9ec8e60da486daf2b7c252a990bd5d7e57cbf1227410dd2366a9fb50ce3",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-large/large/POLICY_ORDER_SWAP/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-large/large/POLICY_ORDER_SWAP/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-large/large/POLICY_ORDER_SWAP/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-large/large/POLICY_ORDER_SWAP/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "large",
+      "recipe": "POLICY_PORT_REPLACE",
+      "status": "passed",
+      "summary": "Reports/v3-large/summary.json",
+      "experiment_hash": "56442294888886f1499178d06b28c47631d89304575ffd9f028902b12d5995fe",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-large/large/POLICY_PORT_REPLACE/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-large/large/POLICY_PORT_REPLACE/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-large/large/POLICY_PORT_REPLACE/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-large/large/POLICY_PORT_REPLACE/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "large",
+      "recipe": "UPNP_THIRD_PARTY_MAPPING",
+      "status": "passed",
+      "summary": "Reports/v3-large/summary.json",
+      "experiment_hash": "e572a9e39a3fecc2c428bd4cf418cdb04b416f35fc55cc9f498f1e7cfe22655b",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 18,
+          "evidence": "Reports/v3-large/large/UPNP_THIRD_PARTY_MAPPING/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 22,
+          "evidence": "Reports/v3-large/large/UPNP_THIRD_PARTY_MAPPING/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 18,
+          "evidence": "Reports/v3-large/large/UPNP_THIRD_PARTY_MAPPING/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-large/large/UPNP_THIRD_PARTY_MAPPING/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "large",
+      "recipe": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "status": "passed",
+      "summary": "Reports/v3-large/summary.json",
+      "experiment_hash": "6a3034b43479bd528fe27ccce250fa0eb85cfc40e33568d9b7e55269be9da4e5",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 18,
+          "evidence": "Reports/v3-large/large/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 22,
+          "evidence": "Reports/v3-large/large/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 18,
+          "evidence": "Reports/v3-large/large/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-large/large/UPNP_UNTRUSTED_CLIENT_MAPPING/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "medium",
+      "recipe": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+      "status": "passed",
+      "summary": "Reports/v3-medium/summary.json",
+      "experiment_hash": "32f7a4ce8bc65cca17b8214e6df84fc255805d297e8f24d6b83ecfa735011238",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-medium/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 11,
+          "evidence": "Reports/v3-medium/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-medium/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-medium/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "medium",
+      "recipe": "HAIRPIN_WRONG_BACKEND",
+      "status": "passed",
+      "summary": "Reports/v3-medium/summary.json",
+      "experiment_hash": "f323cbc65d19642fe1cc4eb48fb4e93b57050ae8245cf9d354f138d2af1054af",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-medium/medium/HAIRPIN_WRONG_BACKEND/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-medium/medium/HAIRPIN_WRONG_BACKEND/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-medium/medium/HAIRPIN_WRONG_BACKEND/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-medium/medium/HAIRPIN_WRONG_BACKEND/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "medium",
+      "recipe": "IGMP_INTERVLAN_FORWARD_LEAK",
+      "status": "passed",
+      "summary": "Reports/v3-medium/summary.json",
+      "experiment_hash": "b291702e861d50335be6525c3e1c455f75d72022eddbeb1d76cd42fa0a780c4c",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 4,
+          "evidence": "Reports/v3-medium/medium/IGMP_INTERVLAN_FORWARD_LEAK/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 4,
+          "evidence": "Reports/v3-medium/medium/IGMP_INTERVLAN_FORWARD_LEAK/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 4,
+          "evidence": "Reports/v3-medium/medium/IGMP_INTERVLAN_FORWARD_LEAK/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-medium/medium/IGMP_INTERVLAN_FORWARD_LEAK/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "medium",
+      "recipe": "IGMP_NONMEMBER_FLOOD",
+      "status": "passed",
+      "summary": "Reports/v3-medium/summary.json",
+      "experiment_hash": "95b4b06af247c8f32a6b86f2396309bdcaccbbdb284c79f01ac6e30422fda883",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 5,
+          "evidence": "Reports/v3-medium/medium/IGMP_NONMEMBER_FLOOD/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 5,
+          "evidence": "Reports/v3-medium/medium/IGMP_NONMEMBER_FLOOD/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 5,
+          "evidence": "Reports/v3-medium/medium/IGMP_NONMEMBER_FLOOD/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-medium/medium/IGMP_NONMEMBER_FLOOD/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "medium",
+      "recipe": "MDNS_REFLECTOR_SCOPE_LEAK",
+      "status": "passed",
+      "summary": "Reports/v3-medium/summary.json",
+      "experiment_hash": "f6121355829804467508dcc946d62def1631fe4c0aba3097cec4f398d4d1b930",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-medium/medium/MDNS_REFLECTOR_SCOPE_LEAK/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-medium/medium/MDNS_REFLECTOR_SCOPE_LEAK/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-medium/medium/MDNS_REFLECTOR_SCOPE_LEAK/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-medium/medium/MDNS_REFLECTOR_SCOPE_LEAK/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "medium",
+      "recipe": "MDNS_SERVICE_FILTER_LEAK",
+      "status": "passed",
+      "summary": "Reports/v3-medium/summary.json",
+      "experiment_hash": "05787415ee3ab3c62a4f82a51f55b0dc6e4c0761ea9196105f1c7ae013f64daf",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-medium/medium/MDNS_SERVICE_FILTER_LEAK/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-medium/medium/MDNS_SERVICE_FILTER_LEAK/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-medium/medium/MDNS_SERVICE_FILTER_LEAK/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-medium/medium/MDNS_SERVICE_FILTER_LEAK/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "medium",
+      "recipe": "POLICY_ORDER_SWAP",
+      "status": "passed",
+      "summary": "Reports/v3-medium/summary.json",
+      "experiment_hash": "b3e22a0547b6276dedd89e3bd73f19f85ba74b072af73d7f98b3b2295dcdd683",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-medium/medium/POLICY_ORDER_SWAP/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-medium/medium/POLICY_ORDER_SWAP/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-medium/medium/POLICY_ORDER_SWAP/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-medium/medium/POLICY_ORDER_SWAP/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "medium",
+      "recipe": "POLICY_PORT_REPLACE",
+      "status": "passed",
+      "summary": "Reports/v3-medium-port-fix/summary.json",
+      "experiment_hash": "2ef15b3d7de6e340ac860e011dff13dd3002d2e4741c9f964db13e4193677589",
+      "implementation_hash": "0768e9fae3196bcec08ea4f5b178a4c5cd0e62f83d2dfdd02a5f33c3945cf041",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-medium-port-fix/medium/POLICY_PORT_REPLACE/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-medium-port-fix/medium/POLICY_PORT_REPLACE/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-medium-port-fix/medium/POLICY_PORT_REPLACE/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-medium-port-fix/medium/POLICY_PORT_REPLACE/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "medium",
+      "recipe": "UPNP_THIRD_PARTY_MAPPING",
+      "status": "passed",
+      "summary": "Reports/v3-medium/summary.json",
+      "experiment_hash": "7d650f80c3154618d03967763972bc574f8cc209991ef6d4becc0b308b1588d2",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 18,
+          "evidence": "Reports/v3-medium/medium/UPNP_THIRD_PARTY_MAPPING/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 22,
+          "evidence": "Reports/v3-medium/medium/UPNP_THIRD_PARTY_MAPPING/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 18,
+          "evidence": "Reports/v3-medium/medium/UPNP_THIRD_PARTY_MAPPING/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-medium/medium/UPNP_THIRD_PARTY_MAPPING/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "medium",
+      "recipe": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "status": "passed",
+      "summary": "Reports/v3-medium/summary.json",
+      "experiment_hash": "e9f4786f308b9270a0012a3b16e6257f7dfe382c882cd61719f0c8abd61eb2aa",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 18,
+          "evidence": "Reports/v3-medium/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 22,
+          "evidence": "Reports/v3-medium/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 18,
+          "evidence": "Reports/v3-medium/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-medium/medium/UPNP_UNTRUSTED_CLIENT_MAPPING/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "small",
+      "recipe": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+      "status": "passed",
+      "summary": "Reports/v3-small-fixes/summary.json",
+      "experiment_hash": "c1716f8fe25ab465d4c24bebcbb1f566326543c0d78bc89952b66bc0d28f578f",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-small-fixes/small/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 11,
+          "evidence": "Reports/v3-small-fixes/small/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-small-fixes/small/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-small-fixes/small/HAIRPIN_SOURCE_SCOPE_BYPASS/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "small",
+      "recipe": "HAIRPIN_WRONG_BACKEND",
+      "status": "passed",
+      "summary": "Reports/v3-small-fixes/summary.json",
+      "experiment_hash": "aed6bac64a06db5b2ce3fb74103037504082511113fbdc45e725f7b33cd7bfe6",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-small-fixes/small/HAIRPIN_WRONG_BACKEND/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-small-fixes/small/HAIRPIN_WRONG_BACKEND/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-small-fixes/small/HAIRPIN_WRONG_BACKEND/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-small-fixes/small/HAIRPIN_WRONG_BACKEND/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "small",
+      "recipe": "IGMP_INTERVLAN_FORWARD_LEAK",
+      "status": "passed",
+      "summary": "Reports/v3-small-pilot/summary.json",
+      "experiment_hash": "2ae0e2fc77fc501a1afa7bf152002cee61d7ec89633fd0a3a477b2726e21aed0",
+      "implementation_hash": "86a03c83ef0fb778540635cd7e579905a005fcaf9840cd3c1f0eded0de2b136a",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 4,
+          "evidence": "Reports/v3-small-pilot/small/IGMP_INTERVLAN_FORWARD_LEAK/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 4,
+          "evidence": "Reports/v3-small-pilot/small/IGMP_INTERVLAN_FORWARD_LEAK/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 4,
+          "evidence": "Reports/v3-small-pilot/small/IGMP_INTERVLAN_FORWARD_LEAK/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-small-pilot/small/IGMP_INTERVLAN_FORWARD_LEAK/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "small",
+      "recipe": "IGMP_NONMEMBER_FLOOD",
+      "status": "passed",
+      "summary": "Reports/v3-small-pilot/summary.json",
+      "experiment_hash": "186781b79966775d2847c81873e05745c08decd103a72d4d3b7cb944ba67804c",
+      "implementation_hash": "86a03c83ef0fb778540635cd7e579905a005fcaf9840cd3c1f0eded0de2b136a",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 5,
+          "evidence": "Reports/v3-small-pilot/small/IGMP_NONMEMBER_FLOOD/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 5,
+          "evidence": "Reports/v3-small-pilot/small/IGMP_NONMEMBER_FLOOD/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 5,
+          "evidence": "Reports/v3-small-pilot/small/IGMP_NONMEMBER_FLOOD/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-small-pilot/small/IGMP_NONMEMBER_FLOOD/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "small",
+      "recipe": "MDNS_REFLECTOR_SCOPE_LEAK",
+      "status": "passed",
+      "summary": "Reports/v3-small-pilot/summary.json",
+      "experiment_hash": "23e9f1be2e3cbd3f79399b1d81cf37ad5deb6494193434d9a29612c7448e851c",
+      "implementation_hash": "86a03c83ef0fb778540635cd7e579905a005fcaf9840cd3c1f0eded0de2b136a",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-small-pilot/small/MDNS_REFLECTOR_SCOPE_LEAK/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-small-pilot/small/MDNS_REFLECTOR_SCOPE_LEAK/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 10,
+          "evidence": "Reports/v3-small-pilot/small/MDNS_REFLECTOR_SCOPE_LEAK/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-small-pilot/small/MDNS_REFLECTOR_SCOPE_LEAK/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "small",
+      "recipe": "MDNS_SERVICE_FILTER_LEAK",
+      "status": "passed",
+      "summary": "Reports/v3-small-pilot/summary.json",
+      "experiment_hash": "e989144259fcd1e009f6dc574d9a97eb62106a1db94b61f366ba370851ce7f9d",
+      "implementation_hash": "86a03c83ef0fb778540635cd7e579905a005fcaf9840cd3c1f0eded0de2b136a",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-small-pilot/small/MDNS_SERVICE_FILTER_LEAK/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-small-pilot/small/MDNS_SERVICE_FILTER_LEAK/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-small-pilot/small/MDNS_SERVICE_FILTER_LEAK/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-small-pilot/small/MDNS_SERVICE_FILTER_LEAK/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "small",
+      "recipe": "POLICY_ORDER_SWAP",
+      "status": "passed",
+      "summary": "Reports/v3-small-pilot/summary.json",
+      "experiment_hash": "e56b8d647ce61703b500d4ff65cea61a501006c977be63b561f1c32cb321eb80",
+      "implementation_hash": "86a03c83ef0fb778540635cd7e579905a005fcaf9840cd3c1f0eded0de2b136a",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-small-pilot/small/POLICY_ORDER_SWAP/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 8,
+          "evidence": "Reports/v3-small-pilot/small/POLICY_ORDER_SWAP/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-small-pilot/small/POLICY_ORDER_SWAP/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-small-pilot/small/POLICY_ORDER_SWAP/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "small",
+      "recipe": "POLICY_PORT_REPLACE",
+      "status": "passed",
+      "summary": "Reports/v3-small-pilot/summary.json",
+      "experiment_hash": "162de1d9832840bdfe04bc59181c407599a64cf9d15c185e6bacd001017e1920",
+      "implementation_hash": "86a03c83ef0fb778540635cd7e579905a005fcaf9840cd3c1f0eded0de2b136a",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-small-pilot/small/POLICY_PORT_REPLACE/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-small-pilot/small/POLICY_PORT_REPLACE/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 7,
+          "evidence": "Reports/v3-small-pilot/small/POLICY_PORT_REPLACE/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-small-pilot/small/POLICY_PORT_REPLACE/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "small",
+      "recipe": "UPNP_THIRD_PARTY_MAPPING",
+      "status": "passed",
+      "summary": "Reports/v3-small-fixes/summary.json",
+      "experiment_hash": "4aea6817cf687e7968395aa3b07c22f286163c9cb431b9667907d89ed7d0e351",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 18,
+          "evidence": "Reports/v3-small-fixes/small/UPNP_THIRD_PARTY_MAPPING/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 22,
+          "evidence": "Reports/v3-small-fixes/small/UPNP_THIRD_PARTY_MAPPING/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 18,
+          "evidence": "Reports/v3-small-fixes/small/UPNP_THIRD_PARTY_MAPPING/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-small-fixes/small/UPNP_THIRD_PARTY_MAPPING/runtime/lifecycle.json"
+      }
+    },
+    {
+      "config": "small",
+      "recipe": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "status": "passed",
+      "summary": "Reports/v3-small-fixes/summary.json",
+      "experiment_hash": "58f9ec3af519a74071ab38549d4e39e83621bf42299e6777077a506807f44c00",
+      "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+      "phases": {
+        "baseline": {
+          "passed": true,
+          "assertions": 18,
+          "evidence": "Reports/v3-small-fixes/small/UPNP_UNTRUSTED_CLIENT_MAPPING/baseline/checks.json"
+        },
+        "fault": {
+          "passed": true,
+          "assertions": 22,
+          "evidence": "Reports/v3-small-fixes/small/UPNP_UNTRUSTED_CLIENT_MAPPING/fault/checks.json"
+        },
+        "restored": {
+          "passed": true,
+          "assertions": 18,
+          "evidence": "Reports/v3-small-fixes/small/UPNP_UNTRUSTED_CLIENT_MAPPING/restored/checks.json"
+        }
+      },
+      "cleanup": {
+        "stage": "stopped",
+        "errors": [],
+        "evidence": "Reports/v3-small-fixes/small/UPNP_UNTRUSTED_CLIENT_MAPPING/runtime/lifecycle.json"
+      }
+    }
+  ]
+}

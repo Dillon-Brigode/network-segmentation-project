@@ -1,0 +1,141 @@
+{
+  "kind": "local_automated_validation",
+  "started_at": "2026-11-01T18:37:17.454418+00:00",
+  "python": "3.10.12 (main, Jun 22 2026, 18:55:27) [GCC 11.4.0]",
+  "scope": "Local sockets, test doubles, fixture-plan preparation and packaging; no privileged Mininet scanner run or physical lab validation.",
+  "suites": [
+    {
+      "suite": "v3/scanner/tests",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "v3/scanner/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 33,
+      "log": "scanner-final.log"
+    },
+    {
+      "suite": "v3/tests",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "v3/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 27,
+      "log": "2-v3-tests.log"
+    },
+    {
+      "suite": "scanner_1.0/tests",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scanner_1.0/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 27,
+      "log": "3-scanner_1.0-tests.log"
+    },
+    {
+      "suite": "batch config/tests",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "batch config/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 70,
+      "log": "4-batch-config-tests.log"
+    },
+    {
+      "suite": "permutation_engine/tests",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "permutation_engine/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 6,
+      "log": "5-permutation_engine-tests.log"
+    },
+    {
+      "suite": "verifier/tests",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "verifier/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 35,
+      "log": "6-verifier-tests.log"
+    },
+    {
+      "suite": "examples/mutation-setup-test",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "examples/mutation-setup-test",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 9,
+      "log": "7-examples-mutation-setup-test.log"
+    }
+  ],
+  "completed_at": "2026-11-01T18:39:41.003744+00:00",
+  "syntax_validation": "all v3 Python files parsed on Python 3.10",
+  "passed": true,
+  "total_tests": 207,
+  "scanner_implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+  "bundle_sha256": "869bc1e7456513d3b281ec5a8ed1b10143723941955c13bf4893f19964e4c22f",
+  "unchanged_suites_reused_from": "validation.json"
+}

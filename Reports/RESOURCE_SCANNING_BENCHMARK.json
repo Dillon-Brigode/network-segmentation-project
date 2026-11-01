@@ -1,0 +1,242 @@
+[
+  {
+    "engine": "legacy",
+    "workload": "synthetic_wait_then_loopback_refusal",
+    "workers": 4,
+    "probes": 400,
+    "delay_seconds": 0.02,
+    "interval_seconds": 0,
+    "elapsed_seconds": 2.0408,
+    "probes_per_second": 196.01,
+    "peak_process_tree_rss_mib": 64.66,
+    "peak_process_tree_fds": 25,
+    "measurement": "netfish-before-wait"
+  },
+  {
+    "engine": "legacy",
+    "workload": "loopback_refusal",
+    "workers": 4,
+    "probes": 1000,
+    "delay_seconds": 0.0,
+    "interval_seconds": 0,
+    "elapsed_seconds": 0.0284,
+    "probes_per_second": 35247.58,
+    "peak_process_tree_rss_mib": 61.46,
+    "peak_process_tree_fds": 28,
+    "measurement": "netfish-before-fast"
+  },
+  {
+    "engine": "async",
+    "workload": "synthetic_wait_then_loopback_refusal",
+    "workers": 4,
+    "probes": 400,
+    "delay_seconds": 0.02,
+    "interval_seconds": 0,
+    "elapsed_seconds": 4.303,
+    "probes_per_second": 92.96,
+    "peak_process_tree_rss_mib": 91.36,
+    "peak_process_tree_fds": 46,
+    "budget": {
+      "active_probes": 0,
+      "peak_active_probes": 3,
+      "started_probes": 400,
+      "completed_probes": 400,
+      "cancelled_probes": 0,
+      "outcomes": {
+        "refused": 400
+      },
+      "resource_errors": 0,
+      "completion_rate_per_second": 92.953,
+      "timeout_rate": 0.0,
+      "error_rate": 0.0,
+      "max_concurrent_probes": 500,
+      "max_new_connections_per_second": 100,
+      "coordinator": {
+        "rss_mib": 15.227,
+        "open_fds": 4
+      },
+      "probe_workers": {},
+      "system_memory": {
+        "total_mib": 7943,
+        "available_mib": 5115,
+        "swap_total_mib": 0,
+        "swap_free_mib": 0
+      }
+    },
+    "measurement": "netfish-after-wait"
+  },
+  {
+    "engine": "async",
+    "workload": "synthetic_wait_then_loopback_refusal",
+    "workers": 4,
+    "probes": 400,
+    "delay_seconds": 0.02,
+    "interval_seconds": 0,
+    "elapsed_seconds": 0.2783,
+    "probes_per_second": 1437.28,
+    "peak_process_tree_rss_mib": 89.1,
+    "peak_process_tree_fds": 46,
+    "budget": {
+      "active_probes": 0,
+      "peak_active_probes": 45,
+      "started_probes": 400,
+      "completed_probes": 400,
+      "cancelled_probes": 0,
+      "outcomes": {
+        "refused": 400
+      },
+      "resource_errors": 0,
+      "completion_rate_per_second": 1435.988,
+      "timeout_rate": 0.0,
+      "error_rate": 0.0,
+      "max_concurrent_probes": 500,
+      "max_new_connections_per_second": 10000.0,
+      "coordinator": {
+        "rss_mib": 15.176,
+        "open_fds": 4
+      },
+      "probe_workers": {},
+      "system_memory": {
+        "total_mib": 7943,
+        "available_mib": 5122,
+        "swap_total_mib": 0,
+        "swap_free_mib": 0
+      }
+    },
+    "measurement": "netfish-after-wait-highrate"
+  },
+  {
+    "engine": "async",
+    "workload": "loopback_refusal",
+    "workers": 4,
+    "probes": 1000,
+    "delay_seconds": 0.0,
+    "interval_seconds": 0,
+    "elapsed_seconds": 10.6761,
+    "probes_per_second": 93.67,
+    "peak_process_tree_rss_mib": 93.12,
+    "peak_process_tree_fds": 46,
+    "budget": {
+      "active_probes": 0,
+      "peak_active_probes": 1,
+      "started_probes": 1000,
+      "completed_probes": 1000,
+      "cancelled_probes": 0,
+      "outcomes": {
+        "refused": 1000
+      },
+      "resource_errors": 0,
+      "completion_rate_per_second": 93.665,
+      "timeout_rate": 0.0,
+      "error_rate": 0.0,
+      "max_concurrent_probes": 500,
+      "max_new_connections_per_second": 100,
+      "coordinator": {
+        "rss_mib": 16.516,
+        "open_fds": 4
+      },
+      "probe_workers": {},
+      "system_memory": {
+        "total_mib": 7943,
+        "available_mib": 5139,
+        "swap_total_mib": 0,
+        "swap_free_mib": 0
+      }
+    },
+    "measurement": "netfish-after-fast"
+  },
+  {
+    "engine": "async",
+    "workload": "loopback_refusal",
+    "workers": 4,
+    "probes": 1000,
+    "delay_seconds": 0.0,
+    "interval_seconds": 0,
+    "elapsed_seconds": 0.6538,
+    "probes_per_second": 1529.52,
+    "peak_process_tree_rss_mib": 94.07,
+    "peak_process_tree_fds": 46,
+    "budget": {
+      "active_probes": 0,
+      "peak_active_probes": 3,
+      "started_probes": 1000,
+      "completed_probes": 1000,
+      "cancelled_probes": 0,
+      "outcomes": {
+        "refused": 1000
+      },
+      "resource_errors": 0,
+      "completion_rate_per_second": 1528.929,
+      "timeout_rate": 0.0,
+      "error_rate": 0.0,
+      "max_concurrent_probes": 500,
+      "max_new_connections_per_second": 10000.0,
+      "coordinator": {
+        "rss_mib": 16.051,
+        "open_fds": 4
+      },
+      "probe_workers": {},
+      "system_memory": {
+        "total_mib": 7943,
+        "available_mib": 5139,
+        "swap_total_mib": 0,
+        "swap_free_mib": 0
+      }
+    },
+    "measurement": "netfish-after-fast-highrate"
+  },
+  {
+    "engine": "legacy",
+    "workload": "synthetic_wait_then_loopback_refusal",
+    "workers": 4,
+    "probes": 160,
+    "delay_seconds": 0.2,
+    "interval_seconds": 0.05,
+    "elapsed_seconds": 9.9903,
+    "probes_per_second": 16.02,
+    "peak_process_tree_rss_mib": 60.65,
+    "peak_process_tree_fds": 31,
+    "budget": null,
+    "measurement": "netfish-default-legacy"
+  },
+  {
+    "engine": "async",
+    "workload": "synthetic_wait_then_loopback_refusal",
+    "workers": 4,
+    "probes": 160,
+    "delay_seconds": 0.2,
+    "interval_seconds": 0.05,
+    "elapsed_seconds": 2.2346,
+    "probes_per_second": 71.6,
+    "peak_process_tree_rss_mib": 91.02,
+    "peak_process_tree_fds": 45,
+    "budget": {
+      "active_probes": 0,
+      "peak_active_probes": 17,
+      "started_probes": 160,
+      "completed_probes": 160,
+      "cancelled_probes": 0,
+      "outcomes": {
+        "refused": 160
+      },
+      "resource_errors": 0,
+      "completion_rate_per_second": 71.595,
+      "timeout_rate": 0.0,
+      "error_rate": 0.0,
+      "max_concurrent_probes": 500,
+      "max_new_connections_per_second": 100,
+      "coordinator": {
+        "rss_mib": 15.004,
+        "open_fds": 4
+      },
+      "probe_workers": {},
+      "system_memory": {
+        "total_mib": 7943,
+        "available_mib": 5136,
+        "swap_total_mib": 0,
+        "swap_free_mib": 0
+      }
+    },
+    "measurement": "netfish-default-async"
+  }
+]

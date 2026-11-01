@@ -1,0 +1,121 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "client": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 194648
+      }
+    },
+    "peer": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 194646
+      }
+    },
+    "nonmember": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 194650
+      }
+    },
+    "server": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 194652
+      }
+    },
+    "alternate": {
+      "ip": "192.168.2.11",
+      "interface": "printer1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 194654
+      }
+    },
+    "restricted": {
+      "ip": "192.168.3.12",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 194660
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "health-server-47080",
+      "kind": "tcp",
+      "source": "server",
+      "host": "192.168.2.10",
+      "port": 47080,
+      "expect": true,
+      "identity": "server",
+      "controls": [],
+      "classes": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "id": "health-server-47443",
+      "kind": "tcp",
+      "source": "server",
+      "host": "192.168.2.10",
+      "port": 47443,
+      "expect": true,
+      "identity": "server",
+      "controls": [],
+      "classes": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "id": "application",
+      "kind": "tcp",
+      "source": "client",
+      "host": "192.168.2.10",
+      "port": 47080,
+      "expect": true,
+      "identity": "server",
+      "controls": [
+        "health-server-47080"
+      ],
+      "classes": [
+        "POLICY_ORDER_SWAP"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "id": "administration",
+      "kind": "tcp",
+      "source": "client",
+      "host": "192.168.2.10",
+      "port": 47443,
+      "expect": false,
+      "identity": "server",
+      "controls": [
+        "health-server-47443"
+      ],
+      "classes": [
+        "POLICY_ORDER_SWAP"
+      ],
+      "timeout": 2,
+      "duration": 3
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "workers": 4,
+    "min_free_mib": 128
+  }
+}

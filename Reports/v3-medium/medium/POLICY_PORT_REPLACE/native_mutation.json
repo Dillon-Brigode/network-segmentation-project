@@ -1,0 +1,20 @@
+{
+  "id": "policy-port-replace-6949b830dec3",
+  "rule": "POLICY_PORT_REPLACE",
+  "category": "firewall",
+  "description": "change policies[0] destination port from 47080 to 47443",
+  "baseline_hash": "e6366d14a17363ee74b98cb21fb32597b77410d0bd61225110f9c31c1e63a541",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies/0/port",
+      "expect": 47080,
+      "value": 47443
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "index": 0
+  }
+}

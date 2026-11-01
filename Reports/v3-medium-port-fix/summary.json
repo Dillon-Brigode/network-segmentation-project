@@ -1,0 +1,44 @@
+{
+  "format_version": 3,
+  "kind": "fixed_protocol_fixture_tests",
+  "started_at": "2026-11-01T18:10:57.048461+00:00",
+  "completed_at": "2026-11-01T18:11:07.040207+00:00",
+  "status": "completed",
+  "cases": [
+    {
+      "config": "medium",
+      "fault": "POLICY_PORT_REPLACE",
+      "family": "firewall",
+      "directory": "/home/dev/info-sec-netfish/Reports/v3-medium-port-fix/medium/POLICY_PORT_REPLACE",
+      "experiment_hash": "2ef15b3d7de6e340ac860e011dff13dd3002d2e4741c9f964db13e4193677589",
+      "status": "passed",
+      "started_at": "2026-11-01T18:10:57.055953+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true
+        },
+        {
+          "phase": "fault",
+          "passed": true
+        },
+        {
+          "phase": "restored",
+          "passed": true
+        }
+      ],
+      "completed_at": "2026-11-01T18:11:07.039926+00:00"
+    }
+  ],
+  "scope": "Small, medium and large base topologies; no super-large, scanner, verifier, or new mutation engine",
+  "settings": {
+    "min_free_mib": 2048,
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "window_seconds": 3,
+    "settle_seconds": 1
+  },
+  "counts": {
+    "passed": 1
+  }
+}

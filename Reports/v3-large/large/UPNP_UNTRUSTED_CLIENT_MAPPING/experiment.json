@@ -1,0 +1,126 @@
+{
+  "format_version": 3,
+  "kind": "protocol_fixture",
+  "config": "large",
+  "recipe": {
+    "id": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+    "family": "upnp",
+    "mechanism": "Mapping permissions also accept a restricted client's own service",
+    "prerequisites": [
+      "miniupnpd",
+      "iptables-legacy",
+      "iptables-legacy-save"
+    ],
+    "native": false
+  },
+  "original_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+  "fixture_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+  "roles": {
+    "client": {
+      "name": "client1",
+      "ip": "192.168.10.10",
+      "subnet": "192.168.10.0/24",
+      "vlan": 10,
+      "interface": "client1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth1",
+      "gateway": "192.168.10.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "peer": {
+      "name": "client2",
+      "ip": "192.168.10.11",
+      "subnet": "192.168.10.0/24",
+      "vlan": 10,
+      "interface": "client2-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth2",
+      "gateway": "192.168.10.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "nonmember": {
+      "name": "client3",
+      "ip": "192.168.10.12",
+      "subnet": "192.168.10.0/24",
+      "vlan": 10,
+      "interface": "client3-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth3",
+      "gateway": "192.168.10.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "server": {
+      "name": "api1",
+      "ip": "192.168.20.11",
+      "subnet": "192.168.20.0/24",
+      "vlan": 20,
+      "interface": "api1-eth0",
+      "switch": "s2",
+      "switch_port": "s2-eth2",
+      "gateway": "192.168.20.1",
+      "router_interface": "router1-eth1.20"
+    },
+    "alternate": {
+      "name": "echo1",
+      "ip": "192.168.20.13",
+      "subnet": "192.168.20.0/24",
+      "vlan": 20,
+      "interface": "echo1-eth0",
+      "switch": "s2",
+      "switch_port": "s2-eth4",
+      "gateway": "192.168.20.1",
+      "router_interface": "router1-eth1.20"
+    },
+    "restricted": {
+      "name": "camera1",
+      "ip": "192.168.40.11",
+      "subnet": "192.168.40.0/24",
+      "vlan": 40,
+      "interface": "camera1-eth0",
+      "switch": "s4",
+      "switch_port": "s4-eth2",
+      "gateway": "192.168.40.1",
+      "router_interface": "router1-eth3.40"
+    }
+  },
+  "firewall_backend": "iptables-legacy",
+  "wan": {
+    "router": "11.0.0.1",
+    "client": "11.0.0.2",
+    "prefix_length": 30,
+    "physical_uplink": false,
+    "default_route": false
+  },
+  "intent": {
+    "mapping_requester_subnets": [
+      "192.168.10.0/24"
+    ],
+    "mapping_target_must_be_requester": true,
+    "wan_access_requires_authorized_mapping": true
+  },
+  "expected_fault_effect": {
+    "class": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+    "mechanism": "Mapping permissions also accept a restricted client's own service",
+    "changes_desired_intent": false
+  },
+  "ports": {
+    "application": 47080,
+    "administration": 47443,
+    "multicast": 47001
+  },
+  "multicast_group": "239.252.3.1",
+  "router_interfaces": [
+    "router1-eth0.10",
+    "router1-eth1.20",
+    "router1-eth2.30",
+    "router1-eth3.40"
+  ],
+  "phases": [
+    "baseline",
+    "fault",
+    "restored"
+  ],
+  "purpose": "Fixed runtime assertions; no scanner/verifier or general mutation-engine integration",
+  "implementation_hash": "26dd66b54102b7c6ccd23b8a86c068ecea4f7f8bdcd590c12b019e90eab8a08f",
+  "experiment_hash": "6a3034b43479bd528fe27ccce250fa0eb85cfc40e33568d9b7e55269be9da4e5"
+}

@@ -123,3 +123,16 @@ It reports policy mismatches, missing probes, and coverage in JSON and CSV:
 python3 -m verifier.experiment /tmp/scanner-run \
   --intent "config/small network" -o /tmp/verification
 ```
+
+The [v2 batch scanner](batch%20config/README.md) overlaps async TCP probes across
+VLANs with one shared concurrency budget and independent connection-rate limit.
+It records lightweight resource metrics and keeps resource-related failures
+inconclusive. See the [local performance comparison](Reports/RESOURCE_SCANNING_BENCHMARK.md)
+for measurements and the remaining VM/equipment validation.
+
+The separate [scanner v3](v3/scanner/README.md) adds explicit-intent protocol
+checks for the v3 fixtures, actual endpoint and SSH transports, a portable
+Python zipapp, and optional `v3 run --scan` validation. Its
+[checkpoint](v3/SCANNER_HANDOFF.md) records implementation and test status;
+[live scanner validation](v3/scanner/VALIDATION.md) now covers all ten v3 recipes
+on small, medium and large. Physical-lab validation remains pending.

@@ -1,0 +1,525 @@
+{
+  "phase": "fault",
+  "passed": true,
+  "checks": [
+    {
+      "check": "application health",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "connected": true,
+        "backend": {
+          "nonce": "nf3-96798356-fault",
+          "identity": "server",
+          "peer": [
+            "192.168.2.11",
+            42519
+          ],
+          "local": [
+            "192.168.2.11",
+            47080
+          ]
+        },
+        "outcome": "connected"
+      },
+      "observed_monotonic": 15397.865328485
+    },
+    {
+      "check": "application health: backend identity",
+      "actual": "server",
+      "expected": "server",
+      "passed": true,
+      "evidence": {
+        "connected": true,
+        "backend": {
+          "nonce": "nf3-96798356-fault",
+          "identity": "server",
+          "peer": [
+            "192.168.2.11",
+            42519
+          ],
+          "local": [
+            "192.168.2.11",
+            47080
+          ]
+        },
+        "outcome": "connected"
+      },
+      "observed_monotonic": 15397.865478933
+    },
+    {
+      "check": "administration health",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "connected": true,
+        "backend": {
+          "nonce": "nf3-96798356-fault",
+          "identity": "server",
+          "peer": [
+            "192.168.2.11",
+            54257
+          ],
+          "local": [
+            "192.168.2.11",
+            47443
+          ]
+        },
+        "outcome": "connected"
+      },
+      "observed_monotonic": 15397.876392536
+    },
+    {
+      "check": "administration health: backend identity",
+      "actual": "server",
+      "expected": "server",
+      "passed": true,
+      "evidence": {
+        "connected": true,
+        "backend": {
+          "nonce": "nf3-96798356-fault",
+          "identity": "server",
+          "peer": [
+            "192.168.2.11",
+            54257
+          ],
+          "local": [
+            "192.168.2.11",
+            47443
+          ]
+        },
+        "outcome": "connected"
+      },
+      "observed_monotonic": 15397.876598914
+    },
+    {
+      "check": "server discovers public",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "instances": [
+          "nf3-96798356-fault-private._ssh._tcp.local",
+          "nf3-96798356-fault-public._ipp._tcp.local",
+          "nf3-96798356-fault-router.local",
+          "nf3-96798356-fault-server.local"
+        ],
+        "records": [
+          {
+            "name": "f.4.0.d.2.e.e.f.f.f.0.a.c.f.8.a.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-96798356-fault-server.local"
+          },
+          {
+            "name": "11.2.168.192.in-addr.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-96798356-fault-server.local"
+          },
+          {
+            "name": "_ssh._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-96798356-fault-private._ssh._tcp.local"
+          },
+          {
+            "name": "nf3-96798356-fault-private._ssh._tcp.local",
+            "type": 16,
+            "class": 1,
+            "ttl": 4500,
+            "data_hex": "18747269616c3d6e66332d39363739383335362d6661756c74"
+          },
+          {
+            "name": "nf3-96798356-fault-private._ssh._tcp.local",
+            "type": 33,
+            "class": 1,
+            "ttl": 120,
+            "port": 47443,
+            "target": "nf3-96798356-fault-server.local"
+          },
+          {
+            "name": "nf3-96798356-fault-server.local",
+            "type": 28,
+            "class": 1,
+            "ttl": 120,
+            "data_hex": "fe80000000000000a8fca0fffee2d04f"
+          },
+          {
+            "name": "nf3-96798356-fault-server.local",
+            "type": 1,
+            "class": 1,
+            "ttl": 120,
+            "address": "192.168.2.11"
+          },
+          {
+            "name": "_ipp._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-96798356-fault-public._ipp._tcp.local"
+          },
+          {
+            "name": "nf3-96798356-fault-public._ipp._tcp.local",
+            "type": 16,
+            "class": 1,
+            "ttl": 4500,
+            "data_hex": "18747269616c3d6e66332d39363739383335362d6661756c74"
+          },
+          {
+            "name": "nf3-96798356-fault-public._ipp._tcp.local",
+            "type": 33,
+            "class": 1,
+            "ttl": 120,
+            "port": 47080,
+            "target": "nf3-96798356-fault-server.local"
+          },
+          {
+            "name": "_services._dns-sd._udp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "_ipp._tcp.local"
+          },
+          {
+            "name": "_services._dns-sd._udp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "_ssh._tcp.local"
+          },
+          {
+            "name": "d.3.0.3.6.1.e.f.f.f.c.2.b.8.8.1.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-96798356-fault-router.local"
+          },
+          {
+            "name": "nf3-96798356-fault-router.local",
+            "type": 1,
+            "class": 1,
+            "ttl": 120,
+            "address": "192.168.2.1"
+          },
+          {
+            "name": "1.2.168.192.in-addr.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-96798356-fault-router.local"
+          },
+          {
+            "name": "nf3-96798356-fault-router.local",
+            "type": 28,
+            "class": 1,
+            "ttl": 120,
+            "data_hex": "fe80000000000000188b2cfffe16303d"
+          }
+        ],
+        "malformed_packets": 0
+      },
+      "observed_monotonic": 15400.887795264
+    },
+    {
+      "check": "server discovers private",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "instances": [
+          "nf3-96798356-fault-private._ssh._tcp.local",
+          "nf3-96798356-fault-public._ipp._tcp.local",
+          "nf3-96798356-fault-router.local",
+          "nf3-96798356-fault-server.local"
+        ],
+        "records": [
+          {
+            "name": "f.4.0.d.2.e.e.f.f.f.0.a.c.f.8.a.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-96798356-fault-server.local"
+          },
+          {
+            "name": "11.2.168.192.in-addr.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-96798356-fault-server.local"
+          },
+          {
+            "name": "_ssh._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-96798356-fault-private._ssh._tcp.local"
+          },
+          {
+            "name": "nf3-96798356-fault-private._ssh._tcp.local",
+            "type": 16,
+            "class": 1,
+            "ttl": 4500,
+            "data_hex": "18747269616c3d6e66332d39363739383335362d6661756c74"
+          },
+          {
+            "name": "nf3-96798356-fault-private._ssh._tcp.local",
+            "type": 33,
+            "class": 1,
+            "ttl": 120,
+            "port": 47443,
+            "target": "nf3-96798356-fault-server.local"
+          },
+          {
+            "name": "nf3-96798356-fault-server.local",
+            "type": 28,
+            "class": 1,
+            "ttl": 120,
+            "data_hex": "fe80000000000000a8fca0fffee2d04f"
+          },
+          {
+            "name": "nf3-96798356-fault-server.local",
+            "type": 1,
+            "class": 1,
+            "ttl": 120,
+            "address": "192.168.2.11"
+          },
+          {
+            "name": "_ipp._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-96798356-fault-public._ipp._tcp.local"
+          },
+          {
+            "name": "nf3-96798356-fault-public._ipp._tcp.local",
+            "type": 16,
+            "class": 1,
+            "ttl": 4500,
+            "data_hex": "18747269616c3d6e66332d39363739383335362d6661756c74"
+          },
+          {
+            "name": "nf3-96798356-fault-public._ipp._tcp.local",
+            "type": 33,
+            "class": 1,
+            "ttl": 120,
+            "port": 47080,
+            "target": "nf3-96798356-fault-server.local"
+          },
+          {
+            "name": "_services._dns-sd._udp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "_ipp._tcp.local"
+          },
+          {
+            "name": "_services._dns-sd._udp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "_ssh._tcp.local"
+          },
+          {
+            "name": "d.3.0.3.6.1.e.f.f.f.c.2.b.8.8.1.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-96798356-fault-router.local"
+          },
+          {
+            "name": "nf3-96798356-fault-router.local",
+            "type": 1,
+            "class": 1,
+            "ttl": 120,
+            "address": "192.168.2.1"
+          },
+          {
+            "name": "1.2.168.192.in-addr.arpa",
+            "type": 12,
+            "class": 1,
+            "ttl": 120,
+            "target": "nf3-96798356-fault-router.local"
+          },
+          {
+            "name": "nf3-96798356-fault-router.local",
+            "type": 28,
+            "class": 1,
+            "ttl": 120,
+            "data_hex": "fe80000000000000188b2cfffe16303d"
+          }
+        ],
+        "malformed_packets": 0
+      },
+      "observed_monotonic": 15400.888161
+    },
+    {
+      "check": "client discovers public",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "instances": [
+          "nf3-96798356-fault-private._ssh._tcp.local",
+          "nf3-96798356-fault-public._ipp._tcp.local"
+        ],
+        "records": [
+          {
+            "name": "_ssh._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-96798356-fault-private._ssh._tcp.local"
+          },
+          {
+            "name": "nf3-96798356-fault-public._ipp._tcp.local",
+            "type": 33,
+            "class": 1,
+            "ttl": 120,
+            "port": 47080,
+            "target": "nf3-96798356-fault-server.local"
+          },
+          {
+            "name": "nf3-96798356-fault-public._ipp._tcp.local",
+            "type": 16,
+            "class": 1,
+            "ttl": 4500,
+            "data_hex": "18747269616c3d6e66332d39363739383335362d6661756c74"
+          },
+          {
+            "name": "nf3-96798356-fault-server.local",
+            "type": 1,
+            "class": 1,
+            "ttl": 120,
+            "address": "192.168.2.11"
+          },
+          {
+            "name": "nf3-96798356-fault-private._ssh._tcp.local",
+            "type": 33,
+            "class": 1,
+            "ttl": 120,
+            "port": 47443,
+            "target": "nf3-96798356-fault-server.local"
+          },
+          {
+            "name": "nf3-96798356-fault-private._ssh._tcp.local",
+            "type": 16,
+            "class": 1,
+            "ttl": 4500,
+            "data_hex": "18747269616c3d6e66332d39363739383335362d6661756c74"
+          },
+          {
+            "name": "_ipp._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-96798356-fault-public._ipp._tcp.local"
+          },
+          {
+            "name": "_services._dns-sd._udp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "_ipp._tcp.local"
+          },
+          {
+            "name": "_services._dns-sd._udp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "_ssh._tcp.local"
+          }
+        ],
+        "malformed_packets": 0
+      },
+      "observed_monotonic": 15403.889614541
+    },
+    {
+      "check": "client discovers private",
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "evidence": {
+        "instances": [
+          "nf3-96798356-fault-private._ssh._tcp.local",
+          "nf3-96798356-fault-public._ipp._tcp.local"
+        ],
+        "records": [
+          {
+            "name": "_ssh._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-96798356-fault-private._ssh._tcp.local"
+          },
+          {
+            "name": "nf3-96798356-fault-public._ipp._tcp.local",
+            "type": 33,
+            "class": 1,
+            "ttl": 120,
+            "port": 47080,
+            "target": "nf3-96798356-fault-server.local"
+          },
+          {
+            "name": "nf3-96798356-fault-public._ipp._tcp.local",
+            "type": 16,
+            "class": 1,
+            "ttl": 4500,
+            "data_hex": "18747269616c3d6e66332d39363739383335362d6661756c74"
+          },
+          {
+            "name": "nf3-96798356-fault-server.local",
+            "type": 1,
+            "class": 1,
+            "ttl": 120,
+            "address": "192.168.2.11"
+          },
+          {
+            "name": "nf3-96798356-fault-private._ssh._tcp.local",
+            "type": 33,
+            "class": 1,
+            "ttl": 120,
+            "port": 47443,
+            "target": "nf3-96798356-fault-server.local"
+          },
+          {
+            "name": "nf3-96798356-fault-private._ssh._tcp.local",
+            "type": 16,
+            "class": 1,
+            "ttl": 4500,
+            "data_hex": "18747269616c3d6e66332d39363739383335362d6661756c74"
+          },
+          {
+            "name": "_ipp._tcp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "nf3-96798356-fault-public._ipp._tcp.local"
+          },
+          {
+            "name": "_services._dns-sd._udp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "_ipp._tcp.local"
+          },
+          {
+            "name": "_services._dns-sd._udp.local",
+            "type": 12,
+            "class": 1,
+            "ttl": 4500,
+            "target": "_ssh._tcp.local"
+          }
+        ],
+        "malformed_packets": 0
+      },
+      "observed_monotonic": 15403.890206102
+    }
+  ],
+  "completed_monotonic": 15403.890748166
+}

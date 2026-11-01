@@ -297,6 +297,27 @@ class BatchTests(unittest.TestCase):
                     batch.redirect_stderr(io.StringIO()):
                 self.args("smoke", "--workers", value)
 
+    def test_probe_limits_reach_every_case_and_saved_settings(self):
+        args = self.args("smoke", "--max-concurrent-probes", "31",
+                         "--max-new-connections-per-second", "7.5", "--retries", "2")
+        calls = []
+        def scan(argv):
+            calls.append(argv)
+            for flag, value in (("--max-concurrent-probes", "31"),
+                                ("--max-new-connections-per-second", "7.5"), ("--retries", "2")):
+                self.assertEqual(argv[argv.index(flag) + 1], value)
+            return simulated_scan(argv)
+        self.assertEqual(self.run_suite(args, scan), 0)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(self.summary()["probe_settings"]["max_concurrent_probes"], 31)
+
+    def test_invalid_probe_limits_are_rejected_before_preparation(self):
+        for flag, value in (("--max-concurrent-probes", "0"), ("--max-new-connections-per-second", "nan"),
+                            ("--max-new-connections-per-second", "inf"), ("--retries", "-1")):
+            with self.subTest(flag=flag, value=value), self.assertRaises(SystemExit), \
+                    batch.redirect_stderr(io.StringIO()):
+                self.args("smoke", flag, value)
+
     def test_killed_scanner_stops_batch_before_next_mutation(self):
         calls = []
         def scan(argv):

@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import subprocess
 import tempfile
+import time
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
@@ -274,6 +275,48 @@ class DistributedLabTests(unittest.TestCase):
 
 
 class ScannerIntegrationTests(unittest.TestCase):
+    def test_one_budget_spans_both_phases_and_pressure_survives_saved_verification(self):
+        budgets = set()
+        @contextmanager
+        def fake_lab(config_dir, plan, output_dir, **limits):
+            yield {"workers": {source["name"]: source["name"] for source in plan["sources"]},
+                   "service_health": []}
+        def worker(host, job, cancel=None, budget=None):
+            budgets.add(id(budget))
+            rows = []
+            for target in job["targets"]:
+                for port in target["tcp_ports"]:
+                    row = {"source": host, "source_vlan": job["source"]["vlan"],
+                           "destination": target["ip"], "destination_vlan": target["vlan"],
+                           "protocol": "tcp", "port": port,
+                           "outcome": "connected" if job["mode"] == "inventory" else "timeout"}
+                    if job["mode"] == "segmentation" and not rows:
+                        row.update(outcome="probe_error", resource_exhaustion=True)
+                    while not budget.try_acquire(host):
+                        time.sleep(.0001)
+                    budget.complete(host, row)
+                    rows.append(row)
+            return {"mode": job["mode"], "source": job["source"], "observations": rows,
+                    "local": {}, "neighbors": [], "errors": []}
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "scan"
+            with patch.object(scanner_v2, "lab_session", fake_lab), \
+                    patch.object(scanner_v2, "run_worker", worker), redirect_stdout(io.StringIO()):
+                status = scanner_v2.main(["lab", str(ROOT / "config/small network"), "--no-arp",
+                                          "--max-new-connections-per-second", "100000", "-o", str(output)])
+            self.assertEqual(status, 2)
+            self.assertEqual(len(budgets), 1)
+            metrics = json.loads((output / "metrics.json").read_text())
+            self.assertTrue(metrics["warnings"])
+            self.assertGreater(metrics["resource_errors"], 0)
+            self.assertEqual(metrics["active_probes"], 0)
+            self.assertGreater(metrics["peak_sampled_scanner_rss_mib"], 0)
+            report = run_experiment(output)
+            self.assertEqual(report.metrics["violations"], 0)
+            self.assertEqual(report.metrics["inconclusive"], report.metrics["total"])
+            scan_report = json.loads((output / "report.json").read_text())
+            self.assertEqual(set(scan_report["summary"]), {"inconclusive"})
+
     def test_real_v2_scanner_collects_and_verifier_scores_all_four_full_scopes(self):
         for name, total, leaks in (("small network", 6, 2), ("medium network", 12, 6),
                                    ("large network", 18, 10), ("super large network", 490, 380)):
@@ -293,7 +336,7 @@ class ScannerIntegrationTests(unittest.TestCase):
                         yield {"workers": {s["name"]: s["name"] for s in frozen_plan["sources"]},
                                "service_health": []}
 
-                    def fake_worker(host, job, cancel=None):
+                    def fake_worker(host, job, cancel=None, budget=None):
                         source_info = job["source"]
                         rows = []
                         for target in job["targets"]:
