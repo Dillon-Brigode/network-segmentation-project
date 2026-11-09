@@ -1,0 +1,313 @@
+{
+  "meta": {
+    "rc": "ok"
+  },
+  "data": [
+    {
+      "_id": "fp-10000",
+      "name": "Allow IoT to NAS web",
+      "enabled": true,
+      "action": "ALLOW",
+      "predefined": false,
+      "index": 10000,
+      "protocol": "tcp",
+      "ip_version": "BOTH",
+      "connection_state_type": "ALL",
+      "connection_states": [],
+      "schedule": {
+        "mode": "ALWAYS"
+      },
+      "logging": false,
+      "source": {
+        "zone_id": "z-internal",
+        "matching_target": "NETWORK",
+        "port_matching_type": "ANY",
+        "network_ids": [
+          "n-iot"
+        ]
+      },
+      "destination": {
+        "zone_id": "z-internal",
+        "matching_target": "IP",
+        "port_matching_type": "SPECIFIC",
+        "ips": [
+          "192.168.1.10"
+        ],
+        "port": "8000"
+      }
+    },
+    {
+      "_id": "fp-10001",
+      "name": "Block IoT to Default",
+      "enabled": true,
+      "action": "BLOCK",
+      "predefined": false,
+      "index": 10001,
+      "protocol": "all",
+      "ip_version": "BOTH",
+      "connection_state_type": "ALL",
+      "connection_states": [],
+      "schedule": {
+        "mode": "ALWAYS"
+      },
+      "logging": false,
+      "source": {
+        "zone_id": "z-internal",
+        "matching_target": "NETWORK",
+        "port_matching_type": "ANY",
+        "network_ids": [
+          "n-iot"
+        ]
+      },
+      "destination": {
+        "zone_id": "z-internal",
+        "matching_target": "NETWORK",
+        "port_matching_type": "ANY",
+        "network_ids": [
+          "n-default"
+        ]
+      }
+    },
+    {
+      "_id": "fp-10002",
+      "name": "Block cameras to Internal",
+      "enabled": true,
+      "action": "BLOCK",
+      "predefined": false,
+      "index": 10002,
+      "protocol": "all",
+      "ip_version": "BOTH",
+      "connection_state_type": "ALL",
+      "connection_states": [],
+      "schedule": {
+        "mode": "ALWAYS"
+      },
+      "logging": false,
+      "source": {
+        "zone_id": "z-internal",
+        "matching_target": "NETWORK",
+        "port_matching_type": "ANY",
+        "network_ids": [
+          "n-cam"
+        ]
+      },
+      "destination": {
+        "zone_id": "z-internal",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      }
+    },
+    {
+      "_id": "fp-10003",
+      "name": "Allow return traffic",
+      "enabled": true,
+      "action": "ALLOW",
+      "predefined": false,
+      "index": 10003,
+      "protocol": "all",
+      "ip_version": "BOTH",
+      "connection_state_type": "RESPOND_ONLY",
+      "connection_states": [],
+      "schedule": {
+        "mode": "ALWAYS"
+      },
+      "logging": false,
+      "source": {
+        "zone_id": "z-internal",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      },
+      "destination": {
+        "zone_id": "z-internal",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      }
+    },
+    {
+      "_id": "fp-10004",
+      "name": "Allow Hotspot to NAS SMB",
+      "enabled": true,
+      "action": "ALLOW",
+      "predefined": false,
+      "index": 10004,
+      "protocol": "tcp",
+      "ip_version": "BOTH",
+      "connection_state_type": "ALL",
+      "connection_states": [],
+      "schedule": {
+        "mode": "ALWAYS"
+      },
+      "logging": false,
+      "source": {
+        "zone_id": "z-hotspot",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      },
+      "destination": {
+        "zone_id": "z-internal",
+        "matching_target": "IP",
+        "port_matching_type": "SPECIFIC",
+        "ips": [
+          "192.168.1.10"
+        ],
+        "port": "445"
+      }
+    },
+    {
+      "_id": "fp-10005",
+      "name": "Block Hotspot to Internal",
+      "enabled": true,
+      "action": "BLOCK",
+      "predefined": false,
+      "index": 10005,
+      "protocol": "all",
+      "ip_version": "BOTH",
+      "connection_state_type": "ALL",
+      "connection_states": [],
+      "schedule": {
+        "mode": "ALWAYS"
+      },
+      "logging": false,
+      "source": {
+        "zone_id": "z-hotspot",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      },
+      "destination": {
+        "zone_id": "z-internal",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      }
+    },
+    {
+      "_id": "fp-10006",
+      "name": "Old rule",
+      "enabled": false,
+      "action": "BLOCK",
+      "predefined": false,
+      "index": 10006,
+      "protocol": "all",
+      "ip_version": "BOTH",
+      "connection_state_type": "ALL",
+      "connection_states": [],
+      "schedule": {
+        "mode": "ALWAYS"
+      },
+      "logging": false,
+      "source": {
+        "zone_id": "z-internal",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      },
+      "destination": {
+        "zone_id": "z-internal",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      }
+    },
+    {
+      "_id": "fp-20000",
+      "name": "Allow Internal to Internal",
+      "enabled": true,
+      "action": "ALLOW",
+      "predefined": true,
+      "index": 20000,
+      "protocol": "all",
+      "ip_version": "BOTH",
+      "connection_state_type": "ALL",
+      "connection_states": [],
+      "schedule": {
+        "mode": "ALWAYS"
+      },
+      "logging": false,
+      "source": {
+        "zone_id": "z-internal",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      },
+      "destination": {
+        "zone_id": "z-internal",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      }
+    },
+    {
+      "_id": "fp-20001",
+      "name": "Block External to Internal",
+      "enabled": true,
+      "action": "BLOCK",
+      "predefined": true,
+      "index": 20001,
+      "protocol": "all",
+      "ip_version": "BOTH",
+      "connection_state_type": "ALL",
+      "connection_states": [],
+      "schedule": {
+        "mode": "ALWAYS"
+      },
+      "logging": false,
+      "source": {
+        "zone_id": "z-external",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      },
+      "destination": {
+        "zone_id": "z-internal",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      }
+    },
+    {
+      "_id": "fp-20002",
+      "name": "Allow Internal to External",
+      "enabled": true,
+      "action": "ALLOW",
+      "predefined": true,
+      "index": 20002,
+      "protocol": "all",
+      "ip_version": "BOTH",
+      "connection_state_type": "ALL",
+      "connection_states": [],
+      "schedule": {
+        "mode": "ALWAYS"
+      },
+      "logging": false,
+      "source": {
+        "zone_id": "z-internal",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      },
+      "destination": {
+        "zone_id": "z-external",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      }
+    },
+    {
+      "_id": "fp-20003",
+      "name": "Block Hotspot to Gateway",
+      "enabled": true,
+      "action": "BLOCK",
+      "predefined": true,
+      "index": 20003,
+      "protocol": "all",
+      "ip_version": "BOTH",
+      "connection_state_type": "ALL",
+      "connection_states": [],
+      "schedule": {
+        "mode": "ALWAYS"
+      },
+      "logging": false,
+      "source": {
+        "zone_id": "z-hotspot",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      },
+      "destination": {
+        "zone_id": "z-gateway",
+        "matching_target": "ANY",
+        "port_matching_type": "ANY"
+      }
+    }
+  ]
+}

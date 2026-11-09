@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "rc": "ok"
+  },
+  "data": [
+    {
+      "_id": "n-default",
+      "name": "Default",
+      "purpose": "corporate",
+      "enabled": true,
+      "vlan_enabled": false,
+      "ip_subnet": "192.168.1.1/24",
+      "dhcpd_enabled": true,
+      "dhcpd_start": "192.168.1.100",
+      "dhcpd_stop": "192.168.1.199",
+      "networkgroup": "LAN",
+      "is_nat": true
+    },
+    {
+      "_id": "n-iot",
+      "name": "IoT",
+      "purpose": "corporate",
+      "enabled": true,
+      "vlan_enabled": true,
+      "vlan": 20,
+      "ip_subnet": "192.168.20.1/24",
+      "dhcpd_enabled": true,
+      "networkgroup": "LAN",
+      "network_isolation_enabled": false
+    },
+    {
+      "_id": "n-cam",
+      "name": "Cameras",
+      "purpose": "corporate",
+      "enabled": true,
+      "vlan_enabled": true,
+      "vlan": 30,
+      "ip_subnet": "192.168.30.1/24",
+      "dhcpd_enabled": true,
+      "networkgroup": "LAN",
+      "network_isolation_enabled": true
+    },
+    {
+      "_id": "n-guest",
+      "name": "Guest",
+      "purpose": "guest",
+      "enabled": true,
+      "vlan_enabled": true,
+      "vlan": 40,
+      "ip_subnet": "192.168.40.1/24",
+      "dhcpd_enabled": true,
+      "networkgroup": "LAN"
+    },
+    {
+      "_id": "n-wan",
+      "name": "WAN",
+      "purpose": "wan",
+      "enabled": true,
+      "wan_networkgroup": "WAN",
+      "wan_type": "dhcp"
+    },
+    {
+      "_id": "n-vlanonly",
+      "name": "Printers",
+      "purpose": "vlan-only",
+      "enabled": true,
+      "vlan_enabled": true,
+      "vlan": 50
+    }
+  ]
+}

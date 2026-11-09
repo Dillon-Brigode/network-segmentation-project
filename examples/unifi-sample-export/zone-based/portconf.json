@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "rc": "ok"
+  },
+  "data": [
+    {
+      "_id": "pc-all",
+      "name": "All",
+      "forward": "all",
+      "native_networkconf_id": "n-default",
+      "attr_no_edit": true
+    },
+    {
+      "_id": "pc-cam",
+      "name": "Cameras",
+      "forward": "native",
+      "native_networkconf_id": "n-cam",
+      "attr_no_edit": true
+    },
+    {
+      "_id": "pc-iot",
+      "name": "IoT",
+      "forward": "native",
+      "native_networkconf_id": "n-iot",
+      "attr_no_edit": true
+    },
+    {
+      "_id": "pc-disabled",
+      "name": "Disabled",
+      "forward": "disabled",
+      "attr_no_edit": true
+    },
+    {
+      "_id": "pc-custom",
+      "name": "Trunk without guest",
+      "forward": "customize",
+      "native_networkconf_id": "n-default",
+      "tagged_vlan_mgmt": "custom",
+      "excluded_networkconf_ids": [
+        "n-guest"
+      ]
+    }
+  ]
+}

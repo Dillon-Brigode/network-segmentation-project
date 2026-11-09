@@ -118,7 +118,8 @@ bundle to managed Linux endpoints, prepare SSH and any cooperative witnesses,
 then run `python3 -B netfish-scanner-v3.pyz scan <intent> -o <fresh-directory>`.
 The runbook contains transport and witness commands. Generic TCP needs no custom
 witness; backend identity and UDP nonce checks do. Explicit protocol health and
-scope controls must reflect the actual lab. No vendor parser is included.
+scope controls must reflect the actual lab. The scanner bundle includes no vendor parser; the repository's
+`verifier import-unifi` command maps a UniFi export to Netfish JSON first.
 
 ## Important implementation choices and compatibility
 

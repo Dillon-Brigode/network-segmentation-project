@@ -142,7 +142,9 @@ asserts declared UDP services echo nonce payloads. Otherwise UDP services are
 listed as omitted. Service commands in the config are never executed. Imported
 class tags are candidate coverage, not mutation-specific proof. Undeclared ports
 and protocol-specific intent require explicit additional checks. This importer
-reads Netfish JSON; a prosumer/vendor parser remains future work.
+reads Netfish JSON. For a UniFi site, `python3 -m verifier import-unifi` (see the
+[verifier README](../../verifier/README.md)) produces that JSON from a saved
+controller export, so the same importer applies to it.
 
 ## Validate against the existing fixtures
 

@@ -125,9 +125,36 @@ local service controls, and cross-VLAN TCP observations against preserved intent
 It reports policy mismatches, missing probes, and coverage in JSON and CSV:
 
 ```bash
-python3 -m verifier.experiment /tmp/scanner-run \
+python3 -m verifier experiment /tmp/scanner-run \
   --intent "config/small network" -o /tmp/verification
 ```
+
+The same package derives an expected-effect label for every engine mutation
+from configuration alone, matches saved case reports against those labels, and
+aggregates a batch or suite into per-class detection tables with clean-control
+false alerts:
+
+```bash
+python3 -m verifier label Reports/netfish-all-fast.e8WNUL/small-network -o /tmp/labels.json
+python3 -m verifier campaign Reports/netfish-all-fast.e8WNUL -o /tmp/evaluation
+```
+
+Labels classify each mutation as observable, control-loss only, or unobservable
+in the dedicated-observer TCP scope, so a clean case is reported as a confirmed
+no-effect rather than a miss when nothing scanned could change. The retained
+October 26 batch evaluates to 32 detected and 43 confirmed no-effect cases with
+zero clean-control false alerts
+([evaluation](Reports/netfish-all-fast.e8WNUL-evaluation/campaign.md)); the v3
+scanner suite evaluates to 30 of 30 detected
+([evaluation](Reports/v3-scanner-standard-001-evaluation/campaign.md)).
+
+For a real network, `python3 -m verifier import-unifi` maps a saved UniFi
+Network export (networks, devices, port profiles, clients, and classic or
+zone-based firewall rules) to the same JSON bundle, reporting every skipped or
+unsupported construct and a decision table to check against the controller.
+The [sample export](examples/unifi-sample-export/README.md) shows the expected
+files and how to collect them; the mapping has not yet been validated against
+a live controller.
 
 The [v2 batch scanner](batch%20config/README.md) overlaps async TCP probes across
 VLANs with one shared concurrency budget and independent connection-rate limit.
