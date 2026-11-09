@@ -6,12 +6,15 @@ Commands:
   diff        difference two verification reports cell by cell
   campaign    aggregate a saved batch or suite into detection tables
   import-unifi  map a saved UniFi Network export to a Netfish configuration bundle
+                (same as python3 -m parsers import --format unifi; see parsers/README.md)
 """
 from __future__ import annotations
 
 import sys
 
-from . import campaign, diff, experiment, labels, unifi
+from parsers import unifi
+
+from . import campaign, diff, experiment, labels
 
 COMMANDS = {"experiment": experiment.main, "label": labels.main, "diff": diff.main, "campaign": campaign.main,
             "import-unifi": unifi.main}

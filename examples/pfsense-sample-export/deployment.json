@@ -1,0 +1,36 @@
+{
+  "format_version": 1,
+  "name": "pfsense-sample-home",
+  "services": {
+    "NAS": [
+      {
+        "name": "http",
+        "protocol": "tcp",
+        "port": 8000
+      },
+      {
+        "name": "smb",
+        "protocol": "tcp",
+        "port": 445
+      }
+    ],
+    "camera1": [
+      {
+        "name": "rtsp",
+        "protocol": "tcp",
+        "port": 554
+      }
+    ],
+    "TV": [
+      {
+        "name": "cast",
+        "protocol": "tcp",
+        "port": 8080
+      }
+    ]
+  },
+  "names": {
+    "pfSense": "fw",
+    "vtnet1": "lansw"
+  }
+}

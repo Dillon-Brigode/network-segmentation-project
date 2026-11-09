@@ -71,6 +71,7 @@ From the repository root:
 
 ```bash
 python3 -B -m unittest discover -s examples/mutation-setup-test -p 'test_*.py' -v
+python3 -B -m unittest discover -s parsers/tests -t . -p 'test_*.py' -v
 ```
 
 These tests check policy compilation, precedence, state handling, validation,
@@ -148,13 +149,26 @@ zero clean-control false alerts
 scanner suite evaluates to 30 of 30 detected
 ([evaluation](Reports/v3-scanner-standard-001-evaluation/campaign.md)).
 
-For a real network, `python3 -m verifier import-unifi` maps a saved UniFi
-Network export (networks, devices, port profiles, clients, and classic or
-zone-based firewall rules) to the same JSON bundle, reporting every skipped or
-unsupported construct and a decision table to check against the controller.
-The [sample export](examples/unifi-sample-export/README.md) shows the expected
-files and how to collect them; the mapping has not yet been validated against
-a live controller.
+## Configuration parsers
+
+The [`parsers/`](parsers/README.md) package maps a real platform's export to
+the same JSON bundle: a saved UniFi Network export (classic or zone-based
+firewall) or a pfSense `config.xml` backup (interface, interface-group, and
+floating rules, plus the UPnP, IGMP proxy, Avahi, and NAT reflection settings
+behind the protocol-service rules). The platform is detected from the files:
+
+```bash
+python3 -m parsers import examples/pfsense-sample-export \
+  --deployment examples/pfsense-sample-export/deployment.json -o /tmp/pfsense-site
+```
+
+Every skipped or unsupported construct is reported, unsupported ones block the
+bundle unless `--allow-partial` is given, and a decision table lists the
+expected action per declared service to check against the device. The
+[UniFi](examples/unifi-sample-export/README.md) and
+[pfSense](examples/pfsense-sample-export/README.md) samples show the expected
+files and how to collect them. Both samples are synthetic; neither mapping has
+been validated against a live device yet.
 
 The [v2 batch scanner](batch%20config/README.md) overlaps async TCP probes across
 VLANs with one shared concurrency budget and independent connection-rate limit.

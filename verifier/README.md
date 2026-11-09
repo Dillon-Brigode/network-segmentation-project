@@ -209,71 +209,12 @@ transition counts. Exit code 1 means differences exist, 0 none, 2 invalid
 input. This describes what the scanner observed differently; attributing the
 change to a mutation needs the label.
 
-## Import a UniFi configuration
+## Import a real configuration
 
-```bash
-python3 -m verifier import-unifi examples/unifi-sample-export/classic \
-  --deployment examples/unifi-sample-export/deployment.json -o /tmp/unifi-site
-```
-
-The importer maps a directory of saved UniFi Network API responses (networks,
-devices, port profiles, clients, firewall rules or zone-based policies) to a
-Netfish bundle that every other tool accepts: `network.json`, `links.json`,
-and `policies.json`, plus an `import_report.json`. The
-[sample export](../examples/unifi-sample-export/README.md) documents the file
-layout, how to collect a real export with a read-only account, and the
-deployment manifest that supplies the TCP services to verify and optional
-client selection and node names.
-
-What is mapped:
-
-- Routed `corporate` and `guest` networks with an IPv4 subnet become VLANs
-  (the untagged default network becomes VLAN 1); WAN, VLAN-only, and VPN
-  networks are skipped and listed.
-- The single gateway becomes the router, with an internal switch standing in
-  for its LAN ports; UniFi switches become switches; access points become
-  switches whose wireless clients attach as access ports in their VLAN.
-  Uplinks come from each device's `uplink` record or LLDP neighbours.
-- Port profiles decide tagging: native-only profiles are access ports; `All`
-  and customized profiles are trunks (allowed lists include the native VLAN;
-  customized profiles honour tagged lists, `block_all`, and excluded
-  networks); disabled profiles drop the port and its clients.
-- Clients with an IPv4 address inside a modeled network and a modeled switch
-  port or access point become hosts. Clients behind an unmanaged switch,
-  without an address, or on a disabled port are skipped with a reason.
-- Classic firewall: enabled `LAN_IN` and `GUEST_IN` rules in `rule_index`
-  order, with network, address, and address-group endpoints, port lists,
-  ranges, and port groups, `tcp_udp` expansion, and the implicit final accept.
-  Guest networks and networks with isolation enabled receive deny rules toward
-  every other VLAN at the predefined position (index 3000). `*_LOCAL`, `WAN_*`,
-  IPv6, disabled, and non-NEW-state rules are out of scope and listed.
-- Zone-based firewall: enabled policies in `index` order, including predefined
-  ones, with zone, network, and IP matching targets and specific or
-  port-group destination ports; traffic matching no policy is blocked.
-  Policies touching External, Gateway, or VPN zones without modeled networks
-  are out of scope.
-
-Host-scoped rules (an address or address group on one side and a network on
-the other) expand to host pairs among modeled clients. Because Netfish
-evaluates host rules before VLAN rules, an import is refused when a UniFi host
-rule is ordered after an overlapping VLAN rule with the opposite action, since
-that order cannot be expressed. The same holds for egress rulesets
-(`LAN_OUT`, `GUEST_OUT`), source ports, MAC and IPsec matching, negated
-matches, schedules, application, region, and web targets, and port ranges
-above 1024 ports: they are reported as unsupported and the bundle is not
-written unless `--allow-partial` is given. Exit codes are 0 for a complete
-import, 1 for a partial import written with `--allow-partial`, and 2 when the
-bundle was refused or the export is unusable.
-
-The report records every mapped object with its UniFi origin, every skipped
-construct with a reason and severity, the modeling assumptions, and a
-`decisions` table: the expected action for each declared TCP service from an
-observer in every other VLAN and from every modeled client. Validate those
-decisions against the controller before relying on the import. The field
-mapping follows the UniFi Network API data model and has been exercised only
-on the synthetic sample exports; a real export may use field variants that
-need adjustment. The scanners' observer addresses are chosen from the top of
-each subnet, which a real network must have free.
+Configuration import moved to the [`parsers/`](../parsers/README.md) package,
+which maps UniFi exports and pfSense backups to the same bundle and report.
+`python3 -m verifier import-unifi` remains as an alias for
+`python3 -m parsers import --format unifi`.
 
 ## Python API
 
@@ -282,7 +223,7 @@ from verifier.experiment import run_experiment
 from verifier.labels import label_mutation, load_batch_inputs
 from verifier.detection import match_detection
 from verifier.campaign import evaluate, write_campaign
-from verifier.unifi import import_unifi
+from parsers import parse_config
 
 report = run_experiment("/tmp/scanner-run", intent_directory="config/small network")
 report.write("/tmp/verification")
@@ -294,7 +235,7 @@ detection = match_detection(label, report.to_dict())
 evaluation = evaluate("Reports/netfish-all-fast.e8WNUL")
 write_campaign(evaluation, "/tmp/evaluation")
 
-bundle, import_report = import_unifi("examples/unifi-sample-export/classic",
+bundle, import_report = parse_config("examples/unifi-sample-export/classic",
                                      {"services": {"NAS": [{"protocol": "tcp", "port": 8000}]}})
 ```
 
@@ -304,7 +245,7 @@ bundle, import_report = import_unifi("examples/unifi-sample-export/classic",
 `policy.decide()` evaluates host and VLAN rules for actual endpoint identities.
 `topology.ForwardingModel` predicts cross-VLAN and local-control paths.
 `diff.diff_reports()` differences two report dictionaries.
-`unifi.import_unifi()` maps a UniFi export to a bundle and an import report.
+`parsers.parse_config()` maps a UniFi or pfSense export to a bundle and an import report.
 
 ## Tests
 
@@ -314,6 +255,5 @@ python3 -B -m unittest discover -s verifier/tests -p 'test_*.py' -v
 
 Tests use saved observations, real repository policies, hand-built topology
 scenarios, a synthetic batch produced by the v2 runner with a simulated
-scanner, the synthetic UniFi sample exports, and the retained live batches when
-present. They do not verify live packet forwarding, exercise Mininet, or talk
-to a UniFi controller.
+scanner, and the retained live batches when present. They do not verify live
+packet forwarding or exercise Mininet. The import tests live in `parsers/tests`.
