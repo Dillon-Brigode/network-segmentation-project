@@ -1,0 +1,22 @@
+{
+  "id": "hairpin-wrong-backend-a069bfb7bb1e",
+  "rule": "HAIRPIN_WRONG_BACKEND",
+  "category": "nat",
+  "description": "retarget nat reflection tcp/48080 from media1 to nas1",
+  "baseline_hash": "522d3b8cb4fb4409f6df18de769bdfc5498a60a3fbf481cfabfcb89383092ed7",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/protocol_services/nat_reflection/0/backend",
+      "expect": "media1",
+      "value": "nas1"
+    }
+  ],
+  "metadata": {
+    "index": 0,
+    "from_backend": "media1",
+    "to_backend": "nas1",
+    "external_port": 48080
+  }
+}

@@ -172,6 +172,43 @@ class BatchTests(unittest.TestCase):
         self.assertEqual({s["vlan"] for s in plan["sources"]}, {10, 20, 30, 40})
         self.assertEqual({s["switch"] for s in plan["sources"]}, {"s1", "s2"})
 
+    def protocol_config(self):
+        """A copy of the small network that also declares protocol services."""
+        bundle = batch.ConfigBundle.load(SMALL)
+        bundle.network["protocol_services"] = {
+            "mdns_reflector": {"router": "router1", "vlans": [10, 20]},
+            "upnp": {"router": "router1", "secure_mode": True, "permissions": [
+                {"action": "allow", "vlan": 10, "external_ports": "48080-48081", "internal_ports": "47080"},
+                {"action": "deny", "vlan": None, "external_ports": "0-65535", "internal_ports": "0-65535"}]},
+            "igmp_snooping": {"switches": ["s1"], "flood_hosts": []}}
+        folder = Path(self.temporary.name) / "protocol network"
+        bundle.write(folder)
+        # The engine itself would generate protocol mutants for this config.
+        names = {mutation.rule for mutation in batch.PermutationEngine(bundle).generate().mutations}
+        self.assertTrue(names & {"MDNS_REFLECTOR_SCOPE_LEAK", "UPNP_THIRD_PARTY_MAPPING", "IGMP_NONMEMBER_FLOOD"})
+        return folder
+
+    def test_batch_never_generates_protocol_service_mutants(self):
+        args = self.args("batch", "--max-per-rule", "1", "--dry-run")
+        args.config_dir = self.protocol_config()
+        self.assertEqual(self.run_suite(args), 0)
+        manifest = json.loads((self.output / "mutations.json").read_text())
+        categories = {rule.name: rule.category for rule in batch.RULES}
+        generated = {mutation["rule"] for mutation in manifest["mutations"]}
+        self.assertTrue(generated)
+        self.assertEqual({categories[name] for name in generated} - batch.TCP_BATCH_CATEGORIES, set())
+
+    def test_batch_refuses_an_explicit_protocol_service_rule(self):
+        args = self.args("batch", "--rule", "DEFAULT_ACTION_FLIP", "--rule", "UPNP_THIRD_PARTY_MAPPING", "--dry-run")
+        args.config_dir = self.protocol_config()
+        with self.assertRaisesRegex(ValueError, "UPNP_THIRD_PARTY_MAPPING; run them with python3 -m v3"):
+            self.run_suite(args)
+        self.assertFalse(self.output.exists())
+
+    def test_batch_rule_selection_is_unchanged_for_tcp_rules(self):
+        self.assertEqual(batch.batch_rules(["FIREWALL_DISABLE"]), ["FIREWALL_DISABLE"])
+        self.assertEqual(len(batch.batch_rules(None)), 22)
+
     def test_rejects_unobservable_smoke_scope(self):
         with self.assertRaisesRegex(ValueError, "no effect"):
             self.run_suite(self.args("smoke", "--vlans", "10,20", "--dry-run"))

@@ -4,12 +4,18 @@ import copy
 import hashlib
 import json
 from dataclasses import dataclass, field
-from ipaddress import IPv4Interface
+from ipaddress import IPv4Interface, IPv4Network
 from pathlib import Path
 from typing import Any
 
 
 CONFIG_FILES = ("network.json", "links.json", "policies.json")
+
+# Optional top-level network.json section describing protocol services whose
+# scope is not expressed by links or firewall policy (mDNS, UPnP, IGMP, NAT).
+# Living inside network.json keeps baseline hashes unchanged when it is absent.
+PROTOCOL_SERVICES_KEY = "protocol_services"
+PROTOCOL_SERVICES_PATH = f"/{PROTOCOL_SERVICES_KEY}"
 
 
 @dataclass
@@ -126,6 +132,119 @@ class RouterVlanRef:
         )
 
 
+def _int_tuple(value: Any) -> tuple[int, ...]:
+    if not isinstance(value, list):
+        return ()
+    return tuple(item for item in value if type(item) is int)
+
+
+def _str_tuple(value: Any) -> tuple[str, ...]:
+    if not isinstance(value, list):
+        return ()
+    return tuple(item for item in value if isinstance(item, str))
+
+
+def _optional_str(value: Any) -> str | None:
+    return value if isinstance(value, str) else None
+
+
+@dataclass(frozen=True)
+class MdnsReflectorRef:
+    """An mDNS reflector bridging the listed VLANs.
+
+    ``reflect_filters`` is None when no service-type allowlist is configured,
+    meaning every service type is reflected.
+    """
+
+    router: str | None
+    vlans: tuple[int, ...]
+    reflect_filters: tuple[str, ...] | None
+
+    path = f"{PROTOCOL_SERVICES_PATH}/mdns_reflector"
+
+
+@dataclass(frozen=True)
+class UpnpPermissionRef:
+    """One first-match MiniUPnPd permission line.
+
+    ``vlan`` is the requesting client VLAN; None matches every client.
+    """
+
+    index: int
+    action: str
+    vlan: int | None
+    external_ports: str
+    internal_ports: str
+
+    @property
+    def path(self) -> str:
+        return f"{UpnpRef.path}/permissions/{self.index}"
+
+
+@dataclass(frozen=True)
+class UpnpRef:
+    router: str | None
+    secure_mode: bool | None
+    permissions: tuple[UpnpPermissionRef, ...]
+
+    path = f"{PROTOCOL_SERVICES_PATH}/upnp"
+
+
+@dataclass(frozen=True)
+class IgmpSnoopingRef:
+    """Switches with IGMP snooping enabled.
+
+    ``flood_hosts`` names hosts whose access port is forced to flood multicast
+    regardless of group membership.
+    """
+
+    switches: tuple[str, ...]
+    flood_hosts: tuple[str, ...]
+
+    path = f"{PROTOCOL_SERVICES_PATH}/igmp_snooping"
+
+
+@dataclass(frozen=True)
+class IgmpDownstreamRef:
+    index: int
+    vlan: int
+    whitelist: tuple[str, ...]
+
+    @property
+    def path(self) -> str:
+        return f"{IgmpProxyRef.path}/downstream/{self.index}"
+
+
+@dataclass(frozen=True)
+class IgmpProxyRef:
+    router: str | None
+    upstream_vlan: int | None
+    downstream: tuple[IgmpDownstreamRef, ...]
+
+    path = f"{PROTOCOL_SERVICES_PATH}/igmp_proxy"
+
+    @property
+    def downstream_vlans(self) -> tuple[int, ...]:
+        return tuple(entry.vlan for entry in self.downstream)
+
+
+@dataclass(frozen=True)
+class NatReflectionRef:
+    """A hairpin/reflection DNAT from the router's external address."""
+
+    index: int
+    router: str | None
+    protocol: str | None
+    external_port: int | None
+    backend: str | None
+    backend_port: int | None
+    source_vlans: tuple[int, ...]
+
+    @property
+    def path(self) -> str:
+        return f"{PROTOCOL_SERVICES_PATH}/nat_reflection/{self.index}"
+
+
 @dataclass
 class SemanticModel:
     bundle: ConfigBundle
@@ -143,6 +262,16 @@ class SemanticModel:
     hosts_by_vlan: dict[int, set[str]] = field(default_factory=dict)
     services_by_host: dict[str, dict[str, set[int]]] = field(default_factory=dict)
     services_by_vlan: dict[int, dict[str, set[int]]] = field(default_factory=dict)
+    mdns_reflector: MdnsReflectorRef | None = None
+    upnp: UpnpRef | None = None
+    igmp_snooping: IgmpSnoopingRef | None = None
+    igmp_proxy: IgmpProxyRef | None = None
+    nat_reflections: list[NatReflectionRef] = field(default_factory=list)
+
+    @property
+    def has_protocol_services(self) -> bool:
+        return any((self.mdns_reflector, self.upnp, self.igmp_snooping,
+                    self.igmp_proxy, self.nat_reflections))
 
     @classmethod
     def build(cls, bundle: ConfigBundle) -> "SemanticModel":
@@ -254,7 +383,118 @@ class SemanticModel:
                 for protocol, ports in services.items():
                     by_protocol.setdefault(protocol, set()).update(ports)
 
+        model._discover_protocol_services()
         return model
+
+    def _discover_protocol_services(self) -> None:
+        # Discovery is tolerant like the rest of the model: malformed entries
+        # are skipped here and reported by the validator.
+        section = self.bundle.network.get(PROTOCOL_SERVICES_KEY)
+        if not isinstance(section, dict):
+            return
+
+        mdns = section.get("mdns_reflector")
+        if isinstance(mdns, dict):
+            filters = mdns.get("reflect_filters")
+            self.mdns_reflector = MdnsReflectorRef(
+                _optional_str(mdns.get("router")),
+                _int_tuple(mdns.get("vlans")),
+                _str_tuple(filters) if "reflect_filters" in mdns else None,
+            )
+
+        upnp = section.get("upnp")
+        if isinstance(upnp, dict):
+            permissions = []
+            raw_permissions = upnp.get("permissions")
+            if isinstance(raw_permissions, list):
+                for index, entry in enumerate(raw_permissions):
+                    if not isinstance(entry, dict):
+                        continue
+                    action = entry.get("action")
+                    vlan = entry.get("vlan")
+                    external = entry.get("external_ports")
+                    internal = entry.get("internal_ports")
+                    if action not in ("allow", "deny"):
+                        continue
+                    if vlan is not None and type(vlan) is not int:
+                        continue
+                    if not isinstance(external, str) or not isinstance(internal, str):
+                        continue
+                    permissions.append(
+                        UpnpPermissionRef(index, action, vlan, external, internal)
+                    )
+            secure_mode = upnp.get("secure_mode")
+            self.upnp = UpnpRef(
+                _optional_str(upnp.get("router")),
+                secure_mode if isinstance(secure_mode, bool) else None,
+                tuple(permissions),
+            )
+
+        snooping = section.get("igmp_snooping")
+        if isinstance(snooping, dict):
+            self.igmp_snooping = IgmpSnoopingRef(
+                _str_tuple(snooping.get("switches")),
+                _str_tuple(snooping.get("flood_hosts")),
+            )
+
+        proxy = section.get("igmp_proxy")
+        if isinstance(proxy, dict):
+            downstream = []
+            raw_downstream = proxy.get("downstream")
+            if isinstance(raw_downstream, list):
+                for index, entry in enumerate(raw_downstream):
+                    if isinstance(entry, dict) and type(entry.get("vlan")) is int:
+                        downstream.append(
+                            IgmpDownstreamRef(
+                                index, entry["vlan"], _str_tuple(entry.get("whitelist"))
+                            )
+                        )
+            upstream = proxy.get("upstream_vlan")
+            self.igmp_proxy = IgmpProxyRef(
+                _optional_str(proxy.get("router")),
+                upstream if type(upstream) is int else None,
+                tuple(downstream),
+            )
+
+        reflections = section.get("nat_reflection")
+        if isinstance(reflections, list):
+            for index, entry in enumerate(reflections):
+                if not isinstance(entry, dict):
+                    continue
+                external = entry.get("external_port")
+                backend_port = entry.get("backend_port")
+                self.nat_reflections.append(
+                    NatReflectionRef(
+                        index,
+                        _optional_str(entry.get("router")),
+                        _optional_str(entry.get("protocol")),
+                        external if type(external) is int else None,
+                        _optional_str(entry.get("backend")),
+                        backend_port if type(backend_port) is int else None,
+                        _int_tuple(entry.get("source_vlans")),
+                    )
+                )
+
+    def vlan_gateway(self, vlan: int) -> RouterVlanRef | None:
+        """The first router VLAN interface serving ``vlan``, if routed."""
+        for ref in self.router_vlans:
+            if ref.vlan == vlan:
+                return ref
+        return None
+
+    def vlan_subnet(self, vlan: int) -> IPv4Network | None:
+        ref = self.vlan_gateway(vlan)
+        if ref is None:
+            return None
+        try:
+            return IPv4Interface(ref.ip).network
+        except ValueError:
+            return None
+
+    def access_port_for_host(self, host: str) -> AccessPortRef | None:
+        """The host's access port when it has exactly one."""
+        ports = [ref for ref in self.access_ports if ref.peer_name == host]
+        return ports[0] if len(ports) == 1 else None
 
     def candidate_hosts_for_peer(self, host: str) -> list[str]:
         same_vlan: set[str] = set()

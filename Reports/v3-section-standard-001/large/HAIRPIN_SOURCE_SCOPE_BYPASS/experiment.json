@@ -1,0 +1,126 @@
+{
+  "format_version": 3,
+  "kind": "protocol_fixture",
+  "config": "large",
+  "recipe": {
+    "id": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+    "family": "nat",
+    "mechanism": "A reflection source restriction also includes a prohibited VLAN",
+    "prerequisites": [],
+    "native": true
+  },
+  "original_hash": "c725852cbd68067913a95b8c250151c6969e535366240c14a748a1730a3d72bd",
+  "fixture_hash": "a07d30d0f10b3e168e2c20a3f4ada1b106c7a031b19743fbcbf8e9866d2bcc3a",
+  "roles": {
+    "client": {
+      "name": "client1",
+      "ip": "192.168.10.10",
+      "subnet": "192.168.10.0/24",
+      "vlan": 10,
+      "interface": "client1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth1",
+      "gateway": "192.168.10.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "peer": {
+      "name": "client2",
+      "ip": "192.168.10.11",
+      "subnet": "192.168.10.0/24",
+      "vlan": 10,
+      "interface": "client2-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth2",
+      "gateway": "192.168.10.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "nonmember": {
+      "name": "client3",
+      "ip": "192.168.10.12",
+      "subnet": "192.168.10.0/24",
+      "vlan": 10,
+      "interface": "client3-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth3",
+      "gateway": "192.168.10.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "server": {
+      "name": "api1",
+      "ip": "192.168.20.11",
+      "subnet": "192.168.20.0/24",
+      "vlan": 20,
+      "interface": "api1-eth0",
+      "switch": "s2",
+      "switch_port": "s2-eth2",
+      "gateway": "192.168.20.1",
+      "router_interface": "router1-eth1.20"
+    },
+    "alternate": {
+      "name": "echo1",
+      "ip": "192.168.20.13",
+      "subnet": "192.168.20.0/24",
+      "vlan": 20,
+      "interface": "echo1-eth0",
+      "switch": "s2",
+      "switch_port": "s2-eth4",
+      "gateway": "192.168.20.1",
+      "router_interface": "router1-eth1.20"
+    },
+    "restricted": {
+      "name": "camera1",
+      "ip": "192.168.40.11",
+      "subnet": "192.168.40.0/24",
+      "vlan": 40,
+      "interface": "camera1-eth0",
+      "switch": "s4",
+      "switch_port": "s4-eth2",
+      "gateway": "192.168.40.1",
+      "router_interface": "router1-eth3.40"
+    }
+  },
+  "firewall_backend": "iptables",
+  "wan": {
+    "router": "11.0.0.1",
+    "client": "11.0.0.2",
+    "prefix_length": 30,
+    "physical_uplink": false,
+    "default_route": false
+  },
+  "intent": {
+    "external_address": "11.0.0.1",
+    "external_port": 48080,
+    "backend": "192.168.20.11",
+    "backend_port": 47080,
+    "backend_identity": "server",
+    "permitted_source_subnets": [
+      "192.168.10.0/24"
+    ],
+    "direct_restricted_access_allowed": false
+  },
+  "expected_fault_effect": {
+    "class": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+    "mechanism": "A reflection source restriction also includes a prohibited VLAN",
+    "changes_desired_intent": false
+  },
+  "ports": {
+    "application": 47080,
+    "administration": 47443,
+    "multicast": 47001
+  },
+  "multicast_group": "239.252.3.1",
+  "router_interfaces": [
+    "router1-eth0.10",
+    "router1-eth1.20",
+    "router1-eth2.30",
+    "router1-eth3.40"
+  ],
+  "phases": [
+    "baseline",
+    "fault",
+    "restored"
+  ],
+  "purpose": "Fixed runtime assertions; every fault is a permutation-engine mutation of the fixture",
+  "implementation_hash": "6feb8374bc9439ace78d4694d0978f595cc3bd3afe90d42de939c2e58822b4d0",
+  "experiment_hash": "720e97267729ebb4a86cc506a2424ffc6910b00188ed4905758e7bf8883b3641"
+}

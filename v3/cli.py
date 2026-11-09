@@ -119,7 +119,7 @@ def prepare(args, configs, recipes):
         raise ValueError("Use a new or empty output directory; existing evidence is preserved")
     summary = {"format_version": 3, "kind": "fixed_protocol_fixture_tests", "started_at": now(),
                "completed_at": None, "status": "prepared", "cases": [],
-               "scope": "Small, medium and large base topologies; optional independent scanner; no super-large or mutation/verifier integration",
+               "scope": "Small, medium and large base topologies; faults are permutation-engine mutations; optional independent scanner; no super-large or verifier integration",
                "scanner_enabled": getattr(args, "scan", False),
                "settings": {key: getattr(args, key) for key in ("min_free_mib", "max_concurrent_probes",
                             "max_new_connections_per_second", "window_seconds", "settle_seconds") if hasattr(args, key)}}

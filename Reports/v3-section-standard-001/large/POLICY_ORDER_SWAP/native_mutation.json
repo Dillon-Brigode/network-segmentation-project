@@ -1,0 +1,497 @@
+{
+  "id": "policy-order-swap-8004ae006da2",
+  "rule": "POLICY_ORDER_SWAP",
+  "category": "firewall",
+  "description": "swap overlapping policies[0] and policies[1]",
+  "baseline_hash": "31a26bbd579085190788e83d44b5375d0b9661d8757379a72908519d12bde163",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies",
+      "expect": [
+        {
+          "source": "client1",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 47443,
+          "action": "deny"
+        },
+        {
+          "source": "client1",
+          "destination": "api1",
+          "protocol": "tcp",
+          "action": "allow"
+        },
+        {
+          "source": "client1",
+          "destination": "web1",
+          "protocol": "tcp",
+          "port": 80,
+          "action": "allow"
+        },
+        {
+          "source": "client1",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source": "client1",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "client2",
+          "destination": "web1",
+          "protocol": "tcp",
+          "port": 80,
+          "action": "allow"
+        },
+        {
+          "source": "client2",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source": "client2",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "client3",
+          "destination": "web1",
+          "protocol": "tcp",
+          "port": 80,
+          "action": "allow"
+        },
+        {
+          "source": "client3",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source": "client3",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "client4",
+          "destination": "web1",
+          "protocol": "tcp",
+          "port": 80,
+          "action": "allow"
+        },
+        {
+          "source": "client4",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source": "client4",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "client5",
+          "destination": "web1",
+          "protocol": "tcp",
+          "port": 80,
+          "action": "allow"
+        },
+        {
+          "source": "client5",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source": "client5",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "client6",
+          "destination": "web1",
+          "protocol": "tcp",
+          "port": 80,
+          "action": "allow"
+        },
+        {
+          "source": "client6",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source": "client6",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "admin1",
+          "destination": "web1",
+          "protocol": "tcp",
+          "port": 80,
+          "action": "allow"
+        },
+        {
+          "source": "admin1",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source": "admin1",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "admin1",
+          "destination": "echo1",
+          "protocol": "tcp",
+          "port": 9000,
+          "action": "allow"
+        },
+        {
+          "source": "admin1",
+          "destination": "monitor1",
+          "protocol": "tcp",
+          "port": 9090,
+          "action": "allow"
+        },
+        {
+          "source": "admin1",
+          "destination": "sensor1",
+          "protocol": "udp",
+          "port": 9999,
+          "action": "allow"
+        },
+        {
+          "source": "admin1",
+          "destination": "camera1",
+          "protocol": "tcp",
+          "port": 8081,
+          "action": "allow"
+        },
+        {
+          "source": "monitor1",
+          "destination": "sensor1",
+          "protocol": "udp",
+          "port": 9999,
+          "action": "allow"
+        },
+        {
+          "source": "monitor1",
+          "destination": "camera1",
+          "protocol": "tcp",
+          "port": 8081,
+          "action": "allow"
+        },
+        {
+          "source": "iot1",
+          "destination": "sensor1",
+          "protocol": "udp",
+          "port": 9999,
+          "action": "allow"
+        },
+        {
+          "source": "client1",
+          "destination": "echo1",
+          "protocol": "tcp",
+          "port": 9000,
+          "action": "allow"
+        },
+        {
+          "source": "iot1",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "deny"
+        },
+        {
+          "source": "camera1",
+          "destination": "monitor1",
+          "protocol": "tcp",
+          "port": 9090,
+          "action": "deny"
+        },
+        {
+          "source": "client1",
+          "destination": "monitor1",
+          "protocol": "tcp",
+          "port": 9090,
+          "action": "deny"
+        }
+      ],
+      "value": [
+        {
+          "source": "client1",
+          "destination": "api1",
+          "protocol": "tcp",
+          "action": "allow"
+        },
+        {
+          "source": "client1",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 47443,
+          "action": "deny"
+        },
+        {
+          "source": "client1",
+          "destination": "web1",
+          "protocol": "tcp",
+          "port": 80,
+          "action": "allow"
+        },
+        {
+          "source": "client1",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source": "client1",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "client2",
+          "destination": "web1",
+          "protocol": "tcp",
+          "port": 80,
+          "action": "allow"
+        },
+        {
+          "source": "client2",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source": "client2",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "client3",
+          "destination": "web1",
+          "protocol": "tcp",
+          "port": 80,
+          "action": "allow"
+        },
+        {
+          "source": "client3",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source": "client3",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "client4",
+          "destination": "web1",
+          "protocol": "tcp",
+          "port": 80,
+          "action": "allow"
+        },
+        {
+          "source": "client4",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source": "client4",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "client5",
+          "destination": "web1",
+          "protocol": "tcp",
+          "port": 80,
+          "action": "allow"
+        },
+        {
+          "source": "client5",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source": "client5",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "client6",
+          "destination": "web1",
+          "protocol": "tcp",
+          "port": 80,
+          "action": "allow"
+        },
+        {
+          "source": "client6",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source": "client6",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "admin1",
+          "destination": "web1",
+          "protocol": "tcp",
+          "port": 80,
+          "action": "allow"
+        },
+        {
+          "source": "admin1",
+          "destination": "api1",
+          "protocol": "tcp",
+          "port": 8080,
+          "action": "allow"
+        },
+        {
+          "source": "admin1",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "admin1",
+          "destination": "echo1",
+          "protocol": "tcp",
+          "port": 9000,
+          "action": "allow"
+        },
+        {
+          "source": "admin1",
+          "destination": "monitor1",
+          "protocol": "tcp",
+          "port": 9090,
+          "action": "allow"
+        },
+        {
+          "source": "admin1",
+          "destination": "sensor1",
+          "protocol": "udp",
+          "port": 9999,
+          "action": "allow"
+        },
+        {
+          "source": "admin1",
+          "destination": "camera1",
+          "protocol": "tcp",
+          "port": 8081,
+          "action": "allow"
+        },
+        {
+          "source": "monitor1",
+          "destination": "sensor1",
+          "protocol": "udp",
+          "port": 9999,
+          "action": "allow"
+        },
+        {
+          "source": "monitor1",
+          "destination": "camera1",
+          "protocol": "tcp",
+          "port": 8081,
+          "action": "allow"
+        },
+        {
+          "source": "iot1",
+          "destination": "sensor1",
+          "protocol": "udp",
+          "port": 9999,
+          "action": "allow"
+        },
+        {
+          "source": "client1",
+          "destination": "echo1",
+          "protocol": "tcp",
+          "port": 9000,
+          "action": "allow"
+        },
+        {
+          "source": "iot1",
+          "destination": "files1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "deny"
+        },
+        {
+          "source": "camera1",
+          "destination": "monitor1",
+          "protocol": "tcp",
+          "port": 9090,
+          "action": "deny"
+        },
+        {
+          "source": "client1",
+          "destination": "monitor1",
+          "protocol": "tcp",
+          "port": 9090,
+          "action": "deny"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "first_index": 0,
+    "second_index": 1
+  }
+}

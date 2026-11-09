@@ -33,7 +33,15 @@ explicit host rules and declare the two test services in their own copies.
 The port-replacement fixture includes deny fallbacks for both test ports below
 its narrow allow. Broader original VLAN allows remain effective for other ports
 but cannot hide the expected loss of access when that allow is moved.
-Other families add scoped runtime settings. Original application service
+Every other family adds a single `protocol_services` section to its
+`fixture/network.json` describing the baseline daemon behavior (mDNS
+reflector, UPnP permissions, IGMP snooping or proxy, or NAT reflection), and
+the NAT fixtures declare the application service on both backends. The fault
+in `mutant/` is the matching permutation-engine rule applied to that fixture,
+selected by its metadata (for example, the added VLAN is the restricted VLAN).
+Each stage renders its daemon configuration, NAT rules, or OVS settings from
+its own bundle: `mutant/` for the fault stage and `fixture/` for baseline and
+restored. The templates do not branch on the recipe or stage. Original application service
 commands are not executed; dedicated nonce/identity listeners establish service
 health and backend identity. These listeners do not implement full printers,
 SSH servers, or other application protocols advertised by the discovery tests.
@@ -159,7 +167,7 @@ summary.json / preflight.json
 <small|medium|large>/<FAULT>/
   original/                    untouched base-config snapshot
   fixture/                     versioned baseline fixture
-  mutant/ native_mutation.json  existing-engine mutation, for the two native classes
+  mutant/ native_mutation.json  permutation-engine fault mutation of the fixture
   experiment.json              roles, config hashes, full experiment hash
   intent.json                  desired behavior, unchanged through all phases
   expected_fault.json          independently selected fault mechanism
@@ -189,10 +197,19 @@ and activation, not integrated scanner alert latency or time-to-detect.
 python3 -B -m unittest discover -s v3/tests -p 'test_*.py' -v
 ```
 
-The tests validate all 30 generated fixtures, native-engine reuse, input/output
+The tests validate all 30 generated fixtures, engine-generated faults, input/output
 protection, result accounting, DNS/packet parsing, real local TCP/UDP/SSDP/SOAP
 wire operations, agent reuse, and cancellation/resource cleanup. The local SOAP
 test peer is a test double; it does not establish real UPnP NAT behavior.
+
+`test_golden.py` rebuilds all 30 cases and compares what every stage would
+install (firewall rules, avahi/MiniUPnPd/igmpproxy files, NAT rules, OVS flood
+settings) with the retained `Reports/v3-scanner-standard-001` live run, made by
+the earlier recipe-flag templates. It normalizes per-trial values and one
+intended difference: the engine places the restricted UPnP allow line ahead of
+the client's, which does not change first-match results for disjoint subnets.
+It is skipped if that evidence directory is absent. It checks the rendered
+configuration, not daemon behavior; that still needs a run on the lab VM.
 
 See [VALIDATION.md](VALIDATION.md) for what has actually been exercised. Full
 Mininet forwarding and daemon fault/recovery trials require the privileged VM.

@@ -1,0 +1,970 @@
+{
+  "format_version": 3,
+  "kind": "fixed_protocol_fixture_tests",
+  "started_at": "2026-11-09T01:02:49.197431+00:00",
+  "completed_at": "2026-11-09T01:07:32.948044+00:00",
+  "status": "incomplete",
+  "cases": [
+    {
+      "config": "small",
+      "fault": "POLICY_PORT_REPLACE",
+      "family": "firewall",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/POLICY_PORT_REPLACE",
+      "experiment_hash": "7dcf64f56b9b27a81e262e8f282f000b2882912d85a2a63a0b8c521340393e27",
+      "status": "passed",
+      "started_at": "2026-11-09T01:02:52.693162+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 4
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/POLICY_PORT_REPLACE/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "pass": 2,
+              "violation": 2
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/POLICY_PORT_REPLACE/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 4
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/POLICY_PORT_REPLACE/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:03:11.225915+00:00"
+    },
+    {
+      "config": "small",
+      "fault": "POLICY_ORDER_SWAP",
+      "family": "firewall",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/POLICY_ORDER_SWAP",
+      "experiment_hash": "71c6f0f54621cc0b14ee9d6e118ba627799225b30e3e2508c9f15bc1811de87e",
+      "status": "passed",
+      "started_at": "2026-11-09T01:03:11.243547+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 4
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/POLICY_ORDER_SWAP/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "pass": 3,
+              "violation": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/POLICY_ORDER_SWAP/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 4
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/POLICY_ORDER_SWAP/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:03:25.519115+00:00"
+    },
+    {
+      "config": "small",
+      "fault": "MDNS_REFLECTOR_SCOPE_LEAK",
+      "family": "mdns",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/MDNS_REFLECTOR_SCOPE_LEAK",
+      "experiment_hash": "ffafea386515a2df7b3a81a4dfa938dcf7829e3c361cc659eb2720f64c6e4689",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: avahi-daemon",
+        "Installed Avahi /etc/avahi/services directory is required for private mounts"
+      ]
+    },
+    {
+      "config": "small",
+      "fault": "MDNS_SERVICE_FILTER_LEAK",
+      "family": "mdns",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/MDNS_SERVICE_FILTER_LEAK",
+      "experiment_hash": "b45cc69f82647b7c1f588b7b19b27393f7b76da8538e57831bb52c46f25a427a",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: avahi-daemon",
+        "Installed Avahi /etc/avahi/services directory is required for private mounts"
+      ]
+    },
+    {
+      "config": "small",
+      "fault": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "family": "upnp",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "experiment_hash": "007cb836415baad0f0a20ce12a24b3a9850a9c3b6764173b16afa08bdaae98d9",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: miniupnpd"
+      ]
+    },
+    {
+      "config": "small",
+      "fault": "UPNP_THIRD_PARTY_MAPPING",
+      "family": "upnp",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/UPNP_THIRD_PARTY_MAPPING",
+      "experiment_hash": "67821d5651bb58545aeb4420924b1e92aeebc0102feb4c9a3602d23e4ab5b02f",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: miniupnpd"
+      ]
+    },
+    {
+      "config": "small",
+      "fault": "IGMP_NONMEMBER_FLOOD",
+      "family": "multicast",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/IGMP_NONMEMBER_FLOOD",
+      "experiment_hash": "452b4f477e2d3eff2962fc65ab220fc7eaee4afeee13526f5a70d2bda216b6c3",
+      "status": "passed",
+      "started_at": "2026-11-09T01:03:25.602035+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/IGMP_NONMEMBER_FLOOD/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "violation": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/IGMP_NONMEMBER_FLOOD/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/IGMP_NONMEMBER_FLOOD/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:03:56.837232+00:00"
+    },
+    {
+      "config": "small",
+      "fault": "IGMP_INTERVLAN_FORWARD_LEAK",
+      "family": "multicast",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/IGMP_INTERVLAN_FORWARD_LEAK",
+      "experiment_hash": "573cd8613a54a7f3c120d8cdb9abf74d6b9dfd3b6b3f6a1c9281a229148d73ad",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: igmpproxy"
+      ]
+    },
+    {
+      "config": "small",
+      "fault": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+      "family": "nat",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS",
+      "experiment_hash": "b9f1d27d5c00c422f2cd7f4781683ffe79c98a6c60939f3731b0647878bce58e",
+      "status": "passed",
+      "started_at": "2026-11-09T01:03:56.877034+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 5
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "pass": 4,
+              "violation": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 5
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:04:17.329260+00:00"
+    },
+    {
+      "config": "small",
+      "fault": "HAIRPIN_WRONG_BACKEND",
+      "family": "nat",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/HAIRPIN_WRONG_BACKEND",
+      "experiment_hash": "635de36052a157dca37f50a59da91c9d8d5e68a4f6bc512e7ea528b45a12f141",
+      "status": "passed",
+      "started_at": "2026-11-09T01:04:17.349861+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 3
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/HAIRPIN_WRONG_BACKEND/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "pass": 2,
+              "violation": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/HAIRPIN_WRONG_BACKEND/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 3
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/small/HAIRPIN_WRONG_BACKEND/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:04:24.508985+00:00"
+    },
+    {
+      "config": "medium",
+      "fault": "POLICY_PORT_REPLACE",
+      "family": "firewall",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/POLICY_PORT_REPLACE",
+      "experiment_hash": "7a4a643dabc3b8e6b7ad0a803e16d62d1fa684de1d6ce407765d13ea57f6a89c",
+      "status": "passed",
+      "started_at": "2026-11-09T01:04:24.527333+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 4
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/POLICY_PORT_REPLACE/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "pass": 2,
+              "violation": 2
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/POLICY_PORT_REPLACE/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 4
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/POLICY_PORT_REPLACE/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:04:43.107457+00:00"
+    },
+    {
+      "config": "medium",
+      "fault": "POLICY_ORDER_SWAP",
+      "family": "firewall",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/POLICY_ORDER_SWAP",
+      "experiment_hash": "5e0b04da22f8bab1562d5aa17ae07266340175dcc9ba19be5bf3b329f3c8ec45",
+      "status": "passed",
+      "started_at": "2026-11-09T01:04:43.126025+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 4
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/POLICY_ORDER_SWAP/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "pass": 3,
+              "violation": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/POLICY_ORDER_SWAP/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 4
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/POLICY_ORDER_SWAP/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:04:57.768663+00:00"
+    },
+    {
+      "config": "medium",
+      "fault": "MDNS_REFLECTOR_SCOPE_LEAK",
+      "family": "mdns",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/MDNS_REFLECTOR_SCOPE_LEAK",
+      "experiment_hash": "f0ecf2a36363bc3b9b1d116e1fd98e03aa8908b8ef5bae05b20f6f817841d853",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: avahi-daemon",
+        "Installed Avahi /etc/avahi/services directory is required for private mounts"
+      ]
+    },
+    {
+      "config": "medium",
+      "fault": "MDNS_SERVICE_FILTER_LEAK",
+      "family": "mdns",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/MDNS_SERVICE_FILTER_LEAK",
+      "experiment_hash": "1bdcfbc95afcf3598cdb1ace5d7b6f478974aeb78e3edc4a5b4b25b7d45588bd",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: avahi-daemon",
+        "Installed Avahi /etc/avahi/services directory is required for private mounts"
+      ]
+    },
+    {
+      "config": "medium",
+      "fault": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "family": "upnp",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "experiment_hash": "e424cb704a81b4f6e459f8e854f0f2440cb5a34771fe7b72f0b54d71ddd3fc6e",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: miniupnpd"
+      ]
+    },
+    {
+      "config": "medium",
+      "fault": "UPNP_THIRD_PARTY_MAPPING",
+      "family": "upnp",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/UPNP_THIRD_PARTY_MAPPING",
+      "experiment_hash": "e27e0a6be951a5b336ebe77f3cfa3f472e25c4660ddbda95ea14412e74a4e493",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: miniupnpd"
+      ]
+    },
+    {
+      "config": "medium",
+      "fault": "IGMP_NONMEMBER_FLOOD",
+      "family": "multicast",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/IGMP_NONMEMBER_FLOOD",
+      "experiment_hash": "8c6bb8c4936b8e84ac9cfb9d8e414dd079082a629062d8835bd00f5144411577",
+      "status": "passed",
+      "started_at": "2026-11-09T01:04:57.856431+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/IGMP_NONMEMBER_FLOOD/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "violation": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/IGMP_NONMEMBER_FLOOD/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/IGMP_NONMEMBER_FLOOD/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:05:29.506955+00:00"
+    },
+    {
+      "config": "medium",
+      "fault": "IGMP_INTERVLAN_FORWARD_LEAK",
+      "family": "multicast",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/IGMP_INTERVLAN_FORWARD_LEAK",
+      "experiment_hash": "1f8d6cdcec44c71d5dca0eea8bfe0d01cca6b436f749f15cb016a90f1937beaa",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: igmpproxy"
+      ]
+    },
+    {
+      "config": "medium",
+      "fault": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+      "family": "nat",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS",
+      "experiment_hash": "fcf88f91178b3d97cf6b74fbac5a5acc994e107554b040a0a9d430371d37b800",
+      "status": "passed",
+      "started_at": "2026-11-09T01:05:29.542200+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 5
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "pass": 4,
+              "violation": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 5
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:05:49.959398+00:00"
+    },
+    {
+      "config": "medium",
+      "fault": "HAIRPIN_WRONG_BACKEND",
+      "family": "nat",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/HAIRPIN_WRONG_BACKEND",
+      "experiment_hash": "bcad45e0c426de0bc1d97045ecac7a64263703431e1ce84c078d9c08d895a587",
+      "status": "passed",
+      "started_at": "2026-11-09T01:05:49.979945+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 3
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/HAIRPIN_WRONG_BACKEND/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "pass": 2,
+              "violation": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/HAIRPIN_WRONG_BACKEND/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 3
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/HAIRPIN_WRONG_BACKEND/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:05:57.351361+00:00"
+    },
+    {
+      "config": "large",
+      "fault": "POLICY_PORT_REPLACE",
+      "family": "firewall",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/POLICY_PORT_REPLACE",
+      "experiment_hash": "02793cb058c5b3974e32e86ff1b053f92454dc031c6cf8d086f6845c93084f72",
+      "status": "passed",
+      "started_at": "2026-11-09T01:05:57.372061+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 4
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/POLICY_PORT_REPLACE/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "pass": 2,
+              "violation": 2
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/POLICY_PORT_REPLACE/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 4
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/POLICY_PORT_REPLACE/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:06:16.646578+00:00"
+    },
+    {
+      "config": "large",
+      "fault": "POLICY_ORDER_SWAP",
+      "family": "firewall",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/POLICY_ORDER_SWAP",
+      "experiment_hash": "0f7d32cd832b178dfb2441bf7bba61473e9fce80ebf3d328510faff1ad8c89aa",
+      "status": "passed",
+      "started_at": "2026-11-09T01:06:16.667179+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 4
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/POLICY_ORDER_SWAP/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "pass": 3,
+              "violation": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/POLICY_ORDER_SWAP/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 4
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/POLICY_ORDER_SWAP/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:06:32.003747+00:00"
+    },
+    {
+      "config": "large",
+      "fault": "MDNS_REFLECTOR_SCOPE_LEAK",
+      "family": "mdns",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/MDNS_REFLECTOR_SCOPE_LEAK",
+      "experiment_hash": "68e9801fb0006437d241905b156e18ff520a08c1e7c007a8082e90daf30ac60c",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: avahi-daemon",
+        "Installed Avahi /etc/avahi/services directory is required for private mounts"
+      ]
+    },
+    {
+      "config": "large",
+      "fault": "MDNS_SERVICE_FILTER_LEAK",
+      "family": "mdns",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/MDNS_SERVICE_FILTER_LEAK",
+      "experiment_hash": "baf61755b4659dfbe5984b6baf8e814fa70c12601ea9a40169b245657b16143a",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: avahi-daemon",
+        "Installed Avahi /etc/avahi/services directory is required for private mounts"
+      ]
+    },
+    {
+      "config": "large",
+      "fault": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "family": "upnp",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "experiment_hash": "0fb4cd001aed9a2f21f2d37879f6e0a32c5da0dc435e0d7f6e9ec86b8d42e268",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: miniupnpd"
+      ]
+    },
+    {
+      "config": "large",
+      "fault": "UPNP_THIRD_PARTY_MAPPING",
+      "family": "upnp",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/UPNP_THIRD_PARTY_MAPPING",
+      "experiment_hash": "80ba830081db03ea68eddfd671c225efb8c42562d8ce189d3ed1f163547d7576",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: miniupnpd"
+      ]
+    },
+    {
+      "config": "large",
+      "fault": "IGMP_NONMEMBER_FLOOD",
+      "family": "multicast",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/IGMP_NONMEMBER_FLOOD",
+      "experiment_hash": "c2b2a0b6cfc61c0552ee3abb04724bd6061079c98e48e6a65319a2241418b262",
+      "status": "passed",
+      "started_at": "2026-11-09T01:06:32.079706+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/IGMP_NONMEMBER_FLOOD/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "violation": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/IGMP_NONMEMBER_FLOOD/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/IGMP_NONMEMBER_FLOOD/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:07:03.946748+00:00"
+    },
+    {
+      "config": "large",
+      "fault": "IGMP_INTERVLAN_FORWARD_LEAK",
+      "family": "multicast",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/IGMP_INTERVLAN_FORWARD_LEAK",
+      "experiment_hash": "971b0e984d87a350dbf5be4b2bea6752a9916cb8569d0902f05203eaf7429c1d",
+      "status": "blocked",
+      "reasons": [
+        "Missing program: igmpproxy"
+      ]
+    },
+    {
+      "config": "large",
+      "fault": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+      "family": "nat",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS",
+      "experiment_hash": "720e97267729ebb4a86cc506a2424ffc6910b00188ed4905758e7bf8883b3641",
+      "status": "passed",
+      "started_at": "2026-11-09T01:07:03.980350+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 5
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "pass": 4,
+              "violation": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 5
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/HAIRPIN_SOURCE_SCOPE_BYPASS/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:07:24.888005+00:00"
+    },
+    {
+      "config": "large",
+      "fault": "HAIRPIN_WRONG_BACKEND",
+      "family": "nat",
+      "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/HAIRPIN_WRONG_BACKEND",
+      "experiment_hash": "7cc909799b7e2e031a0dd2bfe24cbed7a04a522e3efffde00fcc6f53b50537c4",
+      "status": "passed",
+      "started_at": "2026-11-09T01:07:24.905793+00:00",
+      "phases": [
+        {
+          "phase": "baseline",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 3
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/HAIRPIN_WRONG_BACKEND/baseline/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        },
+        {
+          "phase": "fault",
+          "passed": true,
+          "scanner": {
+            "exit_code": 1,
+            "counts": {
+              "pass": 2,
+              "violation": 1
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/HAIRPIN_WRONG_BACKEND/fault/scanner/results.json"
+          },
+          "scanner_expected_exit": 1,
+          "scanner_validated": true
+        },
+        {
+          "phase": "restored",
+          "passed": true,
+          "scanner": {
+            "exit_code": 0,
+            "counts": {
+              "pass": 3
+            },
+            "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/large/HAIRPIN_WRONG_BACKEND/restored/scanner/results.json"
+          },
+          "scanner_expected_exit": 0,
+          "scanner_validated": true
+        }
+      ],
+      "completed_at": "2026-11-09T01:07:32.932104+00:00"
+    }
+  ],
+  "scope": "Small, medium and large base topologies; faults are permutation-engine mutations; optional independent scanner; no super-large or verifier integration",
+  "scanner_enabled": true,
+  "settings": {
+    "min_free_mib": 2048,
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100.0,
+    "window_seconds": 3.0,
+    "settle_seconds": 1.0
+  },
+  "counts": {
+    "passed": 15,
+    "blocked": 15
+  }
+}

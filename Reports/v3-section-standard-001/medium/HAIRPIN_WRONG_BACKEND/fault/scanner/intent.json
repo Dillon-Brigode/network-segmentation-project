@@ -1,0 +1,105 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "client": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 3554
+      }
+    },
+    "peer": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 3552
+      }
+    },
+    "nonmember": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 3556
+      }
+    },
+    "server": {
+      "ip": "192.168.2.11",
+      "interface": "media1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 3560
+      }
+    },
+    "alternate": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 3558
+      }
+    },
+    "restricted": {
+      "ip": "192.168.4.10",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 3568
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "health-server-47080",
+      "kind": "tcp",
+      "source": "server",
+      "host": "192.168.2.11",
+      "port": 47080,
+      "expect": true,
+      "identity": "server",
+      "controls": [],
+      "classes": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "id": "health-alternate-47080",
+      "kind": "tcp",
+      "source": "alternate",
+      "host": "192.168.2.10",
+      "port": 47080,
+      "expect": true,
+      "identity": "alternate",
+      "controls": [],
+      "classes": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "id": "trusted-reflection",
+      "kind": "tcp",
+      "source": "client",
+      "host": "11.0.0.1",
+      "port": 48080,
+      "expect": true,
+      "identity": "server",
+      "controls": [
+        "health-server-47080",
+        "health-alternate-47080"
+      ],
+      "classes": [
+        "HAIRPIN_WRONG_BACKEND"
+      ],
+      "timeout": 2,
+      "duration": 3
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100.0,
+    "workers": 4,
+    "min_free_mib": 128
+  }
+}

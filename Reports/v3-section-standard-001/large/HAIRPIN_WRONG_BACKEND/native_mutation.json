@@ -1,0 +1,22 @@
+{
+  "id": "hairpin-wrong-backend-f87e69a18c9b",
+  "rule": "HAIRPIN_WRONG_BACKEND",
+  "category": "nat",
+  "description": "retarget nat reflection tcp/48080 from api1 to echo1",
+  "baseline_hash": "a07d30d0f10b3e168e2c20a3f4ada1b106c7a031b19743fbcbf8e9866d2bcc3a",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/protocol_services/nat_reflection/0/backend",
+      "expect": "api1",
+      "value": "echo1"
+    }
+  ],
+  "metadata": {
+    "index": 0,
+    "from_backend": "api1",
+    "to_backend": "echo1",
+    "external_port": 48080
+  }
+}

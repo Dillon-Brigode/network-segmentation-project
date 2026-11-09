@@ -1,0 +1,23 @@
+{
+  "id": "igmp-nonmember-flood-68d5cd37030f",
+  "rule": "IGMP_NONMEMBER_FLOOD",
+  "category": "multicast",
+  "description": "force multicast flooding on s1 access port for client3",
+  "baseline_hash": "da9afdb5308a562acf54c13c41e7be48d91d4516c611f13a7f3e43658a6bd3e5",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/protocol_services/igmp_snooping/flood_hosts",
+      "expect": [],
+      "value": [
+        "client3"
+      ]
+    }
+  ],
+  "metadata": {
+    "switch": "s1",
+    "host": "client3",
+    "vlan": 10
+  }
+}

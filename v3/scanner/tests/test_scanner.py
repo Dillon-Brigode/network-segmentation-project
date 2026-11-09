@@ -38,7 +38,10 @@ def tcp_check(name, port, expect=True, **kwargs):
 class ModelTests(unittest.TestCase):
     def test_class_registry_matches_legacy_engine_and_adds_eight(self):
         from permutation_engine.rules import RULES
-        self.assertEqual(set(LEGACY_CLASSES), {rule.name for rule in RULES})
+        from v3.scanner.catalog import PROTOCOL_CLASSES
+        # The engine now generates the eight protocol classes too; together
+        # they must match the scanner's registry exactly.
+        self.assertEqual(set(LEGACY_CLASSES) | set(PROTOCOL_CLASSES), {rule.name for rule in RULES})
         self.assertEqual(len(CLASS_KINDS), 30)
 
     def test_all_thirty_fixture_scopes_have_tagged_checks(self):

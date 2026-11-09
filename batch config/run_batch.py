@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "scanner_1.0"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from permutation_engine import ConfigBundle, PermutationEngine
+from permutation_engine.rules import RULES
 from planning_v2 import make_plan
 from verifier.compare import expected_action
 from verifier.experiment import run_experiment
@@ -103,6 +104,24 @@ def smoke_expectations(plan, mutated_policy):
     return expected
 
 
+# The v2 batch observes only cross-VLAN TCP reachability. Protocol-service rules
+# (mDNS, UPnP, multicast, NAT reflection) change daemons this runner never
+# starts, so their mutants would score as "no effect". They run under v3.
+TCP_BATCH_CATEGORIES = frozenset({"firewall", "layer2", "layer3"})
+
+
+def batch_rules(requested):
+    """Rule names the TCP batch may generate; protocol-service rules are refused."""
+    supported = [rule.name for rule in RULES if rule.category in TCP_BATCH_CATEGORIES]
+    if not requested:
+        return supported
+    unsupported = sorted(set(requested) - set(supported) & {rule.name for rule in RULES})
+    if unsupported:
+        raise ValueError("The v2 TCP batch does not observe protocol-service rules: "
+                         + ", ".join(unsupported) + "; run them with python3 -m v3")
+    return list(requested)
+
+
 def prepare(args):
     source, output = args.config_dir.resolve(), args.output.resolve()
     if source == output or source in output.parents or output in source.parents:
@@ -128,7 +147,7 @@ def prepare(args):
               "use --max-per-rule or --limit to expand explicitly", flush=True)
     if args.limit:
         per_rule = min(per_rule or args.limit, args.limit)
-    manifest = engine.generate(["DEFAULT_ACTION_FLIP"] if args.mode == "smoke" else args.rule, per_rule)
+    manifest = engine.generate(["DEFAULT_ACTION_FLIP"] if args.mode == "smoke" else batch_rules(args.rule), per_rule)
     if args.limit:
         manifest.mutations = manifest.mutations[:args.limit]
     if not manifest.mutations:

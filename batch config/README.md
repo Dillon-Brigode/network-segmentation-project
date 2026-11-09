@@ -186,8 +186,12 @@ sudo /usr/bin/python3 -B "batch config/run_batch.py" batch all \
   -o "$NETFISH_FOUR_BATCH"
 ```
 
-Omit `--rule` to include all applicable rule classes; keep `--max-per-rule 1` for
-an initial bounded run. These additional classes can yield inconclusive or
+Omit `--rule` to include all applicable firewall, layer-2 and layer-3 rule
+classes; keep `--max-per-rule 1` for an initial bounded run. The eight
+protocol-service rules (mDNS, UPnP, IGMP, NAT reflection) are never generated
+here, even if a configuration declares `protocol_services`, and naming one with
+`--rule` is an error: they change daemons this runner does not start, so use
+`python3 -m v3` for them. These additional classes can yield inconclusive or
 no-mismatch outcomes under the current TCP-only scope. `all` can also be used
 with `--dry-run` to prepare all four without starting networks.
 

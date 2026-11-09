@@ -1,0 +1,52 @@
+{
+  "config": "medium",
+  "fault": "HAIRPIN_WRONG_BACKEND",
+  "family": "nat",
+  "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/HAIRPIN_WRONG_BACKEND",
+  "experiment_hash": "bcad45e0c426de0bc1d97045ecac7a64263703431e1ce84c078d9c08d895a587",
+  "status": "passed",
+  "started_at": "2026-11-09T01:05:49.979945+00:00",
+  "phases": [
+    {
+      "phase": "baseline",
+      "passed": true,
+      "scanner": {
+        "exit_code": 0,
+        "counts": {
+          "pass": 3
+        },
+        "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/HAIRPIN_WRONG_BACKEND/baseline/scanner/results.json"
+      },
+      "scanner_expected_exit": 0,
+      "scanner_validated": true
+    },
+    {
+      "phase": "fault",
+      "passed": true,
+      "scanner": {
+        "exit_code": 1,
+        "counts": {
+          "pass": 2,
+          "violation": 1
+        },
+        "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/HAIRPIN_WRONG_BACKEND/fault/scanner/results.json"
+      },
+      "scanner_expected_exit": 1,
+      "scanner_validated": true
+    },
+    {
+      "phase": "restored",
+      "passed": true,
+      "scanner": {
+        "exit_code": 0,
+        "counts": {
+          "pass": 3
+        },
+        "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/HAIRPIN_WRONG_BACKEND/restored/scanner/results.json"
+      },
+      "scanner_expected_exit": 0,
+      "scanner_validated": true
+    }
+  ],
+  "completed_at": "2026-11-09T01:05:57.351361+00:00"
+}

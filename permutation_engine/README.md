@@ -121,6 +121,40 @@ A candidate mutation that produces a configuration rejected by these checks is n
 
 Validation means that the mutated JSON is compatible with the current builder and policy compiler. It does not prove that Mininet will start successfully on every host environment or that the mutation will change observed reachability.
 
+### Protocol services (optional)
+
+`network.json` may contain a top-level `protocol_services` object describing
+protocol behavior that links and firewall policy cannot express. It is absent
+from the repository configurations, so their baseline hashes are unchanged.
+Every subsection is optional. VLANs and hosts are referenced by ID and name;
+interfaces and subnets are derived from the topology.
+
+```json
+"protocol_services": {
+  "mdns_reflector": {"router": "router1", "vlans": [10, 20],
+                     "reflect_filters": ["_ipp._tcp.local"]},
+  "upnp": {"router": "router1", "secure_mode": true, "permissions": [
+    {"action": "allow", "vlan": 10, "external_ports": "48080-48081", "internal_ports": "47080"},
+    {"action": "deny", "vlan": null, "external_ports": "0-65535", "internal_ports": "0-65535"}]},
+  "igmp_snooping": {"switches": ["s1"], "flood_hosts": []},
+  "igmp_proxy": {"router": "router1", "upstream_vlan": 20,
+                 "downstream": [{"vlan": 10, "whitelist": ["239.252.3.1/32"]}]},
+  "nat_reflection": [{"router": "router1", "protocol": "tcp", "external_port": 48080,
+                      "backend": "nas1", "backend_port": 8000, "source_vlans": [10]}]
+}
+```
+
+Validation (`protocol_validator.py`) rejects unknown keys, and requires:
+
+- routers to be router nodes, and every VLAN to be routed by that router
+- `mdns_reflector.vlans` to bridge at least two VLANs; omitting
+  `reflect_filters` means every service type is reflected (an empty list is rejected)
+- UPnP permissions to be first-match `allow`/`deny` lines; `vlan: null` matches any client
+- `flood_hosts` to have exactly one access port on a snooping switch
+- IGMP proxy downstream VLANs to be unique, distinct from upstream, with
+  optional multicast-only whitelists
+- NAT backends to declare `backend_port` as a service and sit in a VLAN the router serves
+
 ## Mutation rules
 
 The current rules are listed below. A rule is only applied when the input configuration contains the objects required by that rule.
@@ -220,6 +254,46 @@ Swaps two rules only when they have the same host/VLAN scope, their protocol and
 `FIREWALL_DISABLE`
 
 Removes the fields that opt into inter-VLAN firewall enforcement. `vlan_policies` is also removed because the current compiler rejects VLAN policy rules when `inter_vlan_default_action` is absent.
+
+### Protocol services
+
+These rules are generated only when the matching `protocol_services` subsection
+is present. Candidate VLANs are the VLANs routed by the router named in that
+subsection. Each patch replaces a whole list or value with the original as `expect`.
+
+`MDNS_REFLECTOR_SCOPE_LEAK`
+
+Adds one more routed VLAN to the mDNS reflector's VLAN list.
+
+`MDNS_SERVICE_FILTER_LEAK`
+
+Removes `reflect_filters`, so every service type is reflected.
+
+`UPNP_UNTRUSTED_CLIENT_MAPPING`
+
+Copies an existing `allow` permission for a VLAN that no `allow` line covers. The copy is inserted ahead of both the template line and any line naming that VLAN, so first-match evaluation cannot shadow it. Nothing is generated when an `allow` already matches any client.
+
+`UPNP_THIRD_PARTY_MAPPING`
+
+Changes `secure_mode` from `true` to `false`.
+
+`IGMP_NONMEMBER_FLOOD`
+
+Adds a host on a snooping switch to `flood_hosts`. The configuration does not record group membership, so every host that is not already flooding is a candidate.
+
+`IGMP_INTERVLAN_FORWARD_LEAK`
+
+Adds a routed VLAN that is neither upstream nor downstream as a new IGMP proxy downstream. It reuses an existing whitelist so the leaked VLAN is offered the same groups.
+
+`HAIRPIN_SOURCE_SCOPE_BYPASS`
+
+Adds a routed VLAN to a NAT reflection's `source_vlans`.
+
+`HAIRPIN_WRONG_BACKEND`
+
+Retargets a NAT reflection to another host that declares the same protocol and port. Hosts in the original backend's VLAN come first.
+
+These rules change configuration only. Something must still turn the section into running daemon or firewall state. The v3 harness does this: `v3/fixtures.py` writes the section into each protocol fixture and picks the matching engine mutant, and `v3/templates.py` renders avahi, MiniUPnPd, igmpproxy, OVS and NAT state from whichever bundle a stage uses. The existing builder does not read `protocol_services`. The v2 batch runner generates only `firewall`, `layer2` and `layer3` rules, because it observes TCP reachability alone, and it rejects a `--rule` that names a protocol-service rule.
 
 ## Usage
 
@@ -391,13 +465,9 @@ python3 -B -m unittest discover -s examples/mutation-setup-test -p 'test_*.py' -
 
 ## Current scope
 
-The current engine mutates configuration that the existing builder and policy compiler already understand. It does not yet generate mutations for:
+The engine mutates configuration that the existing builder and policy compiler understand, and the optional `protocol_services` section for mDNS reflection, UPnP mapping permissions, IGMP snooping/proxy scope, and hairpin NAT. Rendering that section into runtime state is outside the engine. It does not generate mutations for:
 
-- mDNS reflection
-- UPnP-created pinholes
-- IGMP leakage
-- hairpin NAT
-- state changes made by a running network component
+- state changes made by a running network component, such as a UPnP mapping created at runtime
 - arbitrary physical cable swaps
 - compound mutations containing several independent faults
 

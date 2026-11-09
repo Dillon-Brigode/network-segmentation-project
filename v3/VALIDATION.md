@@ -25,7 +25,31 @@ Validated in this workspace:
 - All ten recipes prepare against each of the small, medium, and large base
   configurations: 30 distinct experiment specifications.
 - Original configuration bytes, node addressing, and topology are preserved.
-- The six native firewall fixtures use actual existing-engine mutations.
+- Every fixture's fault is a permutation-engine mutation (`mutant/`,
+  `native_mutation.json`). The 24 protocol fixtures carry a single
+  `protocol_services` section, and each stage renders its daemon
+  configuration from its own bundle.
+- `test_golden.py` matches every stage's rendered rules and daemon files
+  against the retained `Reports/v3-scanner-standard-001` run. The only
+  intended difference is the order of the two UPnP allow lines, which doesn't
+  change the result.
+- Partial live re-run of the section-driven rendering:
+  `Reports/v3-section-standard-001`, completed 2026-11-09 on a WSL Ubuntu 26.04
+  host with `--scan` and the reference run's probe settings.
+  - Status `incomplete`: 15 cases passed and 15 were blocked.
+  - Passed: `POLICY_PORT_REPLACE`, `POLICY_ORDER_SWAP`, `IGMP_NONMEMBER_FLOOD`,
+    `HAIRPIN_SOURCE_SCOPE_BYPASS` and `HAIRPIN_WRONG_BACKEND`, each on small,
+    medium and large. Every check in every stage passed, the scanner ran in each
+    stage, and every lab ended in the `stopped` lifecycle state.
+  - The command logs show the engine mutant driving each fault, and the restored
+    stage reinstating the fixture: the restricted subnet's extra DNAT rule, the
+    DNAT target switched to the alternate backend, and the nonmember port's
+    snooping flood set `false` → `true` → `false`.
+  - Blocked because the host lacked `avahi-daemon`, `miniupnpd` and
+    `igmpproxy`: both mDNS recipes, both UPnP recipes, and
+    `IGMP_INTERVLAN_FORWARD_LEAK`, on all three configurations. These 15 cases,
+    including the UPnP case with reordered allow lines, still need a live run
+    on the lab VM (Ubuntu 22.04, MiniUPnPd 2.2.3).
 - Local endpoint tests use real sockets for identity/nonce exchanges, connection
   refusal/timeouts/cancellation, mDNS response collection, SSDP request/response,
   multicast receive/sender behavior, and HTTP/SOAP parsing.

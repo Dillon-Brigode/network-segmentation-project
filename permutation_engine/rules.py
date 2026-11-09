@@ -773,6 +773,170 @@ def firewall_disable(model: SemanticModel) -> Iterable[MutationDraft]:
     )
 
 
+# Protocol-service rules -----------------------------------------------------
+#
+# These mutate the optional network.json ``protocol_services`` section (see
+# model.py / protocol_validator.py). Lists are replaced whole with the original
+# as ``expect`` so a stale baseline fails the patch precondition.
+
+def _router_vlans(model: SemanticModel, router: str | None) -> list[int]:
+    return sorted({ref.vlan for ref in model.router_vlans if ref.router_name == router})
+
+
+def mdns_reflector_scope_leak(model: SemanticModel) -> Iterable[MutationDraft]:
+    ref = model.mdns_reflector
+    if ref is None:
+        return
+    old = list(ref.vlans)
+    for vlan in _router_vlans(model, ref.router):
+        if vlan in ref.vlans:
+            continue
+        yield MutationDraft(
+            "MDNS_REFLECTOR_SCOPE_LEAK",
+            "mdns",
+            f"extend mdns reflection on {ref.router} to vlan {vlan}",
+            [_replace("network.json", f"{ref.path}/vlans", old, old + [vlan])],
+            {"router": ref.router, "added_vlan": vlan, "original_vlans": old},
+        )
+
+
+def mdns_service_filter_leak(model: SemanticModel) -> Iterable[MutationDraft]:
+    ref = model.mdns_reflector
+    if ref is None or ref.reflect_filters is None:
+        return
+    filters = list(ref.reflect_filters)
+    yield MutationDraft(
+        "MDNS_SERVICE_FILTER_LEAK",
+        "mdns",
+        f"remove the mdns reflector service-type allowlist on {ref.router}",
+        [_remove("network.json", f"{ref.path}/reflect_filters", filters)],
+        {"router": ref.router, "removed_filters": filters, "vlans": list(ref.vlans)},
+    )
+
+
+def upnp_untrusted_client_mapping(model: SemanticModel) -> Iterable[MutationDraft]:
+    ref = model.upnp
+    if ref is None:
+        return
+    original = model.bundle.network["protocol_services"]["upnp"]["permissions"]
+    # A VLAN is already trusted when some allow line covers it.
+    trusted = {p.vlan for p in ref.permissions if p.action == "allow"}
+    if None in trusted:
+        return
+    for template in ref.permissions:
+        if template.action != "allow":
+            continue
+        for vlan in _router_vlans(model, ref.router):
+            if vlan in trusted:
+                continue
+            # Insert ahead of the template and of any line that names this
+            # VLAN, so first-match evaluation cannot shadow the new allow.
+            position = min([template.index] + [p.index for p in ref.permissions if p.vlan == vlan])
+            line = dict(original[template.index], vlan=vlan)
+            new = original[:position] + [line] + original[position:]
+            yield MutationDraft(
+                "UPNP_UNTRUSTED_CLIENT_MAPPING",
+                "upnp",
+                f"allow upnp mappings from vlan {vlan} for external ports "
+                f"{template.external_ports} on {ref.router}",
+                [_replace("network.json", f"{ref.path}/permissions", original, new)],
+                {"router": ref.router, "added_vlan": vlan, "template_index": template.index,
+                 "inserted_index": position},
+            )
+
+
+def upnp_third_party_mapping(model: SemanticModel) -> Iterable[MutationDraft]:
+    ref = model.upnp
+    if ref is None or ref.secure_mode is not True:
+        return
+    yield MutationDraft(
+        "UPNP_THIRD_PARTY_MAPPING",
+        "upnp",
+        f"disable upnp secure mode on {ref.router} so clients can map other hosts",
+        [_replace("network.json", f"{ref.path}/secure_mode", True, False)],
+        {"router": ref.router},
+    )
+
+
+def igmp_nonmember_flood(model: SemanticModel) -> Iterable[MutationDraft]:
+    ref = model.igmp_snooping
+    if ref is None:
+        return
+    old = list(ref.flood_hosts)
+    for host in sorted(model.hosts):
+        port = model.access_port_for_host(host)
+        if host in ref.flood_hosts or port is None or port.switch_name not in ref.switches:
+            continue
+        yield MutationDraft(
+            "IGMP_NONMEMBER_FLOOD",
+            "multicast",
+            f"force multicast flooding on {port.switch_name} access port for {host}",
+            [_replace("network.json", f"{ref.path}/flood_hosts", old, old + [host])],
+            {"switch": port.switch_name, "host": host, "vlan": port.vlan},
+        )
+
+
+def igmp_intervlan_forward_leak(model: SemanticModel) -> Iterable[MutationDraft]:
+    ref = model.igmp_proxy
+    if ref is None:
+        return
+    original = model.bundle.network["protocol_services"]["igmp_proxy"]["downstream"]
+    # Reuse an existing whitelist so the leaked VLAN is offered the same groups.
+    whitelist = next((list(entry.whitelist) for entry in ref.downstream if entry.whitelist), None)
+    used = set(ref.downstream_vlans) | {ref.upstream_vlan}
+    for vlan in _router_vlans(model, ref.router):
+        if vlan in used:
+            continue
+        entry = {"vlan": vlan} if whitelist is None else {"vlan": vlan, "whitelist": whitelist}
+        yield MutationDraft(
+            "IGMP_INTERVLAN_FORWARD_LEAK",
+            "multicast",
+            f"make vlan {vlan} an igmp proxy downstream on {ref.router}",
+            [_replace("network.json", f"{ref.path}/downstream", original, original + [entry])],
+            {"router": ref.router, "added_vlan": vlan, "upstream_vlan": ref.upstream_vlan},
+        )
+
+
+def hairpin_source_scope_bypass(model: SemanticModel) -> Iterable[MutationDraft]:
+    for ref in model.nat_reflections:
+        old = list(ref.source_vlans)
+        router = ref.router
+        for vlan in _router_vlans(model, router):
+            if vlan in ref.source_vlans:
+                continue
+            yield MutationDraft(
+                "HAIRPIN_SOURCE_SCOPE_BYPASS",
+                "nat",
+                f"admit vlan {vlan} to nat reflection {ref.protocol}/{ref.external_port} on {router}",
+                [_replace("network.json", f"{ref.path}/source_vlans", old, old + [vlan])],
+                {"router": router, "index": ref.index, "added_vlan": vlan,
+                 "external_port": ref.external_port},
+            )
+
+
+def hairpin_wrong_backend(model: SemanticModel) -> Iterable[MutationDraft]:
+    for ref in model.nat_reflections:
+        if ref.backend is None or ref.protocol is None:
+            continue
+        backend_vlans = model.host_vlans.get(ref.backend, set())
+        candidates = [
+            host for host in model.hosts
+            if host != ref.backend
+            and ref.backend_port in model.services_by_host.get(host, {}).get(ref.protocol, set())
+        ]
+        # Same-VLAN alternates first: the most plausible misconfiguration.
+        candidates.sort(key=lambda host: (not (model.host_vlans.get(host, set()) & backend_vlans), host))
+        for host in candidates:
+            yield MutationDraft(
+                "HAIRPIN_WRONG_BACKEND",
+                "nat",
+                f"retarget nat reflection {ref.protocol}/{ref.external_port} from {ref.backend} to {host}",
+                [_replace("network.json", f"{ref.path}/backend", ref.backend, host)],
+                {"index": ref.index, "from_backend": ref.backend, "to_backend": host,
+                 "external_port": ref.external_port},
+            )
+
+
 RULES = (
     RuleDefinition(
         "ACCESS_VLAN_REASSIGN",
@@ -905,6 +1069,54 @@ RULES = (
         "firewall",
         "remove the opt-in fields that enable inter-vlan firewall enforcement",
         firewall_disable,
+    ),
+    RuleDefinition(
+        "MDNS_REFLECTOR_SCOPE_LEAK",
+        "mdns",
+        "extend mdns reflection to another vlan served by the reflector's router",
+        mdns_reflector_scope_leak,
+    ),
+    RuleDefinition(
+        "MDNS_SERVICE_FILTER_LEAK",
+        "mdns",
+        "remove the mdns reflector service-type allowlist",
+        mdns_service_filter_leak,
+    ),
+    RuleDefinition(
+        "UPNP_UNTRUSTED_CLIENT_MAPPING",
+        "upnp",
+        "allow upnp port mappings from a vlan that no allow line covers",
+        upnp_untrusted_client_mapping,
+    ),
+    RuleDefinition(
+        "UPNP_THIRD_PARTY_MAPPING",
+        "upnp",
+        "disable upnp secure mode so clients can map ports to other hosts",
+        upnp_third_party_mapping,
+    ),
+    RuleDefinition(
+        "IGMP_NONMEMBER_FLOOD",
+        "multicast",
+        "force multicast flooding on a host access port of a snooping switch",
+        igmp_nonmember_flood,
+    ),
+    RuleDefinition(
+        "IGMP_INTERVLAN_FORWARD_LEAK",
+        "multicast",
+        "add a routed vlan as an igmp proxy downstream",
+        igmp_intervlan_forward_leak,
+    ),
+    RuleDefinition(
+        "HAIRPIN_SOURCE_SCOPE_BYPASS",
+        "nat",
+        "admit another routed vlan to a nat reflection source scope",
+        hairpin_source_scope_bypass,
+    ),
+    RuleDefinition(
+        "HAIRPIN_WRONG_BACKEND",
+        "nat",
+        "retarget a nat reflection to another host offering the same service",
+        hairpin_wrong_backend,
     ),
 )
 

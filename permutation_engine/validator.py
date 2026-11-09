@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Callable
 
 from .model import ConfigBundle
+from .protocol_validator import validate_protocol_services
 
 
 class ConfigValidationError(ValueError):
@@ -186,6 +187,10 @@ def validate_bundle(bundle: ConfigBundle) -> None:
                         errors.append(
                             f"link {link_index}: vlan interface name is longer than 15 characters"
                         )
+
+    if not errors:
+        # Cross-references need structurally sound nodes and links first.
+        validate_protocol_services(bundle, errors)
 
     if errors:
         raise ConfigValidationError(errors)

@@ -1,0 +1,281 @@
+{
+  "schema": "netfish.scanner-results/v3",
+  "scanner_version": "3.0.0",
+  "implementation_hash": "c0af1356b0f04f1a5a06f4f0ae753f2360d94e7624a4829c52730d8d1b7cac34",
+  "intent_hash": "f1bab2da385875c47b4ad30b77708e0254933d1be188e170685d23c2bbc2212b",
+  "started_at": "2026-11-09T01:07:30.974268+00:00",
+  "updated_at": "2026-11-09T01:07:31.630515+00:00",
+  "status": "completed",
+  "counts": {
+    "pass": 3
+  },
+  "planned_checks": 3,
+  "completed_checks": 3,
+  "observations": [
+    {
+      "id": "health-server-47080",
+      "kind": "tcp",
+      "classes": [],
+      "expected": true,
+      "started_at": "2026-11-09T01:07:30.980540+00:00",
+      "started_monotonic": 481.103781021,
+      "status": "pass",
+      "reason": "Observation agrees with declared intent within the observation window",
+      "completed_at": "2026-11-09T01:07:31.193192+00:00",
+      "completed_monotonic": 481.31643702,
+      "evidence_file": "checks/health-server-47080.json",
+      "cleanup_pending": false
+    },
+    {
+      "id": "health-alternate-47080",
+      "kind": "tcp",
+      "classes": [],
+      "expected": true,
+      "started_at": "2026-11-09T01:07:30.989811+00:00",
+      "started_monotonic": 481.113056421,
+      "status": "pass",
+      "reason": "Observation agrees with declared intent within the observation window",
+      "completed_at": "2026-11-09T01:07:31.390250+00:00",
+      "completed_monotonic": 481.51349492,
+      "evidence_file": "checks/health-alternate-47080.json",
+      "cleanup_pending": false
+    },
+    {
+      "id": "trusted-reflection",
+      "kind": "tcp",
+      "classes": [
+        "HAIRPIN_WRONG_BACKEND"
+      ],
+      "expected": true,
+      "started_at": "2026-11-09T01:07:31.397301+00:00",
+      "started_monotonic": 481.52054332,
+      "status": "pass",
+      "reason": "Observation agrees with declared intent within the observation window",
+      "completed_at": "2026-11-09T01:07:31.601346+00:00",
+      "completed_monotonic": 481.72459102,
+      "evidence_file": "checks/trusted-reflection.json",
+      "cleanup_pending": false
+    }
+  ],
+  "class_coverage": {
+    "ACCESS_VLAN_REASSIGN": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "TRUNK_VLAN_REMOVE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "TRUNK_VLAN_ADD": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "TRUNK_VLAN_REPLACE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "TRUNK_TO_ACCESS": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "HOST_GATEWAY_WRONG": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "HOST_PREFIX_CHANGE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "ROUTER_GATEWAY_CHANGE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "ROUTER_PREFIX_CHANGE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_ACTION_FLIP": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "DEFAULT_ACTION_FLIP": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_DELETE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_DIRECTION_REVERSE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_HOST_ENDPOINT_REPLACE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_VLAN_ENDPOINT_REPLACE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_PROTOCOL_SWAP": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_PORT_REPLACE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_PORT_RESTRICTION_REMOVE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_PORT_LIST_REMOVE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_PORT_LIST_ADD": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "POLICY_ORDER_SWAP": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "FIREWALL_DISABLE": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "MDNS_REFLECTOR_SCOPE_LEAK": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "MDNS_SERVICE_FILTER_LEAK": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "UPNP_UNTRUSTED_CLIENT_MAPPING": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "UPNP_THIRD_PARTY_MAPPING": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "IGMP_NONMEMBER_FLOOD": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "IGMP_INTERVLAN_FORWARD_LEAK": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "HAIRPIN_SOURCE_SCOPE_BYPASS": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "HAIRPIN_WRONG_BACKEND": {
+      "configured_checks": [
+        "trusted-reflection"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "pass": 1
+      },
+      "status": "observed"
+    }
+  },
+  "resources": {
+    "active_probes": 0,
+    "peak_active_probes": 1,
+    "started_probes": 3,
+    "completed_probes": 3,
+    "cancelled_probes": 0,
+    "outcomes": {
+      "connected": 3
+    },
+    "resource_errors": 0,
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100.0
+  },
+  "endpoint_helpers": {
+    "server": {
+      "ready": true,
+      "version": "3.0.0",
+      "python": "3.14.4",
+      "implementation_hash": "c0af1356b0f04f1a5a06f4f0ae753f2360d94e7624a4829c52730d8d1b7cac34"
+    },
+    "alternate": {
+      "ready": true,
+      "version": "3.0.0",
+      "python": "3.14.4",
+      "implementation_hash": "c0af1356b0f04f1a5a06f4f0ae753f2360d94e7624a4829c52730d8d1b7cac34"
+    },
+    "client": {
+      "ready": true,
+      "version": "3.0.0",
+      "python": "3.14.4",
+      "implementation_hash": "c0af1356b0f04f1a5a06f4f0ae753f2360d94e7624a4829c52730d8d1b7cac34"
+    }
+  },
+  "cleanup_errors": [],
+  "interpretation": "Class tags describe configured behavioral coverage, not diagnosed causes or measured detection rates."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "hairpin-source-scope-bypass-1ef6cc1e953b",
+  "rule": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+  "category": "nat",
+  "description": "admit vlan 40 to nat reflection tcp/48080 on router1",
+  "baseline_hash": "a07d30d0f10b3e168e2c20a3f4ada1b106c7a031b19743fbcbf8e9866d2bcc3a",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/protocol_services/nat_reflection/0/source_vlans",
+      "expect": [
+        10
+      ],
+      "value": [
+        10,
+        40
+      ]
+    }
+  ],
+  "metadata": {
+    "router": "router1",
+    "index": 0,
+    "added_vlan": 40,
+    "external_port": 48080
+  }
+}

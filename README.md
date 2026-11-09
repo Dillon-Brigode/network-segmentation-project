@@ -99,6 +99,11 @@ The repository now includes a configuration permutation engine in
 [`permutation_engine/`](permutation_engine/README.md). It discovers topology,
 VLAN, addressing, service, and firewall objects from any valid configuration and
 generates validated mutation patches without modifying the baseline files.
+It has 30 rule classes: 22 topology, addressing and firewall rules, and 8
+protocol-service rules (mDNS, UPnP, IGMP and NAT reflection) that act on an
+optional `protocol_services` section of `network.json`. The repository configs
+have no such section; the [v3 fixtures](v3/README.md) add one, and every v3
+fault is an engine mutation rendered into real daemon configuration.
 
 Generate a manifest from the repository root with:
 

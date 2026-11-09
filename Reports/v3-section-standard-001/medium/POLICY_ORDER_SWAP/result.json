@@ -1,0 +1,52 @@
+{
+  "config": "medium",
+  "fault": "POLICY_ORDER_SWAP",
+  "family": "firewall",
+  "directory": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/POLICY_ORDER_SWAP",
+  "experiment_hash": "5e0b04da22f8bab1562d5aa17ae07266340175dcc9ba19be5bf3b329f3c8ec45",
+  "status": "passed",
+  "started_at": "2026-11-09T01:04:43.126025+00:00",
+  "phases": [
+    {
+      "phase": "baseline",
+      "passed": true,
+      "scanner": {
+        "exit_code": 0,
+        "counts": {
+          "pass": 4
+        },
+        "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/POLICY_ORDER_SWAP/baseline/scanner/results.json"
+      },
+      "scanner_expected_exit": 0,
+      "scanner_validated": true
+    },
+    {
+      "phase": "fault",
+      "passed": true,
+      "scanner": {
+        "exit_code": 1,
+        "counts": {
+          "pass": 3,
+          "violation": 1
+        },
+        "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/POLICY_ORDER_SWAP/fault/scanner/results.json"
+      },
+      "scanner_expected_exit": 1,
+      "scanner_validated": true
+    },
+    {
+      "phase": "restored",
+      "passed": true,
+      "scanner": {
+        "exit_code": 0,
+        "counts": {
+          "pass": 4
+        },
+        "results": "/mnt/c/Users/Me/Desktop/network-segmentation-project/Reports/v3-section-standard-001/medium/POLICY_ORDER_SWAP/restored/scanner/results.json"
+      },
+      "scanner_expected_exit": 0,
+      "scanner_validated": true
+    }
+  ],
+  "completed_at": "2026-11-09T01:04:57.768663+00:00"
+}

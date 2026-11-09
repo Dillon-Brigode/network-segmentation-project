@@ -6,11 +6,13 @@ import sys
 import time
 
 from permutation_engine import ConfigBundle
+from permutation_engine.model import PROTOCOL_SERVICES_KEY
 from .catalog import (ADMIN_PORT, APP_PORT, CONTROL_PORT, EXTERNAL_PORT, MCAST_GROUP,
                       MCAST_PORT, WAN_CLIENT, WAN_ROUTER)
 from .fixtures import write_json
 from .runtime import SetupError, stop_process
-from .templates import avahi_config, avahi_service, igmpproxy_config, miniupnp_config
+from .templates import (avahi_config, avahi_service, igmpproxy_config, mdns_reflector_settings,
+                        miniupnp_config, nat_reflection_rules, section, snooping_flood_settings)
 
 
 class Scenario:
@@ -102,14 +104,13 @@ class Scenario:
             stop_process(process)
         self.phase_processes.clear()
 
-    def start_avahi(self, role, folder, interfaces, reflector=False, filtered=False):
+    def start_avahi(self, role, folder, interfaces, reflector=False, filters=None):
         name = self.runtime.router if role == "router" else self.roles[role]["name"]
         services, run = folder / f"{role}-services", folder / f"{role}-run"
         services.mkdir(parents=True)
         (run / "avahi-daemon").mkdir(parents=True)
         config = folder / f"{role}-avahi.conf"
-        config.write_text(avahi_config(f"{self.nonce}-{role}", interfaces, reflector,
-                                      ["_ipp._tcp.local"] if filtered else None))
+        config.write_text(avahi_config(f"{self.nonce}-{role}", interfaces, reflector, filters))
         if role == "server":
             for label, service_type, port in (("public", "_ipp._tcp", APP_PORT), ("private", "_ssh._tcp", ADMIN_PORT)):
                 (services / f"{label}.service").write_text(avahi_service(f"{self.nonce}-{label}", service_type, port, self.nonce))
@@ -120,38 +121,34 @@ class Scenario:
         self.phase_processes.append(process)
         return process
 
+    def bundle(self, stage):
+        """The configuration for a stage: the engine mutant during the fault, else the fixture."""
+        return ConfigBundle.load(self.folder / ("mutant" if stage == "fault" else "fixture"))
+
     def configure(self, stage):
         self.stop_phase_services()
-        fault, family = stage == "fault", self.recipe["family"]
+        family = self.recipe["family"]
         folder = self.folder / stage
         folder.mkdir(exist_ok=True)
+        bundle = self.bundle(stage)
+        services = bundle.network.get(PROTOCOL_SERVICES_KEY) or {}
         if family == "firewall":
-            bundle = ConfigBundle.load(self.folder / ("mutant" if fault else "fixture"))
             _, commands = self.runtime.dependencies.compile_policy(bundle.network, bundle.links, bundle.policy)
             self.iptables("-F", "NETFISH_VLAN")
             for command in commands:
                 if command[2:4] == ["-A", "NETFISH_VLAN"]:
                     self.runtime.command(self.runtime.router, command)
         elif family == "mdns":
-            interfaces = [self.roles[key]["router_interface"] for key in ("client", "server")]
-            filtered = self.recipe["id"] == "MDNS_SERVICE_FILTER_LEAK" and not fault
-            if self.recipe["id"] == "MDNS_REFLECTOR_SCOPE_LEAK" and fault:
-                interfaces.append(self.roles["restricted"]["router_interface"])
+            interfaces, filters = mdns_reflector_settings(bundle)
             self.start_avahi("server", folder, [self.roles["server"]["interface"]])
-            self.start_avahi("router", folder, interfaces, reflector=True, filtered=filtered)
+            self.start_avahi("router", folder, interfaces, reflector=True, filters=filters)
         elif family == "nat":
             self.iptables("-F", "NFV3_F")
             self.iptables("-A", "NFV3_F", "-m", "conntrack", "--ctstate", "DNAT", "-j", "ACCEPT")
             self.iptables("-A", "NFV3_F", "-j", "DROP")
             self.iptables("-t", "nat", "-F", "NFV3_N")
-            destination = "alternate" if fault and self.recipe["id"] == "HAIRPIN_WRONG_BACKEND" else "server"
-            sources = [self.roles["client"]["subnet"]]
-            if fault and self.recipe["id"] == "HAIRPIN_SOURCE_SCOPE_BYPASS":
-                sources.append(self.roles["restricted"]["subnet"])
-            for subnet in sources:
-                self.iptables("-t", "nat", "-A", "NFV3_N", "-s", subnet, "-p", "tcp",
-                              "--dport", str(EXTERNAL_PORT), "-j", "DNAT",
-                              "--to-destination", f"{self.roles[destination]['ip']}:{APP_PORT}")
+            for rule in nat_reflection_rules(bundle):
+                self.iptables("-t", "nat", "-A", "NFV3_N", *rule)
         elif family == "upnp":
             for table, chain in (("filter", "NFV3_UPNP_F"), ("nat", "NFV3_UPNP_N"), ("nat", "NFV3_UPNP_P")):
                 self.iptables("-t", table, "-F", chain)
@@ -159,27 +156,30 @@ class Scenario:
             self.iptables("-A", "NFV3_F", "-i", "v3-wan0", "-j", "NFV3_UPNP_F")
             self.iptables("-A", "NFV3_F", "-j", "DROP")
             config = folder / "miniupnpd.conf"
-            config.write_text(miniupnp_config(self.roles, self.recipe["id"], fault, folder / "leases"))
+            listening = [role["gateway"] for role in self.roles.values()]
+            config.write_text(miniupnp_config(bundle, listening, folder / "leases"))
             self.phase_processes.append(self.runtime.start(self.runtime.router,
                 ["miniupnpd", "-4", "-d", "-f", config, "-P", folder / "miniupnpd.pid"], f"{stage}-miniupnpd"))
-        elif self.recipe["id"] == "IGMP_NONMEMBER_FLOOD":
-            role = self.roles["nonmember"]
-            self.runtime.command(role["switch"], ["ovs-vsctl", "set", "Port", role["switch_port"],
-                f"other_config:mcast-snooping-flood={'true' if fault else 'false'}"])
-        elif self.recipe["id"] == "IGMP_INTERVLAN_FORWARD_LEAK":
+        elif "igmp_snooping" in services:
+            # Reset every host either stage floods, so restoring the fixture
+            # also clears a flood the mutant enabled.
+            hosts = sorted({host for name in ("fixture", "mutant") for host in
+                            section(ConfigBundle.load(self.folder / name), "igmp_snooping")["flood_hosts"]})
+            for switch, port, flood in snooping_flood_settings(bundle, hosts):
+                self.runtime.command(switch, ["ovs-vsctl", "set", "Port", port,
+                    f"other_config:mcast-snooping-flood={'true' if flood else 'false'}"])
+        elif "igmp_proxy" in services:
             for role in ("client", "restricted"):
                 self.agent(role).call({"op": "multicast_stop", "key": "receiver"})
             config = folder / "igmpproxy.conf"
-            text = igmpproxy_config(self.roles, fault)
-            model = self.spec["router_interfaces"]
-            used = {self.roles[key]["router_interface"] for key in ("client", "server", "restricted")}
-            text += "".join(f"phyint {interface} disabled\n" for interface in model if interface not in used)
-            config.write_text(text)
+            config.write_text(igmpproxy_config(bundle))
             self.phase_processes.append(self.runtime.start(self.runtime.router,
                 ["igmpproxy", "-d", "-v", config], f"{stage}-igmpproxy"))
             self.runtime.wait(.2)
             for role in ("client", "restricted"):
                 self.agent(role).call(self.stream_job("receiver", role, "receiver"))
+        else:
+            raise SetupError(f"{self.recipe['id']} fixture has no renderable protocol_services section")
         self.runtime.wait(max(self.settle, 2 if family == "mdns" else .1))
         for process in self.phase_processes:
             if process.poll() is not None:

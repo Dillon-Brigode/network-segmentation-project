@@ -1,0 +1,27 @@
+{
+  "id": "mdns-service-filter-leak-a3c9254d1089",
+  "rule": "MDNS_SERVICE_FILTER_LEAK",
+  "category": "mdns",
+  "description": "remove the mdns reflector service-type allowlist on router1",
+  "baseline_hash": "84cbca7f642bc33c925704fccaa66770301a42d8a8b7ce5f161a2406e6ca7662",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "remove",
+      "path": "/protocol_services/mdns_reflector/reflect_filters",
+      "expect": [
+        "_ipp._tcp.local"
+      ]
+    }
+  ],
+  "metadata": {
+    "router": "router1",
+    "removed_filters": [
+      "_ipp._tcp.local"
+    ],
+    "vlans": [
+      10,
+      20
+    ]
+  }
+}

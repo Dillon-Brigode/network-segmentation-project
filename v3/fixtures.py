@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 
 from permutation_engine import ConfigBundle, PermutationEngine, SemanticModel, validate_bundle
-from .catalog import (ADMIN_PORT, APP_PORT, BASE_CONFIGS, EXTERNAL_PORT, MCAST_GROUP,
+from permutation_engine.model import PROTOCOL_SERVICES_KEY
+from .catalog import (ADMIN_PORT, APP_PORT, BASE_CONFIGS, CONTROL_PORT, EXTERNAL_PORT, MCAST_GROUP,
                       MCAST_PORT, WAN_CLIENT, WAN_ROUTER)
 from .compat import ROOT
 
@@ -78,6 +79,54 @@ def protocol_intent(recipe, roles):
             "permitted_source_subnets": [roles["client"]["subnet"]], "direct_restricted_access_allowed": False}
 
 
+def protocol_services(recipe, roles, router):
+    """The engine-visible ``protocol_services`` section for one protocol fixture.
+
+    Only the section for the recipe's family is emitted, so the engine rule for
+    the recipe is the sole source of the fault. Each section describes the
+    baseline (non-fault) daemon behavior the scenario renders.
+    """
+    client, server, restricted = roles["client"], roles["server"], roles["restricted"]
+    if recipe.family == "mdns":
+        reflector = {"router": router, "vlans": [client["vlan"], server["vlan"]]}
+        if recipe.id == "MDNS_SERVICE_FILTER_LEAK":
+            reflector["reflect_filters"] = ["_ipp._tcp.local"]
+        return {"mdns_reflector": reflector}
+    if recipe.family == "upnp":
+        return {"upnp": {"router": router, "secure_mode": True, "permissions": [
+            {"action": "allow", "vlan": client["vlan"], "external_ports": f"{EXTERNAL_PORT}-{CONTROL_PORT}",
+             "internal_ports": str(APP_PORT)},
+            {"action": "deny", "vlan": None, "external_ports": "0-65535", "internal_ports": "0-65535"}]}}
+    if recipe.id == "IGMP_NONMEMBER_FLOOD":
+        return {"igmp_snooping": {"switches": [roles["nonmember"]["switch"]], "flood_hosts": []}}
+    if recipe.id == "IGMP_INTERVLAN_FORWARD_LEAK":
+        return {"igmp_proxy": {"router": router, "upstream_vlan": server["vlan"],
+                               "downstream": [{"vlan": client["vlan"], "whitelist": [f"{MCAST_GROUP}/32"]}]}}
+    if recipe.family == "nat":
+        return {"nat_reflection": [{"router": router, "protocol": "tcp", "external_port": EXTERNAL_PORT,
+                                    "backend": server["name"], "backend_port": APP_PORT,
+                                    "source_vlans": [client["vlan"]]}]}
+    return None
+
+
+# Which engine candidate is the recipe's fault. Firewall selectors match the
+# fixture policies; protocol selectors match the rule metadata against roles.
+SELECTORS = {
+    "POLICY_PORT_REPLACE": lambda item, roles: any(op.get("path") == "/policies/0/port" and
+                                                   op.get("value") == ADMIN_PORT for op in item.operations),
+    "POLICY_ORDER_SWAP": lambda item, roles: item.metadata.get("first_index") == 0 and
+                                             item.metadata.get("second_index") == 1,
+    "MDNS_REFLECTOR_SCOPE_LEAK": lambda item, roles: item.metadata.get("added_vlan") == roles["restricted"]["vlan"],
+    "MDNS_SERVICE_FILTER_LEAK": lambda item, roles: True,
+    "UPNP_UNTRUSTED_CLIENT_MAPPING": lambda item, roles: item.metadata.get("added_vlan") == roles["restricted"]["vlan"],
+    "UPNP_THIRD_PARTY_MAPPING": lambda item, roles: True,
+    "IGMP_NONMEMBER_FLOOD": lambda item, roles: item.metadata.get("host") == roles["nonmember"]["name"],
+    "IGMP_INTERVLAN_FORWARD_LEAK": lambda item, roles: item.metadata.get("added_vlan") == roles["restricted"]["vlan"],
+    "HAIRPIN_SOURCE_SCOPE_BYPASS": lambda item, roles: item.metadata.get("added_vlan") == roles["restricted"]["vlan"],
+    "HAIRPIN_WRONG_BACKEND": lambda item, roles: item.metadata.get("to_backend") == roles["alternate"]["name"],
+}
+
+
 def make_fixture(config, recipe):
     if config not in BASE_CONFIGS:
         raise ValueError("Only the three core configs are supported")
@@ -89,9 +138,9 @@ def make_fixture(config, recipe):
     if any(service.get("port") in reserved for node in baseline.network["nodes"]
            for service in node.get("services", [])):
         raise ValueError("Base configuration already uses a reserved fixture port")
-    if recipe.native:
-        server = next(node for node in baseline.network["nodes"] if node["name"] == roles["server"]["name"])
-        server.setdefault("services", []).extend([
+    nodes = {node["name"]: node for node in baseline.network["nodes"]}
+    if recipe.family == "firewall":
+        nodes[roles["server"]["name"]].setdefault("services", []).extend([
             {"name": "v3-application", "protocol": "tcp", "port": APP_PORT},
             {"name": "v3-administration", "protocol": "tcp", "port": ADMIN_PORT},
         ])
@@ -104,19 +153,28 @@ def make_fixture(config, recipe):
                  if recipe.id == "POLICY_PORT_REPLACE" else
                  [dict(common, port=ADMIN_PORT, action="deny"), dict(common, action="allow")])
         baseline.policy["policies"] = rules + baseline.policy.get("policies", [])
+    else:
+        if recipe.family == "nat":
+            # Both backends offer the application so a reflection may legally
+            # target either one; HAIRPIN_WRONG_BACKEND swaps between them.
+            for role in ("server", "alternate"):
+                nodes[roles[role]["name"]].setdefault("services", []).append(
+                    {"name": "v3-application", "protocol": "tcp", "port": APP_PORT})
+        router = next(ref.router_name for ref in SemanticModel.build(baseline).router_vlans
+                      if ref.vlan == roles["client"]["vlan"])
+        baseline.network[PROTOCOL_SERVICES_KEY] = protocol_services(recipe, roles, router)
     validate_bundle(baseline)
     native_mutation, mutant = None, None
     if recipe.native:
         engine = PermutationEngine(baseline)
-        candidates = engine.generate([recipe.id]).mutations
-        if recipe.id == "POLICY_PORT_REPLACE":
-            candidates = [item for item in candidates if any(op.get("path") == "/policies/0/port" and
-                          op.get("value") == ADMIN_PORT for op in item.operations)]
-        else:
-            candidates = [item for item in candidates if item.metadata.get("first_index") == 0 and
-                          item.metadata.get("second_index") == 1]
+        result = engine.generate([recipe.id])
+        if recipe.family != "firewall" and result.rejected_candidates:
+            raise ValueError(f"Engine rejected {result.rejected_candidates} {recipe.id} fixture mutations")
+        candidates = [item for item in result.mutations if SELECTORS[recipe.id](item, roles)]
         if not candidates:
-            raise ValueError(f"Existing engine produced no matching {recipe.id} fixture mutation")
+            raise ValueError(f"Engine produced no matching {recipe.id} fixture mutation")
+        if recipe.family != "firewall" and len(candidates) != 1:
+            raise ValueError(f"Engine produced {len(candidates)} ambiguous {recipe.id} fixture mutations")
         native_mutation = candidates[0].to_dict()
         mutant = engine.apply(candidates[0])
     specification = {"format_version": 3, "kind": "protocol_fixture", "config": config,
@@ -133,7 +191,7 @@ def make_fixture(config, recipe):
                      "router_interfaces": sorted({f"{ref.interface}.{ref.vlan}" for ref in
                                                    SemanticModel.build(baseline).router_vlans}),
                      "phases": ["baseline", "fault", "restored"],
-                     "purpose": "Fixed runtime assertions; no scanner/verifier or general mutation-engine integration"}
+                     "purpose": "Fixed runtime assertions; every fault is a permutation-engine mutation of the fixture"}
     specification["implementation_hash"] = digest({path.name: path.read_text() for path in Path(__file__).parent.glob("*.py")})
     specification["experiment_hash"] = digest(specification)
     return original, baseline, mutant, native_mutation, specification

@@ -1,0 +1,89 @@
+{
+  "id": "policy-order-swap-1bd81a32ddf0",
+  "rule": "POLICY_ORDER_SWAP",
+  "category": "firewall",
+  "description": "swap overlapping policies[0] and policies[1]",
+  "baseline_hash": "1a1af5c5db18f030a1da472f37262ee7d18e116cacd37d4770954c8dacc8a26f",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies",
+      "expect": [
+        {
+          "source": "desktop1",
+          "destination": "nas1",
+          "protocol": "tcp",
+          "port": 47443,
+          "action": "deny"
+        },
+        {
+          "source": "desktop1",
+          "destination": "nas1",
+          "protocol": "tcp",
+          "action": "allow"
+        },
+        {
+          "source": "laptop1",
+          "destination": "camera1",
+          "protocol": "icmp",
+          "action": "allow"
+        },
+        {
+          "source": "camera1",
+          "destination": "nas1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "guest1",
+          "destination": "printer1",
+          "protocol": "tcp",
+          "port": 9100,
+          "action": "deny"
+        }
+      ],
+      "value": [
+        {
+          "source": "desktop1",
+          "destination": "nas1",
+          "protocol": "tcp",
+          "action": "allow"
+        },
+        {
+          "source": "desktop1",
+          "destination": "nas1",
+          "protocol": "tcp",
+          "port": 47443,
+          "action": "deny"
+        },
+        {
+          "source": "laptop1",
+          "destination": "camera1",
+          "protocol": "icmp",
+          "action": "allow"
+        },
+        {
+          "source": "camera1",
+          "destination": "nas1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "guest1",
+          "destination": "printer1",
+          "protocol": "tcp",
+          "port": 9100,
+          "action": "deny"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "first_index": 0,
+    "second_index": 1
+  }
+}

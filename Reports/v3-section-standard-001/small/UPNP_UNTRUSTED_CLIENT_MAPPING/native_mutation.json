@@ -1,0 +1,54 @@
+{
+  "id": "upnp-untrusted-client-mapping-113359c9419a",
+  "rule": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+  "category": "upnp",
+  "description": "allow upnp mappings from vlan 30 for external ports 48080-48081 on router1",
+  "baseline_hash": "41a8bd76d8574ec1d9c63cd726c987b82c88947789effd88b6cced0ba5f64fe9",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/protocol_services/upnp/permissions",
+      "expect": [
+        {
+          "action": "allow",
+          "vlan": 10,
+          "external_ports": "48080-48081",
+          "internal_ports": "47080"
+        },
+        {
+          "action": "deny",
+          "vlan": null,
+          "external_ports": "0-65535",
+          "internal_ports": "0-65535"
+        }
+      ],
+      "value": [
+        {
+          "action": "allow",
+          "vlan": 30,
+          "external_ports": "48080-48081",
+          "internal_ports": "47080"
+        },
+        {
+          "action": "allow",
+          "vlan": 10,
+          "external_ports": "48080-48081",
+          "internal_ports": "47080"
+        },
+        {
+          "action": "deny",
+          "vlan": null,
+          "external_ports": "0-65535",
+          "internal_ports": "0-65535"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "router": "router1",
+    "added_vlan": 30,
+    "template_index": 0,
+    "inserted_index": 0
+  }
+}

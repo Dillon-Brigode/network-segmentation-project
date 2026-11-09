@@ -1,0 +1,31 @@
+{
+  "id": "mdns-reflector-scope-leak-f2917f875819",
+  "rule": "MDNS_REFLECTOR_SCOPE_LEAK",
+  "category": "mdns",
+  "description": "extend mdns reflection on router1 to vlan 40",
+  "baseline_hash": "11a7a3a33ac6bd2dc4937cddab1ee00067abef05fe46570685d81fea2038bc30",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/protocol_services/mdns_reflector/vlans",
+      "expect": [
+        10,
+        20
+      ],
+      "value": [
+        10,
+        20,
+        40
+      ]
+    }
+  ],
+  "metadata": {
+    "router": "router1",
+    "added_vlan": 40,
+    "original_vlans": [
+      10,
+      20
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "policy-order-swap-37992a7f64c4",
+  "rule": "POLICY_ORDER_SWAP",
+  "category": "firewall",
+  "description": "swap overlapping policies[0] and policies[1]",
+  "baseline_hash": "83cf3411f7a33da455a2484e5e1ef7d23ce66234821b9f341f6199d6ac1eb4ea",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies",
+      "expect": [
+        {
+          "source": "desktop1",
+          "destination": "media1",
+          "protocol": "tcp",
+          "port": 47443,
+          "action": "deny"
+        },
+        {
+          "source": "desktop1",
+          "destination": "media1",
+          "protocol": "tcp",
+          "action": "allow"
+        },
+        {
+          "source": "laptop1",
+          "destination": "thermo1",
+          "protocol": "icmp",
+          "action": "allow"
+        },
+        {
+          "source": "phone1",
+          "destination": "nas1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "deny"
+        },
+        {
+          "source": "doorbell1",
+          "destination": "nas1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "thermo1",
+          "destination": "nas1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "deny"
+        },
+        {
+          "source": "guest2",
+          "destination": "media1",
+          "protocol": "tcp",
+          "port": 8200,
+          "action": "deny"
+        }
+      ],
+      "value": [
+        {
+          "source": "desktop1",
+          "destination": "media1",
+          "protocol": "tcp",
+          "action": "allow"
+        },
+        {
+          "source": "desktop1",
+          "destination": "media1",
+          "protocol": "tcp",
+          "port": 47443,
+          "action": "deny"
+        },
+        {
+          "source": "laptop1",
+          "destination": "thermo1",
+          "protocol": "icmp",
+          "action": "allow"
+        },
+        {
+          "source": "phone1",
+          "destination": "nas1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "deny"
+        },
+        {
+          "source": "doorbell1",
+          "destination": "nas1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "allow"
+        },
+        {
+          "source": "thermo1",
+          "destination": "nas1",
+          "protocol": "tcp",
+          "port": 8000,
+          "action": "deny"
+        },
+        {
+          "source": "guest2",
+          "destination": "media1",
+          "protocol": "tcp",
+          "port": 8200,
+          "action": "deny"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "first_index": 0,
+    "second_index": 1
+  }
+}
