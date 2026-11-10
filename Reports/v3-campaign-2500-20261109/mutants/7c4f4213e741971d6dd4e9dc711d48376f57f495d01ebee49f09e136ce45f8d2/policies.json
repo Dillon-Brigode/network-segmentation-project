@@ -1,0 +1,75 @@
+{
+  "inter_vlan_default_action": "deny",
+  "policies": [
+    {
+      "source": "laptop1",
+      "destination": "thermo1",
+      "protocol": "icmp",
+      "action": "allow"
+    },
+    {
+      "source": "phone1",
+      "destination": "nas1",
+      "protocol": "tcp",
+      "port": 8000,
+      "action": "deny"
+    },
+    {
+      "source": "doorbell1",
+      "destination": "nas1",
+      "protocol": "tcp",
+      "port": 8000,
+      "action": "allow"
+    },
+    {
+      "source": "thermo1",
+      "destination": "nas1",
+      "protocol": "tcp",
+      "port": 8000,
+      "action": "deny"
+    },
+    {
+      "source": "guest2",
+      "destination": "media1",
+      "protocol": "tcp",
+      "port": 8200,
+      "action": "deny"
+    }
+  ],
+  "vlan_policies": [
+    {
+      "source_vlan": 10,
+      "destination_vlan": 20,
+      "protocol": "any",
+      "action": "allow"
+    },
+    {
+      "source_vlan": 10,
+      "destination_vlan": 30,
+      "protocol": "tcp",
+      "ports": [
+        8081
+      ],
+      "action": "allow"
+    },
+    {
+      "source_vlan": 10,
+      "destination_vlan": 30,
+      "protocol": "udp",
+      "ports": [
+        9999
+      ],
+      "action": "allow"
+    },
+    {
+      "source_vlan": 40,
+      "destination_vlan": 30,
+      "protocol": "tcp",
+      "ports": [
+        8200,
+        9100
+      ],
+      "action": "allow"
+    }
+  ]
+}
