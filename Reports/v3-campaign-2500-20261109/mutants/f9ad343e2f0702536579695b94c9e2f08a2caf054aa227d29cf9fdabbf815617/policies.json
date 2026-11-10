@@ -1,0 +1,38 @@
+{
+  "policies": [
+    {
+      "source": "laptop1",
+      "destination": "thermo1",
+      "protocol": "icmp",
+      "action": "allow"
+    },
+    {
+      "source": "phone1",
+      "destination": "nas1",
+      "protocol": "tcp",
+      "port": 8000,
+      "action": "deny"
+    },
+    {
+      "source": "doorbell1",
+      "destination": "nas1",
+      "protocol": "tcp",
+      "port": 8000,
+      "action": "allow"
+    },
+    {
+      "source": "thermo1",
+      "destination": "nas1",
+      "protocol": "tcp",
+      "port": 8000,
+      "action": "deny"
+    },
+    {
+      "source": "guest2",
+      "destination": "media1",
+      "protocol": "tcp",
+      "port": 8200,
+      "action": "deny"
+    }
+  ]
+}

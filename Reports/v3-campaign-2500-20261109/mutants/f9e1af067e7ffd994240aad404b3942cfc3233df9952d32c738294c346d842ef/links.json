@@ -1,0 +1,264 @@
+{
+  "links": [
+    {
+      "node1": "client1",
+      "node2": "s1",
+      "node1_port": 0,
+      "node1_interface": "client1-eth0",
+      "node2_port": 1,
+      "node2_interface": "s1-eth1",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 10
+      }
+    },
+    {
+      "node1": "client2",
+      "node2": "s1",
+      "node1_port": 0,
+      "node1_interface": "client2-eth0",
+      "node2_port": 2,
+      "node2_interface": "s1-eth2",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 10
+      }
+    },
+    {
+      "node1": "client3",
+      "node2": "s1",
+      "node1_port": 0,
+      "node1_interface": "client3-eth0",
+      "node2_port": 3,
+      "node2_interface": "s1-eth3",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 10
+      }
+    },
+    {
+      "node1": "client4",
+      "node2": "s1",
+      "node1_port": 0,
+      "node1_interface": "client4-eth0",
+      "node2_port": 4,
+      "node2_interface": "s1-eth4",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 10
+      }
+    },
+    {
+      "node1": "client5",
+      "node2": "s1",
+      "node1_port": 0,
+      "node1_interface": "client5-eth0",
+      "node2_port": 5,
+      "node2_interface": "s1-eth5",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 10
+      }
+    },
+    {
+      "node1": "client6",
+      "node2": "s1",
+      "node1_port": 0,
+      "node1_interface": "client6-eth0",
+      "node2_port": 6,
+      "node2_interface": "s1-eth6",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 10
+      }
+    },
+    {
+      "node1": "router1",
+      "node2": "s1",
+      "node1_interface": "router1-eth0",
+      "node1_port": 0,
+      "node2_port": 24,
+      "node2_interface": "s1-eth24",
+      "node2_switch_port": {
+        "mode": "trunk",
+        "allowed_vlans": [
+          10
+        ]
+      },
+      "node1_vlan_interfaces": [
+        {
+          "vlan": 10,
+          "ip": "192.168.10.1/24"
+        }
+      ]
+    },
+    {
+      "node1": "web1",
+      "node2": "s2",
+      "node1_port": 0,
+      "node1_interface": "web1-eth0",
+      "node2_port": 1,
+      "node2_interface": "s2-eth1",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 20
+      }
+    },
+    {
+      "node1": "api1",
+      "node2": "s2",
+      "node1_port": 0,
+      "node1_interface": "api1-eth0",
+      "node2_port": 2,
+      "node2_interface": "s2-eth2",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 20
+      }
+    },
+    {
+      "node1": "files1",
+      "node2": "s2",
+      "node1_port": 0,
+      "node1_interface": "files1-eth0",
+      "node2_port": 3,
+      "node2_interface": "s2-eth3",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 20
+      }
+    },
+    {
+      "node1": "echo1",
+      "node2": "s2",
+      "node1_port": 0,
+      "node1_interface": "echo1-eth0",
+      "node2_port": 4,
+      "node2_interface": "s2-eth4",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 20
+      }
+    },
+    {
+      "node1": "router1",
+      "node2": "s2",
+      "node1_interface": "router1-eth1",
+      "node1_port": 1,
+      "node2_port": 24,
+      "node2_interface": "s2-eth24",
+      "node2_switch_port": {
+        "mode": "trunk",
+        "allowed_vlans": [
+          20
+        ]
+      },
+      "node1_vlan_interfaces": [
+        {
+          "vlan": 20,
+          "ip": "192.168.20.1/24"
+        }
+      ]
+    },
+    {
+      "node1": "admin1",
+      "node2": "s3",
+      "node1_port": 0,
+      "node1_interface": "admin1-eth0",
+      "node2_port": 1,
+      "node2_interface": "s3-eth1",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 30
+      }
+    },
+    {
+      "node1": "monitor1",
+      "node2": "s3",
+      "node1_port": 0,
+      "node1_interface": "monitor1-eth0",
+      "node2_port": 2,
+      "node2_interface": "s3-eth2",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 30
+      }
+    },
+    {
+      "node1": "router1",
+      "node2": "s3",
+      "node1_interface": "router1-eth2",
+      "node1_port": 2,
+      "node2_port": 24,
+      "node2_interface": "s3-eth24",
+      "node2_switch_port": {
+        "mode": "trunk",
+        "allowed_vlans": [
+          30
+        ]
+      },
+      "node1_vlan_interfaces": [
+        {
+          "vlan": 30,
+          "ip": "192.168.30.1/24"
+        }
+      ]
+    },
+    {
+      "node1": "sensor1",
+      "node2": "s4",
+      "node1_port": 0,
+      "node1_interface": "sensor1-eth0",
+      "node2_port": 1,
+      "node2_interface": "s4-eth1",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 40
+      }
+    },
+    {
+      "node1": "camera1",
+      "node2": "s4",
+      "node1_port": 0,
+      "node1_interface": "camera1-eth0",
+      "node2_port": 2,
+      "node2_interface": "s4-eth2",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 40
+      }
+    },
+    {
+      "node1": "iot1",
+      "node2": "s4",
+      "node1_port": 0,
+      "node1_interface": "iot1-eth0",
+      "node2_port": 3,
+      "node2_interface": "s4-eth3",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 20
+      }
+    },
+    {
+      "node1": "router1",
+      "node2": "s4",
+      "node1_interface": "router1-eth3",
+      "node1_port": 3,
+      "node2_port": 24,
+      "node2_interface": "s4-eth24",
+      "node2_switch_port": {
+        "mode": "trunk",
+        "allowed_vlans": [
+          40
+        ]
+      },
+      "node1_vlan_interfaces": [
+        {
+          "vlan": 40,
+          "ip": "192.168.40.1/24"
+        }
+      ]
+    }
+  ]
+}
