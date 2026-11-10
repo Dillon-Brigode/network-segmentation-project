@@ -1,0 +1,1369 @@
+[
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-N",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-m",
+      "conntrack",
+      "--ctstate",
+      "INVALID",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-m",
+      "conntrack",
+      "--ctstate",
+      "ESTABLISHED,RELATED",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.10",
+      "-d",
+      "192.168.20.10",
+      "-p",
+      "tcp",
+      "--dport",
+      "80",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.10",
+      "-d",
+      "192.168.20.11",
+      "-p",
+      "tcp",
+      "--dport",
+      "8080",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.10",
+      "-d",
+      "192.168.20.12",
+      "-p",
+      "tcp",
+      "--dport",
+      "8000",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.11",
+      "-d",
+      "192.168.20.10",
+      "-p",
+      "tcp",
+      "--dport",
+      "80",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.11",
+      "-d",
+      "192.168.20.11",
+      "-p",
+      "tcp",
+      "--dport",
+      "8080",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.11",
+      "-d",
+      "192.168.20.12",
+      "-p",
+      "tcp",
+      "--dport",
+      "8000",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.12",
+      "-d",
+      "192.168.20.10",
+      "-p",
+      "tcp",
+      "--dport",
+      "80",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.12",
+      "-d",
+      "192.168.20.11",
+      "-p",
+      "tcp",
+      "--dport",
+      "8080",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.12",
+      "-d",
+      "192.168.20.12",
+      "-p",
+      "tcp",
+      "--dport",
+      "8000",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.13",
+      "-d",
+      "192.168.20.10",
+      "-p",
+      "tcp",
+      "--dport",
+      "80",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.13",
+      "-d",
+      "192.168.20.11",
+      "-p",
+      "tcp",
+      "--dport",
+      "8080",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.13",
+      "-d",
+      "192.168.20.12",
+      "-p",
+      "tcp",
+      "--dport",
+      "8000",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.14",
+      "-d",
+      "192.168.20.10",
+      "-p",
+      "tcp",
+      "--dport",
+      "80",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.14",
+      "-d",
+      "192.168.20.11",
+      "-p",
+      "tcp",
+      "--dport",
+      "8080",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.14",
+      "-d",
+      "192.168.20.12",
+      "-p",
+      "tcp",
+      "--dport",
+      "8000",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.15",
+      "-d",
+      "192.168.20.10",
+      "-p",
+      "tcp",
+      "--dport",
+      "80",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.15",
+      "-d",
+      "192.168.20.11",
+      "-p",
+      "tcp",
+      "--dport",
+      "8080",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.15",
+      "-d",
+      "192.168.20.12",
+      "-p",
+      "tcp",
+      "--dport",
+      "8000",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.30.10",
+      "-d",
+      "192.168.20.10",
+      "-p",
+      "tcp",
+      "--dport",
+      "80",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.30.10",
+      "-d",
+      "192.168.20.11",
+      "-p",
+      "tcp",
+      "--dport",
+      "8080",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.30.10",
+      "-d",
+      "192.168.20.12",
+      "-p",
+      "tcp",
+      "--dport",
+      "8000",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.30.10",
+      "-d",
+      "192.168.20.13",
+      "-p",
+      "tcp",
+      "--dport",
+      "9000",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.30.10",
+      "-d",
+      "192.168.30.11",
+      "-p",
+      "tcp",
+      "--dport",
+      "9090",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.30.10",
+      "-d",
+      "192.168.40.10",
+      "-p",
+      "udp",
+      "--dport",
+      "9999",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.30.10",
+      "-d",
+      "192.168.40.11",
+      "-p",
+      "tcp",
+      "--dport",
+      "8081",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.30.11",
+      "-d",
+      "192.168.40.10",
+      "-p",
+      "udp",
+      "--dport",
+      "9999",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.30.11",
+      "-d",
+      "192.168.40.11",
+      "-p",
+      "tcp",
+      "--dport",
+      "8081",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.40.12",
+      "-d",
+      "192.168.40.10",
+      "-p",
+      "udp",
+      "--dport",
+      "9999",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.10",
+      "-d",
+      "192.168.20.13",
+      "-p",
+      "tcp",
+      "--dport",
+      "9000",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.40.12",
+      "-d",
+      "192.168.20.12",
+      "-p",
+      "tcp",
+      "--dport",
+      "8000",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.40.11",
+      "-d",
+      "192.168.30.11",
+      "-p",
+      "tcp",
+      "--dport",
+      "9090",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.10.10",
+      "-d",
+      "192.168.30.11",
+      "-p",
+      "tcp",
+      "--dport",
+      "9090",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-i",
+      "router1-eth0.10",
+      "-o",
+      "router1-eth1.20",
+      "-p",
+      "tcp",
+      "--dport",
+      "80",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-i",
+      "router1-eth0.10",
+      "-o",
+      "router1-eth1.20",
+      "-p",
+      "tcp",
+      "--dport",
+      "8080",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-i",
+      "router1-eth0.10",
+      "-o",
+      "router1-eth1.20",
+      "-p",
+      "tcp",
+      "--dport",
+      "8000",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-i",
+      "router1-eth2.30",
+      "-o",
+      "router1-eth0.10",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-i",
+      "router1-eth2.30",
+      "-o",
+      "router1-eth1.20",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-i",
+      "router1-eth2.30",
+      "-o",
+      "router1-eth3.40",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth0.10",
+      "-o",
+      "router1-eth1.20",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth0.10",
+      "-o",
+      "router1-eth2.30",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth0.10",
+      "-o",
+      "router1-eth3.40",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth1.20",
+      "-o",
+      "router1-eth0.10",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth1.20",
+      "-o",
+      "router1-eth2.30",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth1.20",
+      "-o",
+      "router1-eth3.40",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth2.30",
+      "-o",
+      "router1-eth0.10",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth2.30",
+      "-o",
+      "router1-eth1.20",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth2.30",
+      "-o",
+      "router1-eth3.40",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth3.40",
+      "-o",
+      "router1-eth0.10",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth3.40",
+      "-o",
+      "router1-eth1.20",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth3.40",
+      "-o",
+      "router1-eth2.30",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "ip",
+      "address",
+      "add",
+      "11.0.0.1/30",
+      "dev",
+      "v3-wan0"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "ip",
+      "link",
+      "set",
+      "v3-wan0",
+      "up"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "v3wan",
+    "argv": [
+      "ip",
+      "link",
+      "set",
+      "v3-wan1",
+      "up"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-N",
+      "NFV3_F"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-p",
+      "tcp",
+      "-m",
+      "multiport",
+      "--dports",
+      "47080,47443",
+      "-j",
+      "NFV3_F"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-t",
+      "nat",
+      "-N",
+      "NFV3_N"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-t",
+      "nat",
+      "-I",
+      "PREROUTING",
+      "1",
+      "-d",
+      "11.0.0.1",
+      "-p",
+      "tcp",
+      "--dport",
+      "48080",
+      "-j",
+      "NFV3_N"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-t",
+      "nat",
+      "-A",
+      "POSTROUTING",
+      "-o",
+      "router1-eth1.20",
+      "-p",
+      "tcp",
+      "--dport",
+      "47080",
+      "-m",
+      "conntrack",
+      "--ctstate",
+      "DNAT",
+      "-j",
+      "SNAT",
+      "--to-source",
+      "192.168.20.1"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-F",
+      "NFV3_F"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NFV3_F",
+      "-m",
+      "conntrack",
+      "--ctstate",
+      "DNAT",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NFV3_F",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-t",
+      "nat",
+      "-F",
+      "NFV3_N"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-t",
+      "nat",
+      "-A",
+      "NFV3_N",
+      "-s",
+      "192.168.10.0/24",
+      "-p",
+      "tcp",
+      "--dport",
+      "48080",
+      "-j",
+      "DNAT",
+      "--to-destination",
+      "192.168.20.11:47080"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables-save"
+    ],
+    "code": 0,
+    "stdout": "# Generated by iptables-save v1.8.7 on Mon Nov  9 18:43:24 2026\n*filter\n:INPUT ACCEPT [0:0]\n:FORWARD ACCEPT [0:0]\n:OUTPUT ACCEPT [0:0]\n:NETFISH_VLAN - [0:0]\n:NFV3_F - [0:0]\n-A FORWARD -p tcp -m multiport --dports 47080,47443 -j NFV3_F\n-A FORWARD -i router1-eth3.40 -o router1-eth2.30 -j NETFISH_VLAN\n-A FORWARD -i router1-eth3.40 -o router1-eth1.20 -j NETFISH_VLAN\n-A FORWARD -i router1-eth3.40 -o router1-eth0.10 -j NETFISH_VLAN\n-A FORWARD -i router1-eth2.30 -o router1-eth3.40 -j NETFISH_VLAN\n-A FORWARD -i router1-eth2.30 -o router1-eth1.20 -j NETFISH_VLAN\n-A FORWARD -i router1-eth2.30 -o router1-eth0.10 -j NETFISH_VLAN\n-A FORWARD -i router1-eth1.20 -o router1-eth3.40 -j NETFISH_VLAN\n-A FORWARD -i router1-eth1.20 -o router1-eth2.30 -j NETFISH_VLAN\n-A FORWARD -i router1-eth1.20 -o router1-eth0.10 -j NETFISH_VLAN\n-A FORWARD -i router1-eth0.10 -o router1-eth3.40 -j NETFISH_VLAN\n-A FORWARD -i router1-eth0.10 -o router1-eth2.30 -j NETFISH_VLAN\n-A FORWARD -i router1-eth0.10 -o router1-eth1.20 -j NETFISH_VLAN\n-A NETFISH_VLAN -m conntrack --ctstate INVALID -j DROP\n-A NETFISH_VLAN -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.10/32 -d 192.168.20.10/32 -p tcp -m tcp --dport 80 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.10/32 -d 192.168.20.11/32 -p tcp -m tcp --dport 8080 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.10/32 -d 192.168.20.12/32 -p tcp -m tcp --dport 8000 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.11/32 -d 192.168.20.10/32 -p tcp -m tcp --dport 80 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.11/32 -d 192.168.20.11/32 -p tcp -m tcp --dport 8080 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.11/32 -d 192.168.20.12/32 -p tcp -m tcp --dport 8000 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.12/32 -d 192.168.20.10/32 -p tcp -m tcp --dport 80 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.12/32 -d 192.168.20.11/32 -p tcp -m tcp --dport 8080 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.12/32 -d 192.168.20.12/32 -p tcp -m tcp --dport 8000 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.13/32 -d 192.168.20.10/32 -p tcp -m tcp --dport 80 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.13/32 -d 192.168.20.11/32 -p tcp -m tcp --dport 8080 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.13/32 -d 192.168.20.12/32 -p tcp -m tcp --dport 8000 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.14/32 -d 192.168.20.10/32 -p tcp -m tcp --dport 80 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.14/32 -d 192.168.20.11/32 -p tcp -m tcp --dport 8080 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.14/32 -d 192.168.20.12/32 -p tcp -m tcp --dport 8000 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.15/32 -d 192.168.20.10/32 -p tcp -m tcp --dport 80 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.15/32 -d 192.168.20.11/32 -p tcp -m tcp --dport 8080 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.15/32 -d 192.168.20.12/32 -p tcp -m tcp --dport 8000 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.30.10/32 -d 192.168.20.10/32 -p tcp -m tcp --dport 80 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.30.10/32 -d 192.168.20.11/32 -p tcp -m tcp --dport 8080 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.30.10/32 -d 192.168.20.12/32 -p tcp -m tcp --dport 8000 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.30.10/32 -d 192.168.20.13/32 -p tcp -m tcp --dport 9000 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.30.10/32 -d 192.168.30.11/32 -p tcp -m tcp --dport 9090 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.30.10/32 -d 192.168.40.10/32 -p udp -m udp --dport 9999 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.30.10/32 -d 192.168.40.11/32 -p tcp -m tcp --dport 8081 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.30.11/32 -d 192.168.40.10/32 -p udp -m udp --dport 9999 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.30.11/32 -d 192.168.40.11/32 -p tcp -m tcp --dport 8081 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.40.12/32 -d 192.168.40.10/32 -p udp -m udp --dport 9999 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.10.10/32 -d 192.168.20.13/32 -p tcp -m tcp --dport 9000 -j ACCEPT\n-A NETFISH_VLAN -s 192.168.40.12/32 -d 192.168.20.12/32 -p tcp -m tcp --dport 8000 -j DROP\n-A NETFISH_VLAN -s 192.168.40.11/32 -d 192.168.30.11/32 -p tcp -m tcp --dport 9090 -j DROP\n-A NETFISH_VLAN -s 192.168.10.10/32 -d 192.168.30.11/32 -p tcp -m tcp --dport 9090 -j DROP\n-A NETFISH_VLAN -i router1-eth0.10 -o router1-eth1.20 -p tcp -m tcp --dport 80 -j ACCEPT\n-A NETFISH_VLAN -i router1-eth0.10 -o router1-eth1.20 -p tcp -m tcp --dport 8080 -j ACCEPT\n-A NETFISH_VLAN -i router1-eth0.10 -o router1-eth1.20 -p tcp -m tcp --dport 8000 -j ACCEPT\n-A NETFISH_VLAN -i router1-eth2.30 -o router1-eth0.10 -j ACCEPT\n-A NETFISH_VLAN -i router1-eth2.30 -o router1-eth1.20 -j ACCEPT\n-A NETFISH_VLAN -i router1-eth2.30 -o router1-eth3.40 -j ACCEPT\n-A NETFISH_VLAN -j DROP\n-A NFV3_F -m conntrack --ctstate DNAT -j ACCEPT\n-A NFV3_F -j DROP\nCOMMIT\n# Completed on Mon Nov  9 18:43:24 2026\n# Generated by iptables-save v1.8.7 on Mon Nov  9 18:43:24 2026\n*nat\n:PREROUTING ACCEPT [0:0]\n:INPUT ACCEPT [0:0]\n:OUTPUT ACCEPT [0:0]\n:POSTROUTING ACCEPT [0:0]\n:NFV3_N - [0:0]\n-A PREROUTING -d 11.0.0.1/32 -p tcp -m tcp --dport 48080 -j NFV3_N\n-A POSTROUTING -o router1-eth1.20 -p tcp -m tcp --dport 47080 -m conntrack --ctstate DNAT -j SNAT --to-source 192.168.20.1\n-A NFV3_N -s 192.168.10.0/24 -p tcp -m tcp --dport 48080 -j DNAT --to-destination 192.168.20.11:47080\nCOMMIT\n# Completed on Mon Nov  9 18:43:24 2026\n",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "ip",
+      "-j",
+      "address",
+      "show"
+    ],
+    "code": 0,
+    "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"loopback\",\"address\":\"00:00:00:00:00:00\",\"broadcast\":\"00:00:00:00:00:00\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"::1\",\"prefixlen\":128,\"scope\":\"host\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":2,\"link_index\":2572,\"ifname\":\"router1-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"0a:42:cd:7c:da:1b\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0,\"addr_info\":[{\"family\":\"inet6\",\"local\":\"fe80::842:cdff:fe7c:da1b\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":3,\"link_index\":2577,\"ifname\":\"router1-eth1\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"52:2a:ae:1a:92:59\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0,\"addr_info\":[{\"family\":\"inet6\",\"local\":\"fe80::502a:aeff:fe1a:9259\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":4,\"link_index\":2580,\"ifname\":\"router1-eth2\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"8e:a9:4b:d9:3e:9f\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0,\"addr_info\":[{\"family\":\"inet6\",\"local\":\"fe80::8ca9:4bff:fed9:3e9f\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":5,\"link_index\":2584,\"ifname\":\"router1-eth3\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"e6:76:08:26:be:1b\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0,\"addr_info\":[{\"family\":\"inet6\",\"local\":\"fe80::e476:8ff:fe26:be1b\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":6,\"link_index\":2,\"ifname\":\"v3-wan0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"4a:78:03:60:b4:dc\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":1,\"addr_info\":[{\"family\":\"inet\",\"local\":\"11.0.0.1\",\"prefixlen\":30,\"scope\":\"global\",\"label\":\"v3-wan0\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::4878:3ff:fe60:b4dc\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":7,\"link\":\"router1-eth0\",\"ifname\":\"router1-eth0.10\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"0a:42:cd:7c:da:1b\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.10.1\",\"prefixlen\":24,\"scope\":\"global\",\"label\":\"router1-eth0.10\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::842:cdff:fe7c:da1b\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":8,\"link\":\"router1-eth1\",\"ifname\":\"router1-eth1.20\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"52:2a:ae:1a:92:59\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.20.1\",\"prefixlen\":24,\"scope\":\"global\",\"label\":\"router1-eth1.20\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::502a:aeff:fe1a:9259\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":9,\"link\":\"router1-eth2\",\"ifname\":\"router1-eth2.30\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"8e:a9:4b:d9:3e:9f\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.30.1\",\"prefixlen\":24,\"scope\":\"global\",\"label\":\"router1-eth2.30\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::8ca9:4bff:fed9:3e9f\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":10,\"link\":\"router1-eth3\",\"ifname\":\"router1-eth3.40\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"e6:76:08:26:be:1b\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.168.40.1\",\"prefixlen\":24,\"scope\":\"global\",\"label\":\"router1-eth3.40\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::e476:8ff:fe26:be1b\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "ip",
+      "-j",
+      "route",
+      "show"
+    ],
+    "code": 0,
+    "stdout": "[{\"dst\":\"11.0.0.0/30\",\"dev\":\"v3-wan0\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"11.0.0.1\",\"flags\":[]},{\"dst\":\"192.168.10.0/24\",\"dev\":\"router1-eth0.10\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"192.168.10.1\",\"flags\":[]},{\"dst\":\"192.168.20.0/24\",\"dev\":\"router1-eth1.20\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"192.168.20.1\",\"flags\":[]},{\"dst\":\"192.168.30.0/24\",\"dev\":\"router1-eth2.30\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"192.168.30.1\",\"flags\":[]},{\"dst\":\"192.168.40.0/24\",\"dev\":\"router1-eth3.40\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"192.168.40.1\",\"flags\":[]}]\n",
+    "stderr": ""
+  }
+]

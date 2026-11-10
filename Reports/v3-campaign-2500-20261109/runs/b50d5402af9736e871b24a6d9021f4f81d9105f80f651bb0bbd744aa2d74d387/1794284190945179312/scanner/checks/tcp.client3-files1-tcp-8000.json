@@ -1,0 +1,41 @@
+{
+  "id": "tcp.client3-files1-tcp-8000",
+  "kind": "tcp",
+  "classes": [
+    "ACCESS_VLAN_REASSIGN",
+    "TRUNK_VLAN_REMOVE",
+    "TRUNK_VLAN_ADD",
+    "TRUNK_VLAN_REPLACE",
+    "TRUNK_TO_ACCESS",
+    "HOST_GATEWAY_WRONG",
+    "HOST_PREFIX_CHANGE",
+    "ROUTER_GATEWAY_CHANGE",
+    "ROUTER_PREFIX_CHANGE",
+    "POLICY_ACTION_FLIP",
+    "DEFAULT_ACTION_FLIP",
+    "POLICY_DELETE",
+    "POLICY_DIRECTION_REVERSE",
+    "POLICY_HOST_ENDPOINT_REPLACE",
+    "POLICY_VLAN_ENDPOINT_REPLACE",
+    "POLICY_PROTOCOL_SWAP",
+    "POLICY_PORT_REPLACE",
+    "POLICY_PORT_RESTRICTION_REMOVE",
+    "POLICY_PORT_LIST_REMOVE",
+    "POLICY_PORT_LIST_ADD",
+    "POLICY_ORDER_SWAP",
+    "FIREWALL_DISABLE"
+  ],
+  "expected": true,
+  "started_at": "2026-11-10T04:16:51.181038+00:00",
+  "started_monotonic": 28821.765044803,
+  "evidence": {
+    "connected": false,
+    "outcome": "network_unreachable",
+    "error": "[Errno 113] Connect call failed ('192.168.20.12', 8000)",
+    "nonce": "nfscan-3e74baac7ab84b8fb2601d6a5e93e336"
+  },
+  "status": "violation",
+  "reason": "Expected path has no usable route while destination health controls pass",
+  "completed_at": "2026-11-10T04:16:52.290283+00:00",
+  "completed_monotonic": 28822.874282327
+}

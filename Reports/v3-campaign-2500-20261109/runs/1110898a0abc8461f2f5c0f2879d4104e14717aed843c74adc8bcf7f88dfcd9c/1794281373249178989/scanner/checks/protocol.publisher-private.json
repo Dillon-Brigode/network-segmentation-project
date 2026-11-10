@@ -1,0 +1,94 @@
+{
+  "id": "protocol.publisher-private",
+  "kind": "mdns",
+  "classes": [],
+  "expected": true,
+  "started_at": "2026-11-10T03:29:36.057393+00:00",
+  "started_monotonic": 25986.641392871,
+  "evidence": {
+    "instances": [
+      "nf3-be0995dbd3384f0c-private._ssh._tcp.local"
+    ],
+    "records": [
+      {
+        "name": "_ssh._tcp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "nf3-be0995dbd3384f0c-private._ssh._tcp.local"
+      },
+      {
+        "name": "nf3-be0995dbd3384f0c-private._ssh._tcp.local",
+        "type": 16,
+        "class": 1,
+        "ttl": 4500,
+        "data_hex": "1a747269616c3d6e66332d62653039393564626433333834663063"
+      },
+      {
+        "name": "nf3-be0995dbd3384f0c-private._ssh._tcp.local",
+        "type": 33,
+        "class": 1,
+        "ttl": 120,
+        "port": 47443,
+        "target": "nf3-be0995dbd3384f0c-server.local"
+      },
+      {
+        "name": "nf3-be0995dbd3384f0c-server.local",
+        "type": 28,
+        "class": 1,
+        "ttl": 120,
+        "data_hex": "fe8000000000000054f40afffeec789c"
+      },
+      {
+        "name": "nf3-be0995dbd3384f0c-server.local",
+        "type": 1,
+        "class": 1,
+        "ttl": 120,
+        "address": "192.168.20.11"
+      },
+      {
+        "name": "nf3-be0995dbd3384f0c-public._ipp._tcp.local",
+        "type": 16,
+        "class": 1,
+        "ttl": 4500,
+        "data_hex": "1a747269616c3d6e66332d62653039393564626433333834663063"
+      },
+      {
+        "name": "_services._dns-sd._udp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "_ssh._tcp.local"
+      },
+      {
+        "name": "_ipp._tcp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "nf3-be0995dbd3384f0c-public._ipp._tcp.local"
+      },
+      {
+        "name": "nf3-be0995dbd3384f0c-public._ipp._tcp.local",
+        "type": 33,
+        "class": 1,
+        "ttl": 120,
+        "port": 47080,
+        "target": "nf3-be0995dbd3384f0c-server.local"
+      },
+      {
+        "name": "_services._dns-sd._udp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "_ipp._tcp.local"
+      }
+    ],
+    "malformed_packets": 0,
+    "truncated": false,
+    "nonce": "nfscan-a3e5bd2db8d149259782b118cb28c914"
+  },
+  "status": "pass",
+  "reason": "Observation agrees with declared intent within the observation window",
+  "completed_at": "2026-11-10T03:29:42.169162+00:00",
+  "completed_monotonic": 25992.753175687
+}

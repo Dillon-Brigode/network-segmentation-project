@@ -1,0 +1,72 @@
+{
+  "id": "protocol.publisher-private",
+  "kind": "mdns",
+  "classes": [],
+  "expected": true,
+  "started_at": "2026-11-10T02:51:12.991523+00:00",
+  "started_monotonic": 23683.575522315,
+  "evidence": {
+    "instances": [
+      "nf3-d52a1a149f024d2a-private._ssh._tcp.local"
+    ],
+    "records": [
+      {
+        "name": "nf3-d52a1a149f024d2a-private._ssh._tcp.local",
+        "type": 16,
+        "class": 1,
+        "ttl": 4500,
+        "data_hex": "1a747269616c3d6e66332d64353261316131343966303234643261"
+      },
+      {
+        "name": "nf3-d52a1a149f024d2a-private._ssh._tcp.local",
+        "type": 33,
+        "class": 1,
+        "ttl": 120,
+        "port": 47443,
+        "target": "nf3-d52a1a149f024d2a-server.local"
+      },
+      {
+        "name": "_services._dns-sd._udp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "_ssh._tcp.local"
+      },
+      {
+        "name": "_services._dns-sd._udp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "_ipp._tcp.local"
+      },
+      {
+        "name": "_ssh._tcp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "nf3-d52a1a149f024d2a-private._ssh._tcp.local"
+      },
+      {
+        "name": "nf3-d52a1a149f024d2a-server.local",
+        "type": 28,
+        "class": 1,
+        "ttl": 120,
+        "data_hex": "fe80000000000000502e41fffec4c75d"
+      },
+      {
+        "name": "nf3-d52a1a149f024d2a-server.local",
+        "type": 1,
+        "class": 1,
+        "ttl": 120,
+        "address": "192.168.20.11"
+      }
+    ],
+    "malformed_packets": 0,
+    "truncated": false,
+    "nonce": "nfscan-5db0fd34370345f2b0350f285573154d"
+  },
+  "status": "pass",
+  "reason": "Observation agrees with declared intent within the observation window",
+  "completed_at": "2026-11-10T02:51:19.104036+00:00",
+  "completed_monotonic": 23689.688047061
+}

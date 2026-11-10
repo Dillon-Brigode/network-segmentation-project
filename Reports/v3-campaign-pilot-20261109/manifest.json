@@ -1,0 +1,82 @@
+{
+  "format_version": 1,
+  "kind": "v3_mutation_campaign",
+  "created_at": "2026-11-09T22:29:45.649282+00:00",
+  "implementation_hash": "8064887e45bc6d1f36c6f670883929a54579ea6699e66e83534d29476e7ced10",
+  "settings": {
+    "workers": 4,
+    "min_free_mib": 2048,
+    "window_seconds": 3,
+    "settle_seconds": 1,
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100
+  },
+  "contexts": {
+    "small-policy_port_replace": {
+      "config": "small",
+      "recipe": "POLICY_PORT_REPLACE",
+      "bundle_hash": "360cb7e103735133071ee34a8a9d5ce4f008498d3ad1b5c8282d93f15f083905",
+      "spec_hash": "05fa79f4e5a873ac86ca3f0b877e7550676d1f520ee02fc32df869d36b89e882",
+      "intent_hash": "eab5aaf3341d2c7b7f1c6dfe6920e97879b22443007caa1305a64bf08106a674"
+    }
+  },
+  "generated_mutations": 1,
+  "distinct_mutants": 1,
+  "selected": [
+    {
+      "case_id": "e66fc5c6fbaf8dabb11cba0961f82c1580a3f09b6c84d1b57bf56ca55b2b8d9c",
+      "config": "small",
+      "rule": "DEFAULT_ACTION_FLIP",
+      "category": "firewall",
+      "context": "small-policy_port_replace",
+      "mutation": {
+        "id": "default-action-flip-fd2cec64b181",
+        "rule": "DEFAULT_ACTION_FLIP",
+        "category": "firewall",
+        "description": "change inter-vlan default action from deny to allow",
+        "baseline_hash": "360cb7e103735133071ee34a8a9d5ce4f008498d3ad1b5c8282d93f15f083905",
+        "operations": [
+          {
+            "file": "policies.json",
+            "op": "replace",
+            "path": "/inter_vlan_default_action",
+            "expect": "deny",
+            "value": "allow"
+          }
+        ],
+        "metadata": {}
+      },
+      "anchor": false,
+      "label_hash": "92c639c8c5a118afcf0a8c7e02222e6db012c8ca426f99e7b63dd9ea5b88665b"
+    }
+  ],
+  "inventory": [
+    {
+      "case_id": "e66fc5c6fbaf8dabb11cba0961f82c1580a3f09b6c84d1b57bf56ca55b2b8d9c",
+      "config": "small",
+      "rule": "DEFAULT_ACTION_FLIP",
+      "category": "firewall",
+      "context": "small-policy_port_replace",
+      "mutation": {
+        "id": "default-action-flip-fd2cec64b181",
+        "rule": "DEFAULT_ACTION_FLIP",
+        "category": "firewall",
+        "description": "change inter-vlan default action from deny to allow",
+        "baseline_hash": "360cb7e103735133071ee34a8a9d5ce4f008498d3ad1b5c8282d93f15f083905",
+        "operations": [
+          {
+            "file": "policies.json",
+            "op": "replace",
+            "path": "/inter_vlan_default_action",
+            "expect": "deny",
+            "value": "allow"
+          }
+        ],
+        "metadata": {}
+      },
+      "anchor": false,
+      "label_hash": "92c639c8c5a118afcf0a8c7e02222e6db012c8ca426f99e7b63dd9ea5b88665b"
+    }
+  ],
+  "selection": "Deterministic round robin by mutation class and topology; recipe anchors first"
+}
