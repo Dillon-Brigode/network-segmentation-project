@@ -1,0 +1,97 @@
+{
+  "mutation_id": "router-gateway-change-cd1d6ce20f81",
+  "rule": "ROUTER_GATEWAY_CHANGE",
+  "baseline_hash": "ae6adce0da053065902303cd082664ed12fda29a8dcc6bc8b6ab4b15120b2a6f",
+  "scope": "actual_endpoint_ipv4_tcp",
+  "scope_checks": [
+    "tcp.health-nas1-tcp-8000",
+    "tcp.laptop1-nas1-tcp-8000",
+    "tcp.desktop1-nas1-tcp-8000",
+    "tcp.phone1-nas1-tcp-8000",
+    "tcp.printer1-nas1-tcp-8000",
+    "tcp.camera1-nas1-tcp-8000",
+    "tcp.sensor1-nas1-tcp-8000",
+    "tcp.guest1-nas1-tcp-8000",
+    "tcp.health-printer1-tcp-9100",
+    "tcp.laptop1-printer1-tcp-9100",
+    "tcp.desktop1-printer1-tcp-9100",
+    "tcp.phone1-printer1-tcp-9100",
+    "tcp.nas1-printer1-tcp-9100",
+    "tcp.camera1-printer1-tcp-9100",
+    "tcp.sensor1-printer1-tcp-9100",
+    "tcp.guest1-printer1-tcp-9100",
+    "tcp.health-camera1-tcp-8081",
+    "tcp.laptop1-camera1-tcp-8081",
+    "tcp.desktop1-camera1-tcp-8081",
+    "tcp.phone1-camera1-tcp-8081",
+    "tcp.nas1-camera1-tcp-8081",
+    "tcp.printer1-camera1-tcp-8081",
+    "tcp.sensor1-camera1-tcp-8081",
+    "tcp.guest1-camera1-tcp-8081"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "tcp.laptop1-nas1-tcp-8000",
+      "destination": "tcp.laptop1-nas1-tcp-8000",
+      "port": 8000,
+      "verdict": "unexpected_unreachability"
+    },
+    {
+      "source": "tcp.desktop1-nas1-tcp-8000",
+      "destination": "tcp.desktop1-nas1-tcp-8000",
+      "port": 8000,
+      "verdict": "unexpected_unreachability"
+    },
+    {
+      "source": "tcp.phone1-nas1-tcp-8000",
+      "destination": "tcp.phone1-nas1-tcp-8000",
+      "port": 8000,
+      "verdict": "unexpected_unreachability"
+    },
+    {
+      "source": "tcp.laptop1-printer1-tcp-9100",
+      "destination": "tcp.laptop1-printer1-tcp-9100",
+      "port": 9100,
+      "verdict": "unexpected_unreachability"
+    },
+    {
+      "source": "tcp.desktop1-printer1-tcp-9100",
+      "destination": "tcp.desktop1-printer1-tcp-9100",
+      "port": 9100,
+      "verdict": "unexpected_unreachability"
+    },
+    {
+      "source": "tcp.phone1-printer1-tcp-9100",
+      "destination": "tcp.phone1-printer1-tcp-9100",
+      "port": 9100,
+      "verdict": "unexpected_unreachability"
+    },
+    {
+      "source": "tcp.laptop1-camera1-tcp-8081",
+      "destination": "tcp.laptop1-camera1-tcp-8081",
+      "port": 8081,
+      "verdict": "unexpected_unreachability"
+    },
+    {
+      "source": "tcp.desktop1-camera1-tcp-8081",
+      "destination": "tcp.desktop1-camera1-tcp-8081",
+      "port": 8081,
+      "verdict": "unexpected_unreachability"
+    },
+    {
+      "source": "tcp.phone1-camera1-tcp-8081",
+      "destination": "tcp.phone1-camera1-tcp-8081",
+      "port": 8081,
+      "verdict": "unexpected_unreachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

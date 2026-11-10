@@ -201,7 +201,13 @@ def lab_session(bundle, output, min_free_mib=2048, maximum=500, rate=100, wan=Fa
         checked_links = {"links": [*links["links"], {"node1_interface": "v3-wan0", "node2_interface": "v3-wan1"}]}
     preflight(network, checked_links, {"sources": []})
     deps = _load_dependencies()
-    router, policy_commands = deps.compile_policy(network, links, bundle.policy)
+    policy_router, policy_commands = deps.compile_policy(network, links, bundle.policy)
+    routers = [node["name"] for node in network["nodes"] if node["type"] == "router"]
+    if len(routers) != 1:
+        raise SetupError("The v3 lab requires exactly one topology router")
+    router = routers[0]
+    if policy_router is not None and policy_router != router:
+        raise SetupError("Policy compiler router does not match the topology router")
     net = deps.Mininet(controller=None, switch=deps.OVSSwitch)
     nodes, processes, logs = {}, [], []
     runtime = Runtime(nodes, guard, output, processes, logs, maximum, rate, firewall_backend)

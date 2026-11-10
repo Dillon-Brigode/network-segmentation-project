@@ -1,0 +1,122 @@
+# Campaign evaluation: v3-campaign-2500-20261109
+
+Generated 2026-11-10T03:12:47.309787+00:00 from `/home/dev/info-sec-netfish/Reports/v3-campaign-2500-20261109` (v3_mutation_campaign). Scope: Configuration-labeled actual-endpoint TCP and fixed v3 protocol checks.
+
+## Clean controls
+
+| Configuration | Runs | Clean runs | Runs with false alerts | Incomplete runs | Evaluated probes | False alerts | Probe false-alert rate |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| large | 1 | 1 | 0 | 0 | 95 | 0 | 0.000 |
+| large | 1 | 1 | 0 | 0 | 95 | 0 | 0.000 |
+| large | 1 | 1 | 0 | 0 | 93 | 0 | 0.000 |
+| large | 1 | 1 | 0 | 0 | 91 | 0 | 0.000 |
+| large | 1 | 1 | 0 | 0 | 91 | 0 | 0.000 |
+| large | 1 | 1 | 0 | 0 | 91 | 0 | 0.000 |
+| large | 1 | 1 | 0 | 0 | 95 | 0 | 0.000 |
+
+## Detection by class (all configurations)
+
+| Class | Attempted | Observable | Observable w/ complete evidence | Detected | Partial | Missed | Inconclusive | Unexpected | Control-loss only | Unobservable | Evidence missing | Detection rate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ACCESS_VLAN_REASSIGN | 26 | 26 | 19 | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 |
+| TRUNK_VLAN_REMOVE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | n/a |
+| TRUNK_VLAN_ADD | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 | n/a |
+| TRUNK_VLAN_REPLACE | 24 | 24 | 17 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 |
+| TRUNK_TO_ACCESS | 16 | 16 | 12 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 |
+| HOST_GATEWAY_WRONG | 27 | 23 | 23 | 23 | 0 | 0 | 1 | 0 | 0 | 4 | 0 | 1.000 |
+| HOST_PREFIX_CHANGE | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | 0 | n/a |
+| ROUTER_GATEWAY_CHANGE | 16 | 16 | 11 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1.000 |
+| ROUTER_PREFIX_CHANGE | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | 0 | n/a |
+| POLICY_ACTION_FLIP | 24 | 18 | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 1.000 |
+| DEFAULT_ACTION_FLIP | 4 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 |
+| POLICY_DELETE | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | 0 | n/a |
+| POLICY_DIRECTION_REVERSE | 30 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 26 | 0 | 1.000 |
+| POLICY_HOST_ENDPOINT_REPLACE | 21 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 19 | 0 | 1.000 |
+| POLICY_VLAN_ENDPOINT_REPLACE | 26 | 11 | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 15 | 0 | 1.000 |
+| POLICY_PROTOCOL_SWAP | 26 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 1.000 |
+| POLICY_PORT_REPLACE | 9 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 8 | 0 | 1.000 |
+| POLICY_PORT_RESTRICTION_REMOVE | 24 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 1.000 |
+| POLICY_PORT_LIST_REMOVE | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | n/a |
+| POLICY_PORT_LIST_ADD | 5 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1.000 |
+| POLICY_ORDER_SWAP | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | n/a |
+| FIREWALL_DISABLE | 4 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 |
+| MDNS_REFLECTOR_SCOPE_LEAK | 2 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1.000 |
+| MDNS_SERVICE_FILTER_LEAK | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | n/a |
+| UPNP_UNTRUSTED_CLIENT_MAPPING | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | n/a |
+| UPNP_THIRD_PARTY_MAPPING | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | n/a |
+| IGMP_NONMEMBER_FLOOD | 6 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 1.000 |
+| IGMP_INTERVLAN_FORWARD_LEAK | 2 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1.000 |
+| HAIRPIN_SOURCE_SCOPE_BYPASS | 3 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 1.000 |
+| HAIRPIN_WRONG_BACKEND | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 |
+
+### large
+
+| Class | Attempted | Observable | Observable w/ complete evidence | Detected | Partial | Missed | Inconclusive | Unexpected | Control-loss only | Unobservable | Evidence missing | Detection rate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ACCESS_VLAN_REASSIGN | 26 | 26 | 19 | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 |
+| TRUNK_VLAN_ADD | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 | n/a |
+| TRUNK_VLAN_REPLACE | 24 | 24 | 17 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 |
+| TRUNK_TO_ACCESS | 16 | 16 | 12 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 |
+| HOST_GATEWAY_WRONG | 27 | 23 | 23 | 23 | 0 | 0 | 1 | 0 | 0 | 4 | 0 | 1.000 |
+| HOST_PREFIX_CHANGE | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | 0 | n/a |
+| ROUTER_GATEWAY_CHANGE | 16 | 16 | 11 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1.000 |
+| ROUTER_PREFIX_CHANGE | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | 0 | n/a |
+| POLICY_ACTION_FLIP | 24 | 18 | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 1.000 |
+| DEFAULT_ACTION_FLIP | 4 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 |
+| POLICY_DELETE | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | 0 | n/a |
+| POLICY_DIRECTION_REVERSE | 30 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 26 | 0 | 1.000 |
+| POLICY_HOST_ENDPOINT_REPLACE | 21 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 19 | 0 | 1.000 |
+| POLICY_VLAN_ENDPOINT_REPLACE | 26 | 11 | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 15 | 0 | 1.000 |
+| POLICY_PROTOCOL_SWAP | 26 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 1.000 |
+| POLICY_PORT_REPLACE | 9 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 8 | 0 | 1.000 |
+| POLICY_PORT_RESTRICTION_REMOVE | 24 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 1.000 |
+| POLICY_PORT_LIST_REMOVE | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | n/a |
+| POLICY_PORT_LIST_ADD | 5 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1.000 |
+| FIREWALL_DISABLE | 4 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 |
+| MDNS_REFLECTOR_SCOPE_LEAK | 2 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1.000 |
+| IGMP_NONMEMBER_FLOOD | 6 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 1.000 |
+| IGMP_INTERVLAN_FORWARD_LEAK | 2 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1.000 |
+| HAIRPIN_SOURCE_SCOPE_BYPASS | 3 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 1.000 |
+| HAIRPIN_WRONG_BACKEND | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 |
+
+### medium
+
+| Class | Attempted | Observable | Observable w/ complete evidence | Detected | Partial | Missed | Inconclusive | Unexpected | Control-loss only | Unobservable | Evidence missing | Detection rate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+### small
+
+| Class | Attempted | Observable | Observable w/ complete evidence | Detected | Partial | Missed | Inconclusive | Unexpected | Control-loss only | Unobservable | Evidence missing | Detection rate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+## Mutation case outcomes
+
+| Outcome | Cases |
+| --- | --- |
+| detected | 163 |
+| evidence_missing | 1 |
+| inconclusive | 1 |
+| no_effect_confirmed | 240 |
+| not_run | 2094 |
+| unexpected_findings | 1 |
+
+## Reading these tables
+
+- Detection rate = detected / observable cases with complete evidence; the second denominator (observable attempted) is in `classes.csv`.
+- Observable: the expected-effect label predicts at least one changed verdict in the scanned scope.
+- Control-loss only: the label predicts only a lost local service control (reported inconclusive).
+- Unobservable: no planned cell changes; the case is a true negative for this scope, not a miss.
+- Unexpected: violations outside the predicted cells; investigate the label and the run.
+
+## Limitations
+
+- Detection means the saved report contains exactly the violation cells predicted for the injected mutation in the dedicated-observer TCP scope; it is not root-cause attribution.
+- Expected effects are model predictions from configuration (see label basis); a disagreement between a label and a live run is evidence to investigate on both sides.
+- Unobservable mutations produce no planned-cell change and are reported separately; they are neither detections nor misses.
+- Elapsed seconds include lab setup, probing, verification, and teardown; they are not time-to-detect.
+- One clean baseline per batch is an observation of zero false alerts in that run, not a general false-positive rate; repeat clean controls to estimate one.
+- These labels use actual named endpoints, not the older dedicated-observer scope.
+- Pending cases remain in cases.csv as not_run and are excluded from attempted-class denominators.
+- TCP evidence is independently reclassified; protocol scoring uses the scanner's protocol interpretation.
+- Expected protocol effects apply to fixed probe roles; mutations of unprobed roles are unobservable.
+- Readiness-to-alert timestamps are not fault-injection-to-alert latency.

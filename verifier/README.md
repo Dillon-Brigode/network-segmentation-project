@@ -162,6 +162,13 @@ A violation on an unrelated cell never counts as detecting the injected fault.
 
 ## Campaign evaluation
 
+The [generated v3 campaign](../v3/CAMPAIGN.md) is also supported. It preserves
+actual-endpoint TCP and protocol intent, configuration-derived expected-effect
+labels, raw scanner evidence, and resumable per-case attempts. Its adapter
+reuses the forwarding model, classifier, detection matcher, and report tables;
+protocol interpretation comes from scanner v3. This is separate from the
+older dedicated-observer TCP scope described above.
+
 ```bash
 python3 -m verifier campaign Reports/netfish-all-fast.e8WNUL -o /tmp/evaluation
 ```

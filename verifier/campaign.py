@@ -35,6 +35,7 @@ CASE_FIELDS = (
     "expected_violations", "matched", "missed", "inconclusive_cells", "unexpected", "evidence_complete",
     "total", "evaluated", "inconclusive", "violations", "security_violations", "availability_violations",
     "elapsed_seconds", "scanner_exit_code", "errors", "notes",
+    "implementation_hash",
 )
 CLASS_FIELDS = (
     "configuration", "rule", "category", "attempted", "evidence_complete", "observable", "observable_complete",
@@ -279,6 +280,8 @@ def aggregate_classes(cases: list[dict[str, Any]], configuration: str, rules: li
         observable_complete = sum(1 for case in selected
                                   if case["observability"] == "observable" and case.get("evidence_complete"))
         detected = sum(outcomes[name] for name in DETECTION_OUTCOMES)
+        detected_complete = sum(1 for case in selected if case["outcome"] in DETECTION_OUTCOMES
+                                and case["observability"] == "observable" and case.get("evidence_complete"))
         elapsed = [case["elapsed_seconds"] for case in selected if isinstance(case.get("elapsed_seconds"), (int, float))]
         rows.append({
             "configuration": configuration, "rule": rule,
@@ -294,7 +297,7 @@ def aggregate_classes(cases: list[dict[str, Any]], configuration: str, rules: li
             "unobservable": observability["unobservable"], "no_effect_confirmed": outcomes["no_effect_confirmed"],
             "evidence_missing": outcomes["evidence_missing"], "unsupported": outcomes["unsupported"],
             "label_errors": outcomes["label_error"],
-            "detection_rate": _ratio(detected, observable_complete),
+            "detection_rate": _ratio(detected_complete, observable_complete),
             "detection_rate_all_attempts": _ratio(detected, observability["observable"]),
             "elapsed_median_seconds": round(statistics.median(elapsed), 3) if elapsed else None,
         })
@@ -311,6 +314,9 @@ def evaluate(directory: str | Path) -> dict[str, Any]:
         return evaluate_suite(directory, summary)
     if summary.get("kind") == "fixed_protocol_fixture_tests":
         return evaluate_v3_suite(directory, summary)
+    if summary.get("kind") == "v3_mutation_campaign":
+        from .v3_campaign import evaluate_campaign
+        return evaluate_campaign(directory)
     if summary.get("format_version") == 2 and "cases" in summary:
         return evaluate_batch(directory, summary)
     raise ValueError("Unrecognized campaign layout; expected a v2 batch, a v2 suite root, or a v3 suite")

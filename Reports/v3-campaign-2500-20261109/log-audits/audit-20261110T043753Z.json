@@ -1,0 +1,185 @@
+{
+  "audited_at": "2026-11-10T04:37:53.596581+00:00",
+  "campaign_status": "running",
+  "runner_alive": true,
+  "snapshot_updated_at": "2026-11-10T04:37:32.016769+00:00",
+  "counts": {
+    "completed": 549,
+    "error": 1,
+    "running": 1,
+    "pending": 1949
+  },
+  "completed_by_network": {
+    "large": 549
+  },
+  "completed_outcomes": {
+    "detected": 223,
+    "no_effect_confirmed": 324,
+    "inconclusive": 1,
+    "unexpected_findings": 1
+  },
+  "conclusive_detections": 190,
+  "detections_with_incomplete_evidence": 33,
+  "completed_cleanup_failures": [],
+  "completed_scanner_resource_errors": [],
+  "baseline_controls": [
+    {
+      "context": "large-hairpin_source_scope_bypass",
+      "attempt": "runs/baseline-large-hairpin_source_scope_bypass/1794263610637111674",
+      "counts": {
+        "pass": 95
+      },
+      "completed": true,
+      "cleanup_stopped": true
+    },
+    {
+      "context": "large-hairpin_source_scope_bypass",
+      "attempt": "runs/baseline-large-hairpin_source_scope_bypass/1794265361467147822",
+      "counts": {
+        "pass": 95
+      },
+      "completed": true,
+      "cleanup_stopped": true
+    },
+    {
+      "context": "large-hairpin_wrong_backend",
+      "attempt": "runs/baseline-large-hairpin_wrong_backend/1794268203682685968",
+      "counts": {
+        "pass": 93
+      },
+      "completed": true,
+      "cleanup_stopped": true
+    },
+    {
+      "context": "large-igmp_intervlan_forward_leak",
+      "attempt": "runs/baseline-large-igmp_intervlan_forward_leak/1794268254098820066",
+      "counts": {
+        "pass": 91
+      },
+      "completed": true,
+      "cleanup_stopped": true
+    },
+    {
+      "context": "large-igmp_nonmember_flood",
+      "attempt": "runs/baseline-large-igmp_nonmember_flood/1794270979043692127",
+      "counts": {
+        "pass": 91
+      },
+      "completed": true,
+      "cleanup_stopped": true
+    },
+    {
+      "context": "large-igmp_nonmember_flood",
+      "attempt": "runs/baseline-large-igmp_nonmember_flood/1794273412162220257",
+      "counts": {
+        "pass": 91
+      },
+      "completed": true,
+      "cleanup_stopped": true
+    },
+    {
+      "context": "large-mdns_reflector_scope_leak",
+      "attempt": "runs/baseline-large-mdns_reflector_scope_leak/1794276850823397450",
+      "counts": {
+        "pass": 95
+      },
+      "completed": true,
+      "cleanup_stopped": true
+    },
+    {
+      "context": "large-mdns_service_filter_leak",
+      "attempt": "runs/baseline-large-mdns_service_filter_leak/1794280888680526522",
+      "counts": {
+        "pass": 94
+      },
+      "completed": true,
+      "cleanup_stopped": true
+    },
+    {
+      "context": "large-policy_order_swap",
+      "attempt": "runs/baseline-large-policy_order_swap/1794284743060924140",
+      "counts": {
+        "pass": 94
+      },
+      "completed": true,
+      "cleanup_stopped": true
+    }
+  ],
+  "anomalies": [
+    {
+      "case_id": "029ec7a2169a2987f982a2e2b38149e76e2114340992b6000dc1be38563819a1",
+      "rule": "HOST_GATEWAY_WRONG",
+      "context": "large-hairpin_source_scope_bypass",
+      "outcome": "inconclusive",
+      "verification": "runs/029ec7a2169a2987f982a2e2b38149e76e2114340992b6000dc1be38563819a1/1794265470770463747/verification.json",
+      "details": {
+        "mutation_id": "host-gateway-wrong-fd7599e38b44",
+        "rule": "HOST_GATEWAY_WRONG",
+        "observability": "unobservable",
+        "outcome": "inconclusive",
+        "expected_violations": 0,
+        "matched": 0,
+        "missed": 0,
+        "inconclusive": 0,
+        "unexpected": 0,
+        "evidence_complete": false,
+        "matched_cells": [],
+        "missed_cells": [],
+        "inconclusive_cells": [],
+        "unexpected_cells": [],
+        "notes": [
+          "verification evidence is incomplete; inspect report errors and inconclusive counts"
+        ]
+      }
+    },
+    {
+      "case_id": "e95730eaf4921df39fd4291dada4b07618e158d26107dd951051a250772fe1a3",
+      "rule": "POLICY_PORT_REPLACE",
+      "context": "large-hairpin_source_scope_bypass",
+      "outcome": "unexpected_findings",
+      "verification": "runs/e95730eaf4921df39fd4291dada4b07618e158d26107dd951051a250772fe1a3/1794266919566514019/verification.json",
+      "details": {
+        "mutation_id": "policy-port-replace-9b16e826f947",
+        "rule": "POLICY_PORT_REPLACE",
+        "observability": "unobservable",
+        "outcome": "unexpected_findings",
+        "expected_violations": 0,
+        "matched": 0,
+        "missed": 0,
+        "inconclusive": 0,
+        "unexpected": 1,
+        "evidence_complete": true,
+        "matched_cells": [],
+        "missed_cells": [],
+        "inconclusive_cells": [],
+        "unexpected_cells": [
+          {
+            "source": "tcp.client6-api1-tcp-8080",
+            "destination": "tcp.client6-api1-tcp-8080",
+            "port": 8080,
+            "verdict": "unexpected_unreachability",
+            "expected": "allow"
+          }
+        ],
+        "notes": []
+      }
+    }
+  ],
+  "setup_errors": [
+    {
+      "case_id": "0263de1001553d8d71f13842c47aee8a664dd891dd96983e1870d8a05ce45077",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "context": "large-igmp_nonmember_flood",
+      "error": "SetupError: router1: OSError: [Errno 99] Cannot assign requested address",
+      "attempts": [
+        "runs/0263de1001553d8d71f13842c47aee8a664dd891dd96983e1870d8a05ce45077/1794275860220178172"
+      ]
+    }
+  ],
+  "conclusions": [
+    "The campaign is progressing and successful baseline controls are clean.",
+    "Expected violation cells are matched, with incomplete evidence reported separately.",
+    "One unexpected allowed-path timeout and one fixture startup error need focused follow-up.",
+    "All completed cases so far are on the large topology; medium and small results are pending."
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "name": "twenty-device-office-lab",
+  "nodes": [
+    {
+      "name": "client1",
+      "type": "host",
+      "ip": "192.168.10.10/24",
+      "default_route": "via 192.168.10.1",
+      "role": "workstation",
+      "services": []
+    },
+    {
+      "name": "client2",
+      "type": "host",
+      "ip": "192.168.10.11/24",
+      "default_route": "via 192.168.10.1",
+      "role": "workstation",
+      "services": []
+    },
+    {
+      "name": "client3",
+      "type": "host",
+      "ip": "192.168.10.12/24",
+      "default_route": "via 192.168.10.1",
+      "role": "workstation",
+      "services": []
+    },
+    {
+      "name": "client4",
+      "type": "host",
+      "ip": "192.168.10.13/24",
+      "default_route": "via 192.168.10.1",
+      "role": "workstation",
+      "services": []
+    },
+    {
+      "name": "client5",
+      "type": "host",
+      "ip": "192.168.10.14/24",
+      "default_route": "via 192.168.10.1",
+      "role": "workstation",
+      "services": []
+    },
+    {
+      "name": "client6",
+      "type": "host",
+      "ip": "192.168.10.15/24",
+      "default_route": "via 192.168.10.1",
+      "role": "workstation",
+      "services": []
+    },
+    {
+      "name": "web1",
+      "type": "host",
+      "ip": "192.168.20.10/24",
+      "default_route": "via 192.168.20.1",
+      "role": "web server",
+      "services": [
+        {
+          "name": "http-test",
+          "protocol": "tcp",
+          "port": 80,
+          "command": [
+            "python3",
+            "-m",
+            "http.server",
+            "80",
+            "--bind",
+            "192.168.20.10",
+            "--directory",
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "api1",
+      "type": "host",
+      "ip": "192.168.20.11/24",
+      "default_route": "via 192.168.20.1",
+      "role": "API test endpoint",
+      "services": [
+        {
+          "name": "http-test",
+          "protocol": "tcp",
+          "port": 8080,
+          "command": [
+            "python3",
+            "-m",
+            "http.server",
+            "8080",
+            "--bind",
+            "192.168.20.11",
+            "--directory",
+            "."
+          ]
+        },
+        {
+          "name": "v3-application",
+          "protocol": "tcp",
+          "port": 47080
+        }
+      ]
+    },
+    {
+      "name": "files1",
+      "type": "host",
+      "ip": "192.168.20.12/24",
+      "default_route": "via 192.168.20.1",
+      "role": "file server",
+      "services": [
+        {
+          "name": "http-test",
+          "protocol": "tcp",
+          "port": 8000,
+          "command": [
+            "python3",
+            "-m",
+            "http.server",
+            "8000",
+            "--bind",
+            "192.168.20.12",
+            "--directory",
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "echo1",
+      "type": "host",
+      "ip": "192.168.20.13/24",
+      "default_route": "via 192.168.20.1",
+      "role": "TCP echo server",
+      "services": [
+        {
+          "name": "tcp-echo",
+          "protocol": "tcp",
+          "port": 9000,
+          "command": [
+            "python3",
+            "-u",
+            "-c",
+            "import socketserver; H=type('Echo',(socketserver.BaseRequestHandler,),{'handle':lambda self:self.request.sendall(self.request.recv(4096))}); socketserver.TCPServer.allow_reuse_address=True; socketserver.TCPServer(('192.168.20.13',9000),H).serve_forever()"
+          ]
+        },
+        {
+          "name": "v3-application",
+          "protocol": "tcp",
+          "port": 47080
+        }
+      ]
+    },
+    {
+      "name": "admin1",
+      "type": "host",
+      "ip": "192.168.30.10/24",
+      "default_route": "via 192.168.30.1",
+      "role": "admin workstation",
+      "services": []
+    },
+    {
+      "name": "monitor1",
+      "type": "host",
+      "ip": "192.168.30.11/24",
+      "default_route": "via 192.168.30.1",
+      "role": "monitoring test endpoint",
+      "services": [
+        {
+          "name": "http-test",
+          "protocol": "tcp",
+          "port": 9090,
+          "command": [
+            "python3",
+            "-m",
+            "http.server",
+            "9090",
+            "--bind",
+            "192.168.30.11",
+            "--directory",
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sensor1",
+      "type": "host",
+      "ip": "192.168.40.10/24",
+      "default_route": "via 192.168.40.1",
+      "role": "UDP echo sensor",
+      "services": [
+        {
+          "name": "udp-echo",
+          "protocol": "udp",
+          "port": 9999,
+          "command": [
+            "python3",
+            "-u",
+            "-c",
+            "import socketserver; H=type('Echo',(socketserver.BaseRequestHandler,),{'handle':lambda self:self.request[1].sendto(self.request[0],self.client_address)}); socketserver.UDPServer(('192.168.40.10',9999),H).serve_forever()"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "camera1",
+      "type": "host",
+      "ip": "192.168.40.11/24",
+      "default_route": "via 192.168.40.1",
+      "role": "camera HTTP test endpoint",
+      "services": [
+        {
+          "name": "http-test",
+          "protocol": "tcp",
+          "port": 8081,
+          "command": [
+            "python3",
+            "-m",
+            "http.server",
+            "8081",
+            "--bind",
+            "192.168.40.11",
+            "--directory",
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "iot1",
+      "type": "host",
+      "ip": "192.168.40.12/24",
+      "default_route": "via 192.168.40.10",
+      "role": "IoT client",
+      "services": []
+    },
+    {
+      "name": "router1",
+      "type": "router"
+    },
+    {
+      "name": "s1",
+      "type": "switch"
+    },
+    {
+      "name": "s2",
+      "type": "switch"
+    },
+    {
+      "name": "s3",
+      "type": "switch"
+    },
+    {
+      "name": "s4",
+      "type": "switch"
+    }
+  ],
+  "protocol_services": {
+    "nat_reflection": [
+      {
+        "router": "router1",
+        "protocol": "tcp",
+        "external_port": 48080,
+        "backend": "api1",
+        "backend_port": 47080,
+        "source_vlans": [
+          10
+        ]
+      }
+    ]
+  }
+}

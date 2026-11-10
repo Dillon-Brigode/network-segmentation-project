@@ -197,8 +197,21 @@ class Scenario:
             if self.recipe["id"] == "IGMP_NONMEMBER_FLOOD":
                 role = self.roles["nonmember"]
                 result["snooping_table"] = self.runtime.command(role["switch"], ["ovs-appctl", "mdb/show", role["switch"]])
-                result["port_flood_setting"] = self.runtime.command(role["switch"], ["ovs-vsctl", "get", "Port",
-                    role["switch_port"], "other_config:mcast-snooping-flood"])
+                # The default baseline need not have an explicit map key. Read
+                # the complete map so absence remains valid diagnostic evidence.
+                raw = self.runtime.command(role["switch"], ["ovs-vsctl", "--format=json", "--columns=other_config",
+                    "list", "Port", role["switch_port"]])
+                table = json.loads(raw)
+                if table.get("headings") != ["other_config"] or len(table.get("data", [])) != 1:
+                    raise SetupError(f"Cannot inspect multicast port {role['switch_port']}")
+                value = table["data"][0][0]
+                if not isinstance(value, list) or len(value) != 2 or value[0] != "map":
+                    raise SetupError("Invalid OVS other_config map in multicast snapshot")
+                settings = dict(value[1])
+                key = "mcast-snooping-flood"
+                result["port_other_config"] = settings
+                result["port_flood_setting"] = settings.get(key, "false")
+                result["port_flood_setting_defaulted"] = key not in settings
         return result
 
     def mdns_checks(self):

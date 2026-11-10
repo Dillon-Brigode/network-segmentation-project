@@ -182,3 +182,11 @@ Python zipapp, and optional `v3 run --scan` validation. Its
 [checkpoint](v3/SCANNER_HANDOFF.md) records implementation and test status;
 [live scanner validation](v3/scanner/VALIDATION.md) now covers all ten v3 recipes
 on small, medium and large. Physical-lab validation remains pending.
+
+The [generated v3 campaign](v3/CAMPAIGN.md) pregenerates distinct mutations from
+those existing fixture baselines, runs the scanner's endpoint TCP matrix and
+protocol checks, and evaluates the saved evidence with the verifier. It supports
+an unattended 2,500-case selection across all 30 classes, progress reports,
+preserved attempts, and resume after interruption. Live VM execution is underway;
+the runbook covers launch, safe stop/resume, logs, error recovery, and audited
+runtime repairs. Use campaign status for current progress and outcome coverage.

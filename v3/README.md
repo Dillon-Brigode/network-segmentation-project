@@ -46,12 +46,28 @@ commands are not executed; dedicated nonce/identity listeners establish service
 health and backend identity. These listeners do not implement full printers,
 SSH servers, or other application protocols advertised by the discovery tests.
 
-The first two fixtures call the existing `PermutationEngine` and save its actual
-mutation. The other eight are explicit runtime recipes; passing the old JSON
-validator does not establish support for their daemon/kernel behavior.
+All ten fixtures call the existing `PermutationEngine` and save its actual
+mutation. Protocol settings are rendered into the daemons and kernel rules;
+passing the JSON validator alone does not establish their live behavior.
 `intent.json` freezes desired behavior. `expected_fault.json` identifies the
 fault being demonstrated. Fault-phase test assertions intentionally check for
 the expected deviation without changing the frozen desired intent.
+
+## Inventory without starting networks
+
+For a pregenerated, resumable mutation/scanner/verifier campaign, use the
+[VM campaign runbook](CAMPAIGN.md). It uses the same fixture baselines and can
+queue a 2,500-case sample or every distinct generated configuration.
+
+```bash
+python3 -B -m v3.inventory -o Reports/v3-mutation-inventory.json
+```
+
+This enumerates all applicable engine rules on each existing fixture baseline
+and deduplicates the resulting network/links/policy bundles by content hash.
+It distinguishes the broader mutation space from the fixed runner's ten
+selected recipes on three configurations. Inventory counts do not establish
+execution support or detection coverage for arbitrary mutations.
 
 ## Prepare without root
 
@@ -229,6 +245,9 @@ runner's optional `--scan` flag checks scanner baseline/fault/restored behavior
 without changing historical evidence. [Live scanner validation](scanner/VALIDATION.md)
 now records all 30 configuration/recipe pairs with expected scanner findings,
 clean baseline/restored phases and successful teardown. Physical-lab validation
-and a general 30-class mutation/verifier campaign remain future work.
+remains pending. The [generated-mutation campaign](CAMPAIGN.md) connects the
+engine, this scanner, and the verifier for broader VM evaluation. Live execution
+is underway; its results are recorded separately from the fixed recipes. The
+runbook includes background launch, safe stop/resume, and error recovery.
 Development checkpoints and resume instructions are in
 [SCANNER_HANDOFF.md](SCANNER_HANDOFF.md).
