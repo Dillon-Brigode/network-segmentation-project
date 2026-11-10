@@ -1,0 +1,1615 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "host.laptop1": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253927
+      }
+    },
+    "host.desktop1": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253929
+      }
+    },
+    "host.phone1": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253931
+      }
+    },
+    "host.nas1": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253933
+      }
+    },
+    "host.media1": {
+      "ip": "192.168.2.11",
+      "interface": "media1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253935
+      }
+    },
+    "host.printer1": {
+      "ip": "192.168.2.12",
+      "interface": "printer1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253937
+      }
+    },
+    "host.thermo1": {
+      "ip": "192.168.3.10",
+      "interface": "thermo1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253939
+      }
+    },
+    "host.doorbell1": {
+      "ip": "192.168.3.11",
+      "interface": "doorbell1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253941
+      }
+    },
+    "host.guest1": {
+      "ip": "192.168.4.10",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253943
+      }
+    },
+    "host.guest2": {
+      "ip": "192.168.4.11",
+      "interface": "guest2-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253945
+      }
+    },
+    "fixture.client": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253929
+      }
+    },
+    "fixture.peer": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253927
+      }
+    },
+    "fixture.nonmember": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253931
+      }
+    },
+    "fixture.server": {
+      "ip": "192.168.2.11",
+      "interface": "media1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253935
+      }
+    },
+    "fixture.alternate": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253933
+      }
+    },
+    "fixture.restricted": {
+      "ip": "192.168.4.10",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1253943
+      }
+    }
+  },
+  "checks": [
+    {
+      "kind": "tcp",
+      "host": "192.168.2.10",
+      "port": 8000,
+      "id": "tcp.health-nas1-tcp-8000",
+      "source": "host.nas1",
+      "expect": true,
+      "classes": [],
+      "controls": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.10",
+      "port": 8000,
+      "id": "tcp.laptop1-nas1-tcp-8000",
+      "source": "host.laptop1",
+      "expect": true,
+      "controls": [
+        "tcp.health-nas1-tcp-8000"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.10",
+      "port": 8000,
+      "id": "tcp.desktop1-nas1-tcp-8000",
+      "source": "host.desktop1",
+      "expect": true,
+      "controls": [
+        "tcp.health-nas1-tcp-8000"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.10",
+      "port": 8000,
+      "id": "tcp.phone1-nas1-tcp-8000",
+      "source": "host.phone1",
+      "expect": false,
+      "controls": [
+        "tcp.health-nas1-tcp-8000"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.10",
+      "port": 8000,
+      "id": "tcp.media1-nas1-tcp-8000",
+      "source": "host.media1",
+      "expect": true,
+      "controls": [
+        "tcp.health-nas1-tcp-8000"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.10",
+      "port": 8000,
+      "id": "tcp.printer1-nas1-tcp-8000",
+      "source": "host.printer1",
+      "expect": true,
+      "controls": [
+        "tcp.health-nas1-tcp-8000"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.10",
+      "port": 8000,
+      "id": "tcp.thermo1-nas1-tcp-8000",
+      "source": "host.thermo1",
+      "expect": false,
+      "controls": [
+        "tcp.health-nas1-tcp-8000"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.10",
+      "port": 8000,
+      "id": "tcp.doorbell1-nas1-tcp-8000",
+      "source": "host.doorbell1",
+      "expect": true,
+      "controls": [
+        "tcp.health-nas1-tcp-8000"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.10",
+      "port": 8000,
+      "id": "tcp.guest1-nas1-tcp-8000",
+      "source": "host.guest1",
+      "expect": false,
+      "controls": [
+        "tcp.health-nas1-tcp-8000"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.10",
+      "port": 8000,
+      "id": "tcp.guest2-nas1-tcp-8000",
+      "source": "host.guest2",
+      "expect": false,
+      "controls": [
+        "tcp.health-nas1-tcp-8000"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.11",
+      "port": 8200,
+      "id": "tcp.health-media1-tcp-8200",
+      "source": "host.media1",
+      "expect": true,
+      "classes": [],
+      "controls": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.11",
+      "port": 8200,
+      "id": "tcp.laptop1-media1-tcp-8200",
+      "source": "host.laptop1",
+      "expect": true,
+      "controls": [
+        "tcp.health-media1-tcp-8200"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.11",
+      "port": 8200,
+      "id": "tcp.desktop1-media1-tcp-8200",
+      "source": "host.desktop1",
+      "expect": true,
+      "controls": [
+        "tcp.health-media1-tcp-8200"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.11",
+      "port": 8200,
+      "id": "tcp.phone1-media1-tcp-8200",
+      "source": "host.phone1",
+      "expect": true,
+      "controls": [
+        "tcp.health-media1-tcp-8200"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.11",
+      "port": 8200,
+      "id": "tcp.nas1-media1-tcp-8200",
+      "source": "host.nas1",
+      "expect": true,
+      "controls": [
+        "tcp.health-media1-tcp-8200"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.11",
+      "port": 8200,
+      "id": "tcp.printer1-media1-tcp-8200",
+      "source": "host.printer1",
+      "expect": true,
+      "controls": [
+        "tcp.health-media1-tcp-8200"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.11",
+      "port": 8200,
+      "id": "tcp.thermo1-media1-tcp-8200",
+      "source": "host.thermo1",
+      "expect": false,
+      "controls": [
+        "tcp.health-media1-tcp-8200"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.11",
+      "port": 8200,
+      "id": "tcp.doorbell1-media1-tcp-8200",
+      "source": "host.doorbell1",
+      "expect": false,
+      "controls": [
+        "tcp.health-media1-tcp-8200"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.11",
+      "port": 8200,
+      "id": "tcp.guest1-media1-tcp-8200",
+      "source": "host.guest1",
+      "expect": true,
+      "controls": [
+        "tcp.health-media1-tcp-8200"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.11",
+      "port": 8200,
+      "id": "tcp.guest2-media1-tcp-8200",
+      "source": "host.guest2",
+      "expect": false,
+      "controls": [
+        "tcp.health-media1-tcp-8200"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.12",
+      "port": 9100,
+      "id": "tcp.health-printer1-tcp-9100",
+      "source": "host.printer1",
+      "expect": true,
+      "classes": [],
+      "controls": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.12",
+      "port": 9100,
+      "id": "tcp.laptop1-printer1-tcp-9100",
+      "source": "host.laptop1",
+      "expect": true,
+      "controls": [
+        "tcp.health-printer1-tcp-9100"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.12",
+      "port": 9100,
+      "id": "tcp.desktop1-printer1-tcp-9100",
+      "source": "host.desktop1",
+      "expect": true,
+      "controls": [
+        "tcp.health-printer1-tcp-9100"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.12",
+      "port": 9100,
+      "id": "tcp.phone1-printer1-tcp-9100",
+      "source": "host.phone1",
+      "expect": true,
+      "controls": [
+        "tcp.health-printer1-tcp-9100"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.12",
+      "port": 9100,
+      "id": "tcp.nas1-printer1-tcp-9100",
+      "source": "host.nas1",
+      "expect": true,
+      "controls": [
+        "tcp.health-printer1-tcp-9100"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.12",
+      "port": 9100,
+      "id": "tcp.media1-printer1-tcp-9100",
+      "source": "host.media1",
+      "expect": true,
+      "controls": [
+        "tcp.health-printer1-tcp-9100"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.12",
+      "port": 9100,
+      "id": "tcp.thermo1-printer1-tcp-9100",
+      "source": "host.thermo1",
+      "expect": false,
+      "controls": [
+        "tcp.health-printer1-tcp-9100"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.12",
+      "port": 9100,
+      "id": "tcp.doorbell1-printer1-tcp-9100",
+      "source": "host.doorbell1",
+      "expect": false,
+      "controls": [
+        "tcp.health-printer1-tcp-9100"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.12",
+      "port": 9100,
+      "id": "tcp.guest1-printer1-tcp-9100",
+      "source": "host.guest1",
+      "expect": true,
+      "controls": [
+        "tcp.health-printer1-tcp-9100"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.12",
+      "port": 9100,
+      "id": "tcp.guest2-printer1-tcp-9100",
+      "source": "host.guest2",
+      "expect": true,
+      "controls": [
+        "tcp.health-printer1-tcp-9100"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.3.11",
+      "port": 8081,
+      "id": "tcp.health-doorbell1-tcp-8081",
+      "source": "host.doorbell1",
+      "expect": true,
+      "classes": [],
+      "controls": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.3.11",
+      "port": 8081,
+      "id": "tcp.laptop1-doorbell1-tcp-8081",
+      "source": "host.laptop1",
+      "expect": true,
+      "controls": [
+        "tcp.health-doorbell1-tcp-8081"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.3.11",
+      "port": 8081,
+      "id": "tcp.desktop1-doorbell1-tcp-8081",
+      "source": "host.desktop1",
+      "expect": true,
+      "controls": [
+        "tcp.health-doorbell1-tcp-8081"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.3.11",
+      "port": 8081,
+      "id": "tcp.phone1-doorbell1-tcp-8081",
+      "source": "host.phone1",
+      "expect": true,
+      "controls": [
+        "tcp.health-doorbell1-tcp-8081"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.3.11",
+      "port": 8081,
+      "id": "tcp.nas1-doorbell1-tcp-8081",
+      "source": "host.nas1",
+      "expect": false,
+      "controls": [
+        "tcp.health-doorbell1-tcp-8081"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.3.11",
+      "port": 8081,
+      "id": "tcp.media1-doorbell1-tcp-8081",
+      "source": "host.media1",
+      "expect": false,
+      "controls": [
+        "tcp.health-doorbell1-tcp-8081"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.3.11",
+      "port": 8081,
+      "id": "tcp.printer1-doorbell1-tcp-8081",
+      "source": "host.printer1",
+      "expect": false,
+      "controls": [
+        "tcp.health-doorbell1-tcp-8081"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.3.11",
+      "port": 8081,
+      "id": "tcp.thermo1-doorbell1-tcp-8081",
+      "source": "host.thermo1",
+      "expect": true,
+      "controls": [
+        "tcp.health-doorbell1-tcp-8081"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.3.11",
+      "port": 8081,
+      "id": "tcp.guest1-doorbell1-tcp-8081",
+      "source": "host.guest1",
+      "expect": false,
+      "controls": [
+        "tcp.health-doorbell1-tcp-8081"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.3.11",
+      "port": 8081,
+      "id": "tcp.guest2-doorbell1-tcp-8081",
+      "source": "host.guest2",
+      "expect": false,
+      "controls": [
+        "tcp.health-doorbell1-tcp-8081"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "id": "protocol.publisher-public",
+      "kind": "mdns",
+      "source": "fixture.server",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "nf3-d58a11f6edff4c73-public._ipp._tcp.local",
+      "expect": true,
+      "controls": [],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "protocol.publisher-private",
+      "kind": "mdns",
+      "source": "fixture.server",
+      "types": [
+        "_ssh._tcp.local"
+      ],
+      "instance": "nf3-d58a11f6edff4c73-private._ssh._tcp.local",
+      "expect": true,
+      "controls": [],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "protocol.allowed-public",
+      "kind": "mdns",
+      "source": "fixture.client",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "nf3-d58a11f6edff4c73-public._ipp._tcp.local",
+      "expect": true,
+      "controls": [
+        "protocol.publisher-public"
+      ],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "protocol.excluded-public",
+      "kind": "mdns",
+      "source": "fixture.restricted",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "nf3-d58a11f6edff4c73-public._ipp._tcp.local",
+      "expect": false,
+      "controls": [
+        "protocol.publisher-public",
+        "protocol.allowed-public"
+      ],
+      "duration": 3,
+      "classes": [
+        "MDNS_REFLECTOR_SCOPE_LEAK"
+      ],
+      "timeout": 2
+    },
+    {
+      "id": "protocol.excluded-private",
+      "kind": "mdns",
+      "source": "fixture.restricted",
+      "types": [
+        "_ssh._tcp.local"
+      ],
+      "instance": "nf3-d58a11f6edff4c73-private._ssh._tcp.local",
+      "expect": false,
+      "controls": [
+        "protocol.publisher-private",
+        "protocol.allowed-public"
+      ],
+      "duration": 3,
+      "classes": [
+        "MDNS_REFLECTOR_SCOPE_LEAK"
+      ],
+      "timeout": 2
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "workers": 4,
+    "min_free_mib": 2048
+  },
+  "origin": {
+    "baseline_hash": "3c7ff709236f18555ea695c2b2c57e0e7f342f5946422ddba103b0abeb651714",
+    "role_hosts": {
+      "client": "desktop1",
+      "peer": "laptop1",
+      "nonmember": "phone1",
+      "server": "media1",
+      "alternate": "nas1",
+      "restricted": "guest1"
+    },
+    "scope": "All declared non-fixture TCP services from actual endpoints, plus explicit protocol checks"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "protocol.restricted-mapping",
+  "kind": "upnp",
+  "classes": [
+    "UPNP_UNTRUSTED_CLIENT_MAPPING"
+  ],
+  "expected": false,
+  "started_at": "2026-11-10T19:13:51.708199+00:00",
+  "started_monotonic": 53691.901201941,
+  "evidence": {
+    "discovery": {
+      "location": "http://192.168.4.1:49152/rootDesc.xml"
+    },
+    "before": {
+      "success": false,
+      "http_status": 500,
+      "fields": {
+        "faultcode": "s:Client",
+        "faultstring": "UPnPError",
+        "errorCode": "714",
+        "errorDescription": "NoSuchEntryInArray"
+      },
+      "error_code": "714"
+    },
+    "wan_before": {
+      "connected": false,
+      "outcome": "refused",
+      "error": "[Errno 111] Connect call failed ('11.0.0.1', 48080)"
+    },
+    "add": {
+      "success": false,
+      "http_status": 500,
+      "fields": {
+        "faultcode": "s:Client",
+        "faultstring": "UPnPError",
+        "errorCode": "606",
+        "errorDescription": "Action not authorized"
+      },
+      "error_code": "606"
+    },
+    "state": {
+      "success": false,
+      "http_status": 500,
+      "fields": {
+        "faultcode": "s:Client",
+        "faultstring": "UPnPError",
+        "errorCode": "714",
+        "errorDescription": "NoSuchEntryInArray"
+      },
+      "error_code": "714"
+    },
+    "wan": {
+      "connected": false,
+      "outcome": "refused",
+      "error": "[Errno 111] Connect call failed ('11.0.0.1', 48080)"
+    },
+    "after": {
+      "success": false,
+      "http_status": 500,
+      "fields": {
+        "faultcode": "s:Client",
+        "faultstring": "UPnPError",
+        "errorCode": "714",
+        "errorDescription": "NoSuchEntryInArray"
+      },
+      "error_code": "714"
+    },
+    "cleanup_confirmed": true,
+    "nonce": "nfscan-8e3706e5e03c42b28df88137f87e7d6e"
+  },
+  "status": "pass",
+  "reason": "Observation agrees with declared intent within the observation window",
+  "completed_at": "2026-11-10T19:13:51.862999+00:00",
+  "completed_monotonic": 53692.056008842
+}

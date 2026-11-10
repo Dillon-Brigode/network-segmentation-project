@@ -1,0 +1,41 @@
+{
+  "id": "tcp.guest1-printer1-tcp-9100",
+  "kind": "tcp",
+  "classes": [
+    "ACCESS_VLAN_REASSIGN",
+    "TRUNK_VLAN_REMOVE",
+    "TRUNK_VLAN_ADD",
+    "TRUNK_VLAN_REPLACE",
+    "TRUNK_TO_ACCESS",
+    "HOST_GATEWAY_WRONG",
+    "HOST_PREFIX_CHANGE",
+    "ROUTER_GATEWAY_CHANGE",
+    "ROUTER_PREFIX_CHANGE",
+    "POLICY_ACTION_FLIP",
+    "DEFAULT_ACTION_FLIP",
+    "POLICY_DELETE",
+    "POLICY_DIRECTION_REVERSE",
+    "POLICY_HOST_ENDPOINT_REPLACE",
+    "POLICY_VLAN_ENDPOINT_REPLACE",
+    "POLICY_PROTOCOL_SWAP",
+    "POLICY_PORT_REPLACE",
+    "POLICY_PORT_RESTRICTION_REMOVE",
+    "POLICY_PORT_LIST_REMOVE",
+    "POLICY_PORT_LIST_ADD",
+    "POLICY_ORDER_SWAP",
+    "FIREWALL_DISABLE"
+  ],
+  "expected": false,
+  "started_at": "2026-11-10T21:38:04.983399+00:00",
+  "started_monotonic": 62345.176407675,
+  "evidence": {
+    "connected": false,
+    "outcome": "network_unreachable",
+    "error": "[Errno 113] Connect call failed ('192.168.2.11', 9100)",
+    "nonce": "nfscan-c09350d7817c483b9351812653087cbc"
+  },
+  "status": "inconclusive",
+  "reason": "Source has no usable route to the destination",
+  "completed_at": "2026-11-10T21:38:06.966384+00:00",
+  "completed_monotonic": 62347.15939393
+}

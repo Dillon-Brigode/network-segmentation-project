@@ -1,0 +1,41 @@
+{
+  "id": "tcp.desktop1-doorbell1-tcp-8081",
+  "kind": "tcp",
+  "classes": [
+    "ACCESS_VLAN_REASSIGN",
+    "TRUNK_VLAN_REMOVE",
+    "TRUNK_VLAN_ADD",
+    "TRUNK_VLAN_REPLACE",
+    "TRUNK_TO_ACCESS",
+    "HOST_GATEWAY_WRONG",
+    "HOST_PREFIX_CHANGE",
+    "ROUTER_GATEWAY_CHANGE",
+    "ROUTER_PREFIX_CHANGE",
+    "POLICY_ACTION_FLIP",
+    "DEFAULT_ACTION_FLIP",
+    "POLICY_DELETE",
+    "POLICY_DIRECTION_REVERSE",
+    "POLICY_HOST_ENDPOINT_REPLACE",
+    "POLICY_VLAN_ENDPOINT_REPLACE",
+    "POLICY_PROTOCOL_SWAP",
+    "POLICY_PORT_REPLACE",
+    "POLICY_PORT_RESTRICTION_REMOVE",
+    "POLICY_PORT_LIST_REMOVE",
+    "POLICY_PORT_LIST_ADD",
+    "POLICY_ORDER_SWAP",
+    "FIREWALL_DISABLE"
+  ],
+  "expected": true,
+  "started_at": "2026-11-10T18:35:07.186634+00:00",
+  "started_monotonic": 51367.379641855,
+  "evidence": {
+    "connected": false,
+    "outcome": "network_unreachable",
+    "error": "[Errno 113] Connect call failed ('192.168.3.11', 8081)",
+    "nonce": "nfscan-9113ca600f6f44b5ad293f279d9f980a"
+  },
+  "status": "violation",
+  "reason": "Expected path has no usable route while destination health controls pass",
+  "completed_at": "2026-11-10T18:35:08.246581+00:00",
+  "completed_monotonic": 51368.439593741
+}

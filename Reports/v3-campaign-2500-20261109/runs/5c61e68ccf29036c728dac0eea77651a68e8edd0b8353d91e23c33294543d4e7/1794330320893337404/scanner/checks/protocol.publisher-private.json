@@ -1,0 +1,94 @@
+{
+  "id": "protocol.publisher-private",
+  "kind": "mdns",
+  "classes": [],
+  "expected": true,
+  "started_at": "2026-11-10T17:05:23.424230+00:00",
+  "started_monotonic": 45983.617233985,
+  "evidence": {
+    "instances": [
+      "nf3-cdccc6b8ba584965-private._ssh._tcp.local"
+    ],
+    "records": [
+      {
+        "name": "nf3-cdccc6b8ba584965-public._ipp._tcp.local",
+        "type": 16,
+        "class": 1,
+        "ttl": 4500,
+        "data_hex": "1a747269616c3d6e66332d63646363633662386261353834393635"
+      },
+      {
+        "name": "nf3-cdccc6b8ba584965-private._ssh._tcp.local",
+        "type": 33,
+        "class": 1,
+        "ttl": 120,
+        "port": 47443,
+        "target": "nf3-cdccc6b8ba584965-server.local"
+      },
+      {
+        "name": "nf3-cdccc6b8ba584965-server.local",
+        "type": 28,
+        "class": 1,
+        "ttl": 120,
+        "data_hex": "fe80000000000000a03fb0fffe2c41bb"
+      },
+      {
+        "name": "nf3-cdccc6b8ba584965-server.local",
+        "type": 1,
+        "class": 1,
+        "ttl": 120,
+        "address": "192.168.2.11"
+      },
+      {
+        "name": "nf3-cdccc6b8ba584965-private._ssh._tcp.local",
+        "type": 16,
+        "class": 1,
+        "ttl": 4500,
+        "data_hex": "1a747269616c3d6e66332d63646363633662386261353834393635"
+      },
+      {
+        "name": "_services._dns-sd._udp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "_ssh._tcp.local"
+      },
+      {
+        "name": "_ipp._tcp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "nf3-cdccc6b8ba584965-public._ipp._tcp.local"
+      },
+      {
+        "name": "nf3-cdccc6b8ba584965-public._ipp._tcp.local",
+        "type": 33,
+        "class": 1,
+        "ttl": 120,
+        "port": 47080,
+        "target": "nf3-cdccc6b8ba584965-server.local"
+      },
+      {
+        "name": "_services._dns-sd._udp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "_ipp._tcp.local"
+      },
+      {
+        "name": "_ssh._tcp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "nf3-cdccc6b8ba584965-private._ssh._tcp.local"
+      }
+    ],
+    "malformed_packets": 0,
+    "truncated": false,
+    "nonce": "nfscan-16be453b52a9496ca45a963bd6138324"
+  },
+  "status": "pass",
+  "reason": "Observation agrees with declared intent within the observation window",
+  "completed_at": "2026-11-10T17:05:29.538658+00:00",
+  "completed_monotonic": 45989.731675311
+}

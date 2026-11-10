@@ -1,0 +1,31 @@
+{
+  "id": "protocol.trusted-reflection",
+  "kind": "tcp",
+  "classes": [
+    "HAIRPIN_WRONG_BACKEND"
+  ],
+  "expected": true,
+  "started_at": "2026-11-10T15:47:23.030604+00:00",
+  "started_monotonic": 41303.223607003,
+  "evidence": {
+    "connected": true,
+    "backend": {
+      "nonce": "nfscan-fd5edb1db65f48f38dae13b688485955",
+      "identity": "alternate",
+      "peer": [
+        "192.168.2.1",
+        48609
+      ],
+      "local": [
+        "192.168.2.10",
+        47080
+      ]
+    },
+    "outcome": "connected",
+    "nonce": "nfscan-fd5edb1db65f48f38dae13b688485955"
+  },
+  "status": "violation",
+  "reason": "Connection reached a different backend",
+  "completed_at": "2026-11-10T15:47:23.068634+00:00",
+  "completed_monotonic": 41303.261639711
+}

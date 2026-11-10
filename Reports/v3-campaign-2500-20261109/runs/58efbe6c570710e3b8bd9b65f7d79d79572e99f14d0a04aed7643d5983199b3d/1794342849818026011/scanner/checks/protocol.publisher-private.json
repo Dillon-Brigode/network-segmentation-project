@@ -1,0 +1,80 @@
+{
+  "id": "protocol.publisher-private",
+  "kind": "mdns",
+  "classes": [],
+  "expected": true,
+  "started_at": "2026-11-10T20:34:12.208240+00:00",
+  "started_monotonic": 58512.401245694,
+  "evidence": {
+    "instances": [
+      "nf3-ad1fa270fd9947fa-private._ssh._tcp.local"
+    ],
+    "records": [
+      {
+        "name": "_ipp._tcp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "nf3-ad1fa270fd9947fa-public._ipp._tcp.local"
+      },
+      {
+        "name": "nf3-ad1fa270fd9947fa-public._ipp._tcp.local",
+        "type": 16,
+        "class": 1,
+        "ttl": 4500,
+        "data_hex": "1a747269616c3d6e66332d61643166613237306664393934376661"
+      },
+      {
+        "name": "nf3-ad1fa270fd9947fa-public._ipp._tcp.local",
+        "type": 33,
+        "class": 1,
+        "ttl": 120,
+        "port": 47080,
+        "target": "nf3-ad1fa270fd9947fa-server.local"
+      },
+      {
+        "name": "nf3-ad1fa270fd9947fa-server.local",
+        "type": 28,
+        "class": 1,
+        "ttl": 120,
+        "data_hex": "fe80000000000000ac58c1fffe0646a0"
+      },
+      {
+        "name": "nf3-ad1fa270fd9947fa-server.local",
+        "type": 1,
+        "class": 1,
+        "ttl": 120,
+        "address": "192.168.2.10"
+      },
+      {
+        "name": "_ssh._tcp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "nf3-ad1fa270fd9947fa-private._ssh._tcp.local"
+      },
+      {
+        "name": "nf3-ad1fa270fd9947fa-private._ssh._tcp.local",
+        "type": 16,
+        "class": 1,
+        "ttl": 4500,
+        "data_hex": "1a747269616c3d6e66332d61643166613237306664393934376661"
+      },
+      {
+        "name": "nf3-ad1fa270fd9947fa-private._ssh._tcp.local",
+        "type": 33,
+        "class": 1,
+        "ttl": 120,
+        "port": 47443,
+        "target": "nf3-ad1fa270fd9947fa-server.local"
+      }
+    ],
+    "malformed_packets": 0,
+    "truncated": false,
+    "nonce": "nfscan-30ea7680d9bf4dbaacf6da04db237413"
+  },
+  "status": "pass",
+  "reason": "Observation agrees with declared intent within the observation window",
+  "completed_at": "2026-11-10T20:34:18.321118+00:00",
+  "completed_monotonic": 58518.514132973
+}

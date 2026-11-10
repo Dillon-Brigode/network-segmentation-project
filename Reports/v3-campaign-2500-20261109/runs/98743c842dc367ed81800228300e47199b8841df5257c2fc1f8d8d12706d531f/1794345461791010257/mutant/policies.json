@@ -1,0 +1,77 @@
+{
+  "inter_vlan_default_action": "deny",
+  "policies": [
+    {
+      "source": "desktop1",
+      "destination": "nas1",
+      "protocol": "tcp",
+      "port": 47443,
+      "action": "deny"
+    },
+    {
+      "source": "desktop1",
+      "destination": "nas1",
+      "protocol": "tcp",
+      "action": "allow"
+    },
+    {
+      "source": "laptop1",
+      "destination": "camera1",
+      "protocol": "tcp",
+      "action": "allow"
+    },
+    {
+      "source": "camera1",
+      "destination": "nas1",
+      "protocol": "tcp",
+      "port": 8000,
+      "action": "allow"
+    },
+    {
+      "source": "guest1",
+      "destination": "printer1",
+      "protocol": "tcp",
+      "port": 9100,
+      "action": "deny"
+    }
+  ],
+  "vlan_policies": [
+    {
+      "source_vlan": 10,
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "ports": [
+        8000,
+        9100
+      ],
+      "action": "allow"
+    },
+    {
+      "source_vlan": 10,
+      "destination_vlan": 30,
+      "protocol": "tcp",
+      "ports": [
+        8081
+      ],
+      "action": "allow"
+    },
+    {
+      "source_vlan": 10,
+      "destination_vlan": 30,
+      "protocol": "udp",
+      "ports": [
+        9999
+      ],
+      "action": "allow"
+    },
+    {
+      "source_vlan": 30,
+      "destination_vlan": 20,
+      "protocol": "tcp",
+      "ports": [
+        9100
+      ],
+      "action": "allow"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+miniupnpd[1546224]: it is advised to use network interface name instead of 192.168.1.1
+miniupnpd[1546224]: it is advised to use network interface name instead of 192.168.2.1
+miniupnpd[1546224]: it is advised to use network interface name instead of 192.168.4.1
+miniupnpd[1546224]: Reloading rules from lease file
+miniupnpd[1546224]: could not open lease file: /home/dev/info-sec-netfish/Reports/v3-campaign-2500-20261109/runs/c19ea74ef89ac8d8e1e89dd2892e37ff532184d3e5b3f4168c9e7dff199c668e/1794338330284717437/fault/leases
+miniupnpd[1546224]: version 2.2.3 starting UPnP-IGD ext if v3-wan0 BOOTID=1794338330
+miniupnpd[1546224]: HTTP listening on port 49152
+miniupnpd[1546224]: level=0 type=8
+miniupnpd[1546224]: ifindex = 5  192.168.1.1
+miniupnpd[1546224]: ST: upnp:rootdevice (ver=0)
+miniupnpd[1546224]: SSDP M-SEARCH from 192.168.1.11:46222 ST: upnp:rootdevice
+miniupnpd[1546224]: Single search found
+miniupnpd[1546224]: SendSSDPResponse(): 0 bytes to 192.168.1.11:46222 ST: HTTP/1.1 200 OK
+CACHE-CONTROL: max-age=120
+ST: upnp:rootdevice
+USN: uuid:78d870a8-39a7-4f38-b130-333333333333::upnp:rootdevice
+EXT:
+SERVER: Debian/5.15.0-1005-azure UPnP/1.1 MiniUPnPd/2.2.3
+LOCATION: http://192.168.1.1:49152/rootDesc.xml
+OPT: "http://schemas.upnp.org/upnp/1/0/"; ns=01
+01-NLS: 1794338330
+BOOTID.UPNP.ORG: 1794338330
+CONFIGID.UPNP.ORG: 1337
+
+miniupnpd[1546224]: HTTP REQUEST from 192.168.1.11:58427 : GET /rootDesc.xml (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.1.1:49152
+miniupnpd[1546224]: HTTP REQUEST from 192.168.1.11:47543 : POST /ctl/IPConn (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.1.1:49152
+miniupnpd[1546224]: SOAPAction: urn:schemas-upnp-org:service:WANIPConnection:2#GetSpecificPortMappingEntry
+miniupnpd[1546224]: Returning UPnPError 714: NoSuchEntryInArray
+miniupnpd[1546224]: HTTP REQUEST from 192.168.1.11:34025 : GET /rootDesc.xml (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.1.1:49152
+miniupnpd[1546224]: HTTP REQUEST from 192.168.1.11:48233 : POST /ctl/IPConn (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.1.1:49152
+miniupnpd[1546224]: SOAPAction: urn:schemas-upnp-org:service:WANIPConnection:2#AddPortMapping
+miniupnpd[1546224]: AddPortMapping: ext port 48081 to 192.168.1.11:47080 protocol TCP for: nfscan-0113b74b0dec43fc84df7a09a44434c2 leaseduration=60 rhost=NULL
+miniupnpd[1546224]: UPnP permission rule 0 matched : port mapping accepted
+miniupnpd[1546224]: Check protocol tcp for port 48081 on ext_if v3-wan0 11.0.0.1, 0100000B
+miniupnpd[1546224]: redirecting port 48081 to 192.168.1.11:47080 protocol TCP for: nfscan-0113b74b0dec43fc84df7a09a44434c2
+miniupnpd[1546224]: HTTP REQUEST from 192.168.1.11:59641 : GET /rootDesc.xml (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.1.1:49152
+miniupnpd[1546224]: HTTP REQUEST from 192.168.1.11:45459 : POST /ctl/IPConn (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.1.1:49152
+miniupnpd[1546224]: SOAPAction: urn:schemas-upnp-org:service:WANIPConnection:2#GetSpecificPortMappingEntry
+miniupnpd[1546224]: GetSpecificPortMappingEntry: rhost='NULL' 48081 TCP found => 192.168.1.11:47080 desc='nfscan-0113b74b0dec43fc84df7a09a44434c2' duration=60
+miniupnpd[1546224]: HTTP REQUEST from 192.168.1.11:41903 : GET /rootDesc.xml (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.1.1:49152
+miniupnpd[1546224]: HTTP REQUEST from 192.168.1.11:45103 : POST /ctl/IPConn (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.1.1:49152
+miniupnpd[1546224]: SOAPAction: urn:schemas-upnp-org:service:WANIPConnection:2#GetSpecificPortMappingEntry
+miniupnpd[1546224]: GetSpecificPortMappingEntry: rhost='NULL' 48081 TCP found => 192.168.1.11:47080 desc='nfscan-0113b74b0dec43fc84df7a09a44434c2' duration=60
+miniupnpd[1546224]: HTTP REQUEST from 192.168.1.11:50479 : GET /rootDesc.xml (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.1.1:49152
+miniupnpd[1546224]: HTTP REQUEST from 192.168.1.11:47839 : POST /ctl/IPConn (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.1.1:49152
+miniupnpd[1546224]: SOAPAction: urn:schemas-upnp-org:service:WANIPConnection:2#DeletePortMapping
+miniupnpd[1546224]: DeletePortMapping: external port: 48081, protocol: TCP
+miniupnpd[1546224]: removing redirect rule port 48081 TCP
+miniupnpd[1546224]: Trying to delete nat rule at index 0
+miniupnpd[1546224]: Trying to delete filter rule at index 0
+miniupnpd[1546224]: postrouting rule #0: MASQUERADE 192.168.1.11 48081
+miniupnpd[1546224]: Trying to delete peer rule at index 0
+miniupnpd[1546224]: Lease filename is too long
+miniupnpd[1546224]: HTTP REQUEST from 192.168.1.11:45581 : GET /rootDesc.xml (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.1.1:49152
+miniupnpd[1546224]: HTTP REQUEST from 192.168.1.11:52951 : POST /ctl/IPConn (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.1.1:49152
+miniupnpd[1546224]: SOAPAction: urn:schemas-upnp-org:service:WANIPConnection:2#GetSpecificPortMappingEntry
+miniupnpd[1546224]: Returning UPnPError 714: NoSuchEntryInArray
+miniupnpd[1546224]: level=0 type=8
+miniupnpd[1546224]: ifindex = 8  192.168.4.1
+miniupnpd[1546224]: ST: upnp:rootdevice (ver=0)
+miniupnpd[1546224]: SSDP M-SEARCH from 192.168.4.10:59466 ST: upnp:rootdevice
+miniupnpd[1546224]: Single search found
+miniupnpd[1546224]: SendSSDPResponse(): 0 bytes to 192.168.4.10:59466 ST: HTTP/1.1 200 OK
+CACHE-CONTROL: max-age=120
+ST: upnp:rootdevice
+USN: uuid:78d870a8-39a7-4f38-b130-333333333333::upnp:rootdevice
+EXT:
+SERVER: Debian/5.15.0-1005-azure UPnP/1.1 MiniUPnPd/2.2.3
+LOCATION: http://192.168.4.1:49152/rootDesc.xml
+OPT: "http://schemas.upnp.org/upnp/1/0/"; ns=01
+01-NLS: 1794338330
+BOOTID.UPNP.ORG: 1794338330
+CONFIGID.UPNP.ORG: 1337
+
+miniupnpd[1546224]: HTTP REQUEST from 192.168.4.10:44451 : GET /rootDesc.xml (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.4.1:49152
+miniupnpd[1546224]: HTTP REQUEST from 192.168.4.10:57117 : POST /ctl/IPConn (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.4.1:49152
+miniupnpd[1546224]: SOAPAction: urn:schemas-upnp-org:service:WANIPConnection:2#GetSpecificPortMappingEntry
+miniupnpd[1546224]: Returning UPnPError 714: NoSuchEntryInArray
+miniupnpd[1546224]: HTTP REQUEST from 192.168.4.10:49793 : GET /rootDesc.xml (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.4.1:49152
+miniupnpd[1546224]: HTTP REQUEST from 192.168.4.10:48655 : POST /ctl/IPConn (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.4.1:49152
+miniupnpd[1546224]: SOAPAction: urn:schemas-upnp-org:service:WANIPConnection:2#AddPortMapping
+miniupnpd[1546224]: AddPortMapping: ext port 48080 to 192.168.4.10:47080 protocol TCP for: nfscan-68c3d550964a409f8042de3fdfa67e58 leaseduration=60 rhost=NULL
+miniupnpd[1546224]: UPnP permission rule 1 matched : port mapping rejected
+miniupnpd[1546224]: redirection permission check failed for 48080->192.168.4.10:47080 TCP
+miniupnpd[1546224]: Returning UPnPError 606: Action not authorized
+miniupnpd[1546224]: HTTP REQUEST from 192.168.4.10:40189 : GET /rootDesc.xml (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.4.1:49152
+miniupnpd[1546224]: HTTP REQUEST from 192.168.4.10:51059 : POST /ctl/IPConn (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.4.1:49152
+miniupnpd[1546224]: SOAPAction: urn:schemas-upnp-org:service:WANIPConnection:2#GetSpecificPortMappingEntry
+miniupnpd[1546224]: Returning UPnPError 714: NoSuchEntryInArray
+miniupnpd[1546224]: HTTP REQUEST from 192.168.4.10:38835 : GET /rootDesc.xml (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.4.1:49152
+miniupnpd[1546224]: HTTP REQUEST from 192.168.4.10:37911 : POST /ctl/IPConn (HTTP/1.1)
+miniupnpd[1546224]: Host: 192.168.4.1:49152
+miniupnpd[1546224]: SOAPAction: urn:schemas-upnp-org:service:WANIPConnection:2#GetSpecificPortMappingEntry
+miniupnpd[1546224]: Returning UPnPError 714: NoSuchEntryInArray
+miniupnpd[1546224]: shutting down MiniUPnPd

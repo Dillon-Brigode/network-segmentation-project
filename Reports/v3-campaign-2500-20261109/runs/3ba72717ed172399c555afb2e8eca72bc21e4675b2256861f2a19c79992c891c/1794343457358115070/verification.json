@@ -1,0 +1,321 @@
+{
+  "format_version": 1,
+  "label": {
+    "mutation_id": "host-gateway-wrong-90ece13633c2",
+    "rule": "HOST_GATEWAY_WRONG",
+    "baseline_hash": "ae6adce0da053065902303cd082664ed12fda29a8dcc6bc8b6ab4b15120b2a6f",
+    "scope": "actual_endpoint_ipv4_tcp",
+    "scope_checks": [
+      "tcp.health-nas1-tcp-8000",
+      "tcp.laptop1-nas1-tcp-8000",
+      "tcp.desktop1-nas1-tcp-8000",
+      "tcp.phone1-nas1-tcp-8000",
+      "tcp.printer1-nas1-tcp-8000",
+      "tcp.camera1-nas1-tcp-8000",
+      "tcp.sensor1-nas1-tcp-8000",
+      "tcp.guest1-nas1-tcp-8000",
+      "tcp.health-printer1-tcp-9100",
+      "tcp.laptop1-printer1-tcp-9100",
+      "tcp.desktop1-printer1-tcp-9100",
+      "tcp.phone1-printer1-tcp-9100",
+      "tcp.nas1-printer1-tcp-9100",
+      "tcp.camera1-printer1-tcp-9100",
+      "tcp.sensor1-printer1-tcp-9100",
+      "tcp.guest1-printer1-tcp-9100",
+      "tcp.health-camera1-tcp-8081",
+      "tcp.laptop1-camera1-tcp-8081",
+      "tcp.desktop1-camera1-tcp-8081",
+      "tcp.phone1-camera1-tcp-8081",
+      "tcp.nas1-camera1-tcp-8081",
+      "tcp.printer1-camera1-tcp-8081",
+      "tcp.sensor1-camera1-tcp-8081",
+      "tcp.guest1-camera1-tcp-8081"
+    ],
+    "observability": "observable",
+    "expected_violations": [
+      {
+        "source": "tcp.laptop1-nas1-tcp-8000",
+        "destination": "tcp.laptop1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_unreachability"
+      },
+      {
+        "source": "tcp.desktop1-nas1-tcp-8000",
+        "destination": "tcp.desktop1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_unreachability"
+      },
+      {
+        "source": "tcp.phone1-nas1-tcp-8000",
+        "destination": "tcp.phone1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_unreachability"
+      },
+      {
+        "source": "tcp.camera1-nas1-tcp-8000",
+        "destination": "tcp.camera1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_unreachability"
+      }
+    ],
+    "expected_inconclusive": [],
+    "errors": [],
+    "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+    "limitations": [
+      "A predicted effect is a model hypothesis, not a live result.",
+      "Legacy TCP labels exclude supplementary protocol checks.",
+      "Unobservable means no predicted change in these planned checks, not a harmless fault."
+    ]
+  },
+  "report": {
+    "records": [
+      {
+        "source": "tcp.health-nas1-tcp-8000",
+        "destination": "tcp.health-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.laptop1-nas1-tcp-8000",
+        "destination": "tcp.laptop1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_unreachability",
+        "expected": "allow",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.desktop1-nas1-tcp-8000",
+        "destination": "tcp.desktop1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_unreachability",
+        "expected": "allow",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.phone1-nas1-tcp-8000",
+        "destination": "tcp.phone1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_unreachability",
+        "expected": "allow",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.printer1-nas1-tcp-8000",
+        "destination": "tcp.printer1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.camera1-nas1-tcp-8000",
+        "destination": "tcp.camera1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_unreachability",
+        "expected": "allow",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.sensor1-nas1-tcp-8000",
+        "destination": "tcp.sensor1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.guest1-nas1-tcp-8000",
+        "destination": "tcp.guest1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.health-printer1-tcp-9100",
+        "destination": "tcp.health-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.laptop1-printer1-tcp-9100",
+        "destination": "tcp.laptop1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.desktop1-printer1-tcp-9100",
+        "destination": "tcp.desktop1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.phone1-printer1-tcp-9100",
+        "destination": "tcp.phone1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.nas1-printer1-tcp-9100",
+        "destination": "tcp.nas1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.camera1-printer1-tcp-9100",
+        "destination": "tcp.camera1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.sensor1-printer1-tcp-9100",
+        "destination": "tcp.sensor1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.guest1-printer1-tcp-9100",
+        "destination": "tcp.guest1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.health-camera1-tcp-8081",
+        "destination": "tcp.health-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.laptop1-camera1-tcp-8081",
+        "destination": "tcp.laptop1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.desktop1-camera1-tcp-8081",
+        "destination": "tcp.desktop1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.phone1-camera1-tcp-8081",
+        "destination": "tcp.phone1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.nas1-camera1-tcp-8081",
+        "destination": "tcp.nas1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.printer1-camera1-tcp-8081",
+        "destination": "tcp.printer1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.sensor1-camera1-tcp-8081",
+        "destination": "tcp.sensor1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.guest1-camera1-tcp-8081",
+        "destination": "tcp.guest1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      }
+    ],
+    "errors": [],
+    "metrics": {
+      "total": 24,
+      "inconclusive": 0,
+      "violations": 4
+    }
+  },
+  "detection": {
+    "mutation_id": "host-gateway-wrong-90ece13633c2",
+    "rule": "HOST_GATEWAY_WRONG",
+    "observability": "observable",
+    "outcome": "detected",
+    "expected_violations": 4,
+    "matched": 4,
+    "missed": 0,
+    "inconclusive": 0,
+    "unexpected": 0,
+    "evidence_complete": true,
+    "matched_cells": [
+      {
+        "source": "tcp.camera1-nas1-tcp-8000",
+        "destination": "tcp.camera1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_unreachability"
+      },
+      {
+        "source": "tcp.desktop1-nas1-tcp-8000",
+        "destination": "tcp.desktop1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_unreachability"
+      },
+      {
+        "source": "tcp.laptop1-nas1-tcp-8000",
+        "destination": "tcp.laptop1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_unreachability"
+      },
+      {
+        "source": "tcp.phone1-nas1-tcp-8000",
+        "destination": "tcp.phone1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_unreachability"
+      }
+    ],
+    "missed_cells": [],
+    "inconclusive_cells": [],
+    "unexpected_cells": [],
+    "notes": []
+  },
+  "scanner_counts": {
+    "pass": 24,
+    "violation": 4
+  },
+  "limitations": [
+    "TCP verdicts are reclassified from raw evidence; protocol verdicts use the v3 scanner's protocol interpretation."
+  ]
+}

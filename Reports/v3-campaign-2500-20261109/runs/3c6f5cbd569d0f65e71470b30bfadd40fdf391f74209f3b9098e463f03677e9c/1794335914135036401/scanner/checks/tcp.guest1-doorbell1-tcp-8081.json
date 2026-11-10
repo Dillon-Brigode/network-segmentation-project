@@ -1,0 +1,41 @@
+{
+  "id": "tcp.guest1-doorbell1-tcp-8081",
+  "kind": "tcp",
+  "classes": [
+    "ACCESS_VLAN_REASSIGN",
+    "TRUNK_VLAN_REMOVE",
+    "TRUNK_VLAN_ADD",
+    "TRUNK_VLAN_REPLACE",
+    "TRUNK_TO_ACCESS",
+    "HOST_GATEWAY_WRONG",
+    "HOST_PREFIX_CHANGE",
+    "ROUTER_GATEWAY_CHANGE",
+    "ROUTER_PREFIX_CHANGE",
+    "POLICY_ACTION_FLIP",
+    "DEFAULT_ACTION_FLIP",
+    "POLICY_DELETE",
+    "POLICY_DIRECTION_REVERSE",
+    "POLICY_HOST_ENDPOINT_REPLACE",
+    "POLICY_VLAN_ENDPOINT_REPLACE",
+    "POLICY_PROTOCOL_SWAP",
+    "POLICY_PORT_REPLACE",
+    "POLICY_PORT_RESTRICTION_REMOVE",
+    "POLICY_PORT_LIST_REMOVE",
+    "POLICY_PORT_LIST_ADD",
+    "POLICY_ORDER_SWAP",
+    "FIREWALL_DISABLE"
+  ],
+  "expected": false,
+  "started_at": "2026-11-10T18:38:41.980124+00:00",
+  "started_monotonic": 51582.173127438,
+  "evidence": {
+    "connected": false,
+    "outcome": "network_unreachable",
+    "error": "[Errno 113] Connect call failed ('192.168.3.11', 8081)",
+    "nonce": "nfscan-a6733124bd10462e913125aa01e64718"
+  },
+  "status": "inconclusive",
+  "reason": "Source has no usable route to the destination",
+  "completed_at": "2026-11-10T18:38:42.103028+00:00",
+  "completed_monotonic": 51582.296040687
+}

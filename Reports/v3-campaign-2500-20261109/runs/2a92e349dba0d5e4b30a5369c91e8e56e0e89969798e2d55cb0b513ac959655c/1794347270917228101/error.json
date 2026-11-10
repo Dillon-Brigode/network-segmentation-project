@@ -1,0 +1,4 @@
+{
+  "error": "SetupError: upnp daemon exited; inspect fault daemon logs/configuration",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/dev/info-sec-netfish/v3/campaign.py\", line 294, in run\n    result = executor(context, mutant, output / relative, manifest[\"settings\"], fault=True)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 116, in execute\n    scenario.configure(phase)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 84, in configure\n    super().configure(stage)\n  File \"/home/dev/info-sec-netfish/v3/scenarios.py\", line 186, in configure\n    raise SetupError(f\"{family} daemon exited; inspect {stage} daemon logs/configuration\")\nv3.runtime.SetupError: upnp daemon exited; inspect fault daemon logs/configuration\n"
+}

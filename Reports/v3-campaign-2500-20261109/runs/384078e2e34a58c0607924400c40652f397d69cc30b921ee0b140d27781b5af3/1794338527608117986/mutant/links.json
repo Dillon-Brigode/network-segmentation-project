@@ -1,0 +1,130 @@
+{
+  "links": [
+    {
+      "node1": "laptop1",
+      "node2": "s1",
+      "node1_port": 0,
+      "node1_interface": "laptop1-eth0",
+      "node2_port": 1,
+      "node2_interface": "s1-eth1",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 30
+      }
+    },
+    {
+      "node1": "desktop1",
+      "node2": "s1",
+      "node1_port": 0,
+      "node1_interface": "desktop1-eth0",
+      "node2_port": 2,
+      "node2_interface": "s1-eth2",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 10
+      }
+    },
+    {
+      "node1": "phone1",
+      "node2": "s1",
+      "node1_port": 0,
+      "node1_interface": "phone1-eth0",
+      "node2_port": 3,
+      "node2_interface": "s1-eth3",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 10
+      }
+    },
+    {
+      "node1": "nas1",
+      "node2": "s1",
+      "node1_port": 0,
+      "node1_interface": "nas1-eth0",
+      "node2_port": 4,
+      "node2_interface": "s1-eth4",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 20
+      }
+    },
+    {
+      "node1": "printer1",
+      "node2": "s1",
+      "node1_port": 0,
+      "node1_interface": "printer1-eth0",
+      "node2_port": 5,
+      "node2_interface": "s1-eth5",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 20
+      }
+    },
+    {
+      "node1": "camera1",
+      "node2": "s1",
+      "node1_port": 0,
+      "node1_interface": "camera1-eth0",
+      "node2_port": 6,
+      "node2_interface": "s1-eth6",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 30
+      }
+    },
+    {
+      "node1": "sensor1",
+      "node2": "s1",
+      "node1_port": 0,
+      "node1_interface": "sensor1-eth0",
+      "node2_port": 7,
+      "node2_interface": "s1-eth7",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 30
+      }
+    },
+    {
+      "node1": "guest1",
+      "node2": "s1",
+      "node1_port": 0,
+      "node1_interface": "guest1-eth0",
+      "node2_port": 8,
+      "node2_interface": "s1-eth8",
+      "node2_switch_port": {
+        "mode": "access",
+        "vlan": 30
+      }
+    },
+    {
+      "node1": "router1",
+      "node2": "s1",
+      "node1_interface": "router1-eth0",
+      "node1_port": 0,
+      "node2_port": 24,
+      "node2_interface": "s1-eth24",
+      "node2_switch_port": {
+        "mode": "trunk",
+        "allowed_vlans": [
+          10,
+          20,
+          30
+        ]
+      },
+      "node1_vlan_interfaces": [
+        {
+          "vlan": 10,
+          "ip": "192.168.1.1/24"
+        },
+        {
+          "vlan": 20,
+          "ip": "192.168.2.1/24"
+        },
+        {
+          "vlan": 30,
+          "ip": "192.168.3.1/24"
+        }
+      ]
+    }
+  ]
+}

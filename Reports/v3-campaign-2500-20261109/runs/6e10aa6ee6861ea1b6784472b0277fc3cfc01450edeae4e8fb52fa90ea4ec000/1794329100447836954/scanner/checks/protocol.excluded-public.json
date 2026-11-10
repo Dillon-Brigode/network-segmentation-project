@@ -1,0 +1,31 @@
+{
+  "id": "protocol.excluded-public",
+  "kind": "mdns",
+  "classes": [
+    "MDNS_REFLECTOR_SCOPE_LEAK"
+  ],
+  "expected": false,
+  "started_at": "2026-11-10T16:45:18.407812+00:00",
+  "started_monotonic": 44778.600816509,
+  "evidence": {
+    "instances": [
+      "nf3-91a1aad2fbd64e85-public._ipp._tcp.local"
+    ],
+    "records": [
+      {
+        "name": "_ipp._tcp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "nf3-91a1aad2fbd64e85-public._ipp._tcp.local"
+      }
+    ],
+    "malformed_packets": 0,
+    "truncated": false,
+    "nonce": "nfscan-dedc5ee7587844dbaaa202402ad2f51b"
+  },
+  "status": "violation",
+  "reason": "DNS-SD discovery differs from declared service visibility",
+  "completed_at": "2026-11-10T16:45:21.447156+00:00",
+  "completed_monotonic": 44781.640172854
+}

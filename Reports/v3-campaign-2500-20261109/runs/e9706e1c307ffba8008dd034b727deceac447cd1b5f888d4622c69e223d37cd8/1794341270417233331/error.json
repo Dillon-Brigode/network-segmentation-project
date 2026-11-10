@@ -1,0 +1,4 @@
+{
+  "error": "SetupError: router1: OSError: [Errno 99] Cannot assign requested address",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/dev/info-sec-netfish/v3/campaign.py\", line 294, in run\n    result = executor(context, mutant, output / relative, manifest[\"settings\"], fault=True)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 114, in execute\n    scenario.prepare()\n  File \"/home/dev/info-sec-netfish/v3/scenarios.py\", line 83, in prepare\n    self.runtime.agent(self.runtime.router).call({\"op\": \"multicast_start\", \"key\": \"querier\", \"kind\": \"querier\",\n  File \"/home/dev/info-sec-netfish/v3/runtime.py\", line 76, in call\n    raise SetupError(f\"{self.name}: {event['error']}\")\nv3.runtime.SetupError: router1: OSError: [Errno 99] Cannot assign requested address\n"
+}

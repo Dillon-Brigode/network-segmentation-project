@@ -1,0 +1,136 @@
+{
+  "id": "protocol.publisher-public",
+  "kind": "mdns",
+  "classes": [],
+  "expected": true,
+  "started_at": "2026-11-10T20:55:29.163829+00:00",
+  "started_monotonic": 59789.356832803,
+  "evidence": {
+    "instances": [
+      "nf3-8b71cf0880de48bd-public._ipp._tcp.local"
+    ],
+    "records": [
+      {
+        "name": "nf3-8b71cf0880de48bd-public._ipp._tcp.local",
+        "type": 16,
+        "class": 1,
+        "ttl": 4500,
+        "data_hex": "1a747269616c3d6e66332d38623731636630383830646534386264"
+      },
+      {
+        "name": "_ssh._tcp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "nf3-8b71cf0880de48bd-private._ssh._tcp.local"
+      },
+      {
+        "name": "nf3-8b71cf0880de48bd-private._ssh._tcp.local",
+        "type": 33,
+        "class": 1,
+        "ttl": 120,
+        "port": 47443,
+        "target": "nf3-8b71cf0880de48bd-server.local"
+      },
+      {
+        "name": "nf3-8b71cf0880de48bd-server.local",
+        "type": 28,
+        "class": 1,
+        "ttl": 120,
+        "data_hex": "fe80000000000000184003fffea468bf"
+      },
+      {
+        "name": "nf3-8b71cf0880de48bd-server.local",
+        "type": 1,
+        "class": 1,
+        "ttl": 120,
+        "address": "192.168.2.10"
+      },
+      {
+        "name": "nf3-8b71cf0880de48bd-private._ssh._tcp.local",
+        "type": 16,
+        "class": 1,
+        "ttl": 4500,
+        "data_hex": "1a747269616c3d6e66332d38623731636630383830646534386264"
+      },
+      {
+        "name": "_services._dns-sd._udp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "_ssh._tcp.local"
+      },
+      {
+        "name": "nf3-8b71cf0880de48bd-public._ipp._tcp.local",
+        "type": 33,
+        "class": 1,
+        "ttl": 120,
+        "port": 47080,
+        "target": "nf3-8b71cf0880de48bd-server.local"
+      },
+      {
+        "name": "_services._dns-sd._udp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "_ipp._tcp.local"
+      },
+      {
+        "name": "_ipp._tcp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "nf3-8b71cf0880de48bd-public._ipp._tcp.local"
+      },
+      {
+        "name": "f.b.8.6.4.a.e.f.f.f.3.0.0.4.8.1.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa",
+        "type": 12,
+        "class": 1,
+        "ttl": 120,
+        "target": "nf3-8b71cf0880de48bd-server.local"
+      },
+      {
+        "name": "10.2.168.192.in-addr.arpa",
+        "type": 12,
+        "class": 1,
+        "ttl": 120,
+        "target": "nf3-8b71cf0880de48bd-server.local"
+      },
+      {
+        "name": "7.3.a.f.5.1.e.f.f.f.6.4.b.8.4.f.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa",
+        "type": 12,
+        "class": 1,
+        "ttl": 120,
+        "target": "nf3-8b71cf0880de48bd-router.local"
+      },
+      {
+        "name": "nf3-8b71cf0880de48bd-router.local",
+        "type": 1,
+        "class": 1,
+        "ttl": 120,
+        "address": "192.168.2.1"
+      },
+      {
+        "name": "1.2.168.192.in-addr.arpa",
+        "type": 12,
+        "class": 1,
+        "ttl": 120,
+        "target": "nf3-8b71cf0880de48bd-router.local"
+      },
+      {
+        "name": "nf3-8b71cf0880de48bd-router.local",
+        "type": 28,
+        "class": 1,
+        "ttl": 120,
+        "data_hex": "fe80000000000000f48b46fffe15fa37"
+      }
+    ],
+    "malformed_packets": 0,
+    "truncated": false,
+    "nonce": "nfscan-51d55775acab40c393128af733c00b5c"
+  },
+  "status": "pass",
+  "reason": "Observation agrees with declared intent within the observation window",
+  "completed_at": "2026-11-10T20:55:32.311689+00:00",
+  "completed_monotonic": 59792.504703617
+}

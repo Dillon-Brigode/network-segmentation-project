@@ -1,0 +1,95 @@
+{
+  "id": "protocol.authorized-mapping",
+  "kind": "upnp",
+  "classes": [],
+  "expected": true,
+  "started_at": "2026-11-10T19:05:45.828469+00:00",
+  "started_monotonic": 53206.021473846,
+  "evidence": {
+    "discovery": {
+      "location": "http://192.168.1.1:49152/rootDesc.xml"
+    },
+    "before": {
+      "success": false,
+      "http_status": 500,
+      "fields": {
+        "faultcode": "s:Client",
+        "faultstring": "UPnPError",
+        "errorCode": "714",
+        "errorDescription": "NoSuchEntryInArray"
+      },
+      "error_code": "714"
+    },
+    "wan_before": {
+      "connected": false,
+      "outcome": "refused",
+      "error": "[Errno 111] Connect call failed ('11.0.0.1', 48081)"
+    },
+    "add": {
+      "success": true,
+      "http_status": 200,
+      "fields": {
+        "AddPortMappingResponse": null
+      },
+      "error_code": null
+    },
+    "state": {
+      "success": true,
+      "http_status": 200,
+      "fields": {
+        "NewInternalPort": "47080",
+        "NewInternalClient": "192.168.1.11",
+        "NewEnabled": "1",
+        "NewPortMappingDescription": "nfscan-7fcc10e379a2440ba100617e6708dbd9",
+        "NewLeaseDuration": "60"
+      },
+      "error_code": null
+    },
+    "wan": {
+      "connected": true,
+      "backend": {
+        "nonce": "nfscan-7fcc10e379a2440ba100617e6708dbd9",
+        "identity": "client",
+        "peer": [
+          "11.0.0.2",
+          57043
+        ],
+        "local": [
+          "192.168.1.11",
+          47080
+        ]
+      },
+      "outcome": "connected"
+    },
+    "delete": {
+      "success": true,
+      "http_status": 200,
+      "fields": {
+        "DeletePortMappingResponse": null
+      },
+      "error_code": null
+    },
+    "after": {
+      "success": false,
+      "http_status": 500,
+      "fields": {
+        "faultcode": "s:Client",
+        "faultstring": "UPnPError",
+        "errorCode": "714",
+        "errorDescription": "NoSuchEntryInArray"
+      },
+      "error_code": "714"
+    },
+    "wan_after": {
+      "connected": false,
+      "outcome": "refused",
+      "error": "[Errno 111] Connect call failed ('11.0.0.1', 48081)"
+    },
+    "cleanup_confirmed": true,
+    "nonce": "nfscan-7fcc10e379a2440ba100617e6708dbd9"
+  },
+  "status": "pass",
+  "reason": "Observation agrees with declared intent within the observation window",
+  "completed_at": "2026-11-10T19:05:46.066927+00:00",
+  "completed_monotonic": 53206.259936974
+}

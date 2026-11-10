@@ -1,0 +1,915 @@
+{
+  "format_version": 1,
+  "label": {
+    "mutation_id": "policy-port-replace-e486f222703b",
+    "rule": "POLICY_PORT_REPLACE",
+    "baseline_hash": "b9e77ffcc9b9e8554f39ca65efa93caef6c06fb5d265b3d20668009c8a8aa0a9",
+    "scope": "actual_endpoint_ipv4_tcp",
+    "scope_checks": [
+      "tcp.health-web1-tcp-80",
+      "tcp.client1-web1-tcp-80",
+      "tcp.client2-web1-tcp-80",
+      "tcp.client3-web1-tcp-80",
+      "tcp.client4-web1-tcp-80",
+      "tcp.client5-web1-tcp-80",
+      "tcp.client6-web1-tcp-80",
+      "tcp.api1-web1-tcp-80",
+      "tcp.files1-web1-tcp-80",
+      "tcp.echo1-web1-tcp-80",
+      "tcp.admin1-web1-tcp-80",
+      "tcp.monitor1-web1-tcp-80",
+      "tcp.sensor1-web1-tcp-80",
+      "tcp.camera1-web1-tcp-80",
+      "tcp.iot1-web1-tcp-80",
+      "tcp.health-api1-tcp-8080",
+      "tcp.client1-api1-tcp-8080",
+      "tcp.client2-api1-tcp-8080",
+      "tcp.client3-api1-tcp-8080",
+      "tcp.client4-api1-tcp-8080",
+      "tcp.client5-api1-tcp-8080",
+      "tcp.client6-api1-tcp-8080",
+      "tcp.web1-api1-tcp-8080",
+      "tcp.files1-api1-tcp-8080",
+      "tcp.echo1-api1-tcp-8080",
+      "tcp.admin1-api1-tcp-8080",
+      "tcp.monitor1-api1-tcp-8080",
+      "tcp.sensor1-api1-tcp-8080",
+      "tcp.camera1-api1-tcp-8080",
+      "tcp.iot1-api1-tcp-8080",
+      "tcp.health-files1-tcp-8000",
+      "tcp.client1-files1-tcp-8000",
+      "tcp.client2-files1-tcp-8000",
+      "tcp.client3-files1-tcp-8000",
+      "tcp.client4-files1-tcp-8000",
+      "tcp.client5-files1-tcp-8000",
+      "tcp.client6-files1-tcp-8000",
+      "tcp.web1-files1-tcp-8000",
+      "tcp.api1-files1-tcp-8000",
+      "tcp.echo1-files1-tcp-8000",
+      "tcp.admin1-files1-tcp-8000",
+      "tcp.monitor1-files1-tcp-8000",
+      "tcp.sensor1-files1-tcp-8000",
+      "tcp.camera1-files1-tcp-8000",
+      "tcp.iot1-files1-tcp-8000",
+      "tcp.health-echo1-tcp-9000",
+      "tcp.client1-echo1-tcp-9000",
+      "tcp.client2-echo1-tcp-9000",
+      "tcp.client3-echo1-tcp-9000",
+      "tcp.client4-echo1-tcp-9000",
+      "tcp.client5-echo1-tcp-9000",
+      "tcp.client6-echo1-tcp-9000",
+      "tcp.web1-echo1-tcp-9000",
+      "tcp.api1-echo1-tcp-9000",
+      "tcp.files1-echo1-tcp-9000",
+      "tcp.admin1-echo1-tcp-9000",
+      "tcp.monitor1-echo1-tcp-9000",
+      "tcp.sensor1-echo1-tcp-9000",
+      "tcp.camera1-echo1-tcp-9000",
+      "tcp.iot1-echo1-tcp-9000",
+      "tcp.health-monitor1-tcp-9090",
+      "tcp.client1-monitor1-tcp-9090",
+      "tcp.client2-monitor1-tcp-9090",
+      "tcp.client3-monitor1-tcp-9090",
+      "tcp.client4-monitor1-tcp-9090",
+      "tcp.client5-monitor1-tcp-9090",
+      "tcp.client6-monitor1-tcp-9090",
+      "tcp.web1-monitor1-tcp-9090",
+      "tcp.api1-monitor1-tcp-9090",
+      "tcp.files1-monitor1-tcp-9090",
+      "tcp.echo1-monitor1-tcp-9090",
+      "tcp.admin1-monitor1-tcp-9090",
+      "tcp.sensor1-monitor1-tcp-9090",
+      "tcp.camera1-monitor1-tcp-9090",
+      "tcp.iot1-monitor1-tcp-9090",
+      "tcp.health-camera1-tcp-8081",
+      "tcp.client1-camera1-tcp-8081",
+      "tcp.client2-camera1-tcp-8081",
+      "tcp.client3-camera1-tcp-8081",
+      "tcp.client4-camera1-tcp-8081",
+      "tcp.client5-camera1-tcp-8081",
+      "tcp.client6-camera1-tcp-8081",
+      "tcp.web1-camera1-tcp-8081",
+      "tcp.api1-camera1-tcp-8081",
+      "tcp.files1-camera1-tcp-8081",
+      "tcp.echo1-camera1-tcp-8081",
+      "tcp.admin1-camera1-tcp-8081",
+      "tcp.monitor1-camera1-tcp-8081",
+      "tcp.sensor1-camera1-tcp-8081",
+      "tcp.iot1-camera1-tcp-8081",
+      "protocol.health-server-47080",
+      "protocol.health-server-47443",
+      "protocol.application",
+      "protocol.administration"
+    ],
+    "observability": "observable",
+    "expected_violations": [
+      {
+        "source": "tcp.client1-api1-tcp-8080",
+        "destination": "tcp.client1-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "unexpected_unreachability"
+      }
+    ],
+    "expected_inconclusive": [],
+    "errors": [],
+    "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+    "limitations": [
+      "A predicted effect is a model hypothesis, not a live result.",
+      "Legacy TCP labels exclude supplementary protocol checks.",
+      "Unobservable means no predicted change in these planned checks, not a harmless fault."
+    ]
+  },
+  "report": {
+    "records": [
+      {
+        "source": "tcp.health-web1-tcp-80",
+        "destination": "tcp.health-web1-tcp-80",
+        "port": 80,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client1-web1-tcp-80",
+        "destination": "tcp.client1-web1-tcp-80",
+        "port": 80,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client2-web1-tcp-80",
+        "destination": "tcp.client2-web1-tcp-80",
+        "port": 80,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client3-web1-tcp-80",
+        "destination": "tcp.client3-web1-tcp-80",
+        "port": 80,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client4-web1-tcp-80",
+        "destination": "tcp.client4-web1-tcp-80",
+        "port": 80,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client5-web1-tcp-80",
+        "destination": "tcp.client5-web1-tcp-80",
+        "port": 80,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client6-web1-tcp-80",
+        "destination": "tcp.client6-web1-tcp-80",
+        "port": 80,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.api1-web1-tcp-80",
+        "destination": "tcp.api1-web1-tcp-80",
+        "port": 80,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.files1-web1-tcp-80",
+        "destination": "tcp.files1-web1-tcp-80",
+        "port": 80,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.echo1-web1-tcp-80",
+        "destination": "tcp.echo1-web1-tcp-80",
+        "port": 80,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.admin1-web1-tcp-80",
+        "destination": "tcp.admin1-web1-tcp-80",
+        "port": 80,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.monitor1-web1-tcp-80",
+        "destination": "tcp.monitor1-web1-tcp-80",
+        "port": 80,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.sensor1-web1-tcp-80",
+        "destination": "tcp.sensor1-web1-tcp-80",
+        "port": 80,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.camera1-web1-tcp-80",
+        "destination": "tcp.camera1-web1-tcp-80",
+        "port": 80,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.iot1-web1-tcp-80",
+        "destination": "tcp.iot1-web1-tcp-80",
+        "port": 80,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.health-api1-tcp-8080",
+        "destination": "tcp.health-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client1-api1-tcp-8080",
+        "destination": "tcp.client1-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "unexpected_unreachability",
+        "expected": "allow",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client2-api1-tcp-8080",
+        "destination": "tcp.client2-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client3-api1-tcp-8080",
+        "destination": "tcp.client3-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client4-api1-tcp-8080",
+        "destination": "tcp.client4-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client5-api1-tcp-8080",
+        "destination": "tcp.client5-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client6-api1-tcp-8080",
+        "destination": "tcp.client6-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.web1-api1-tcp-8080",
+        "destination": "tcp.web1-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.files1-api1-tcp-8080",
+        "destination": "tcp.files1-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.echo1-api1-tcp-8080",
+        "destination": "tcp.echo1-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.admin1-api1-tcp-8080",
+        "destination": "tcp.admin1-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.monitor1-api1-tcp-8080",
+        "destination": "tcp.monitor1-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.sensor1-api1-tcp-8080",
+        "destination": "tcp.sensor1-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.camera1-api1-tcp-8080",
+        "destination": "tcp.camera1-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.iot1-api1-tcp-8080",
+        "destination": "tcp.iot1-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.health-files1-tcp-8000",
+        "destination": "tcp.health-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client1-files1-tcp-8000",
+        "destination": "tcp.client1-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client2-files1-tcp-8000",
+        "destination": "tcp.client2-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client3-files1-tcp-8000",
+        "destination": "tcp.client3-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client4-files1-tcp-8000",
+        "destination": "tcp.client4-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client5-files1-tcp-8000",
+        "destination": "tcp.client5-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client6-files1-tcp-8000",
+        "destination": "tcp.client6-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.web1-files1-tcp-8000",
+        "destination": "tcp.web1-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.api1-files1-tcp-8000",
+        "destination": "tcp.api1-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.echo1-files1-tcp-8000",
+        "destination": "tcp.echo1-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.admin1-files1-tcp-8000",
+        "destination": "tcp.admin1-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.monitor1-files1-tcp-8000",
+        "destination": "tcp.monitor1-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.sensor1-files1-tcp-8000",
+        "destination": "tcp.sensor1-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.camera1-files1-tcp-8000",
+        "destination": "tcp.camera1-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.iot1-files1-tcp-8000",
+        "destination": "tcp.iot1-files1-tcp-8000",
+        "port": 8000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.health-echo1-tcp-9000",
+        "destination": "tcp.health-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client1-echo1-tcp-9000",
+        "destination": "tcp.client1-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client2-echo1-tcp-9000",
+        "destination": "tcp.client2-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client3-echo1-tcp-9000",
+        "destination": "tcp.client3-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client4-echo1-tcp-9000",
+        "destination": "tcp.client4-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client5-echo1-tcp-9000",
+        "destination": "tcp.client5-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client6-echo1-tcp-9000",
+        "destination": "tcp.client6-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.web1-echo1-tcp-9000",
+        "destination": "tcp.web1-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.api1-echo1-tcp-9000",
+        "destination": "tcp.api1-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.files1-echo1-tcp-9000",
+        "destination": "tcp.files1-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.admin1-echo1-tcp-9000",
+        "destination": "tcp.admin1-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.monitor1-echo1-tcp-9000",
+        "destination": "tcp.monitor1-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.sensor1-echo1-tcp-9000",
+        "destination": "tcp.sensor1-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.camera1-echo1-tcp-9000",
+        "destination": "tcp.camera1-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.iot1-echo1-tcp-9000",
+        "destination": "tcp.iot1-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.health-monitor1-tcp-9090",
+        "destination": "tcp.health-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client1-monitor1-tcp-9090",
+        "destination": "tcp.client1-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client2-monitor1-tcp-9090",
+        "destination": "tcp.client2-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client3-monitor1-tcp-9090",
+        "destination": "tcp.client3-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client4-monitor1-tcp-9090",
+        "destination": "tcp.client4-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client5-monitor1-tcp-9090",
+        "destination": "tcp.client5-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client6-monitor1-tcp-9090",
+        "destination": "tcp.client6-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.web1-monitor1-tcp-9090",
+        "destination": "tcp.web1-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.api1-monitor1-tcp-9090",
+        "destination": "tcp.api1-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.files1-monitor1-tcp-9090",
+        "destination": "tcp.files1-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.echo1-monitor1-tcp-9090",
+        "destination": "tcp.echo1-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.admin1-monitor1-tcp-9090",
+        "destination": "tcp.admin1-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.sensor1-monitor1-tcp-9090",
+        "destination": "tcp.sensor1-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.camera1-monitor1-tcp-9090",
+        "destination": "tcp.camera1-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.iot1-monitor1-tcp-9090",
+        "destination": "tcp.iot1-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.health-camera1-tcp-8081",
+        "destination": "tcp.health-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.client1-camera1-tcp-8081",
+        "destination": "tcp.client1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client2-camera1-tcp-8081",
+        "destination": "tcp.client2-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client3-camera1-tcp-8081",
+        "destination": "tcp.client3-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client4-camera1-tcp-8081",
+        "destination": "tcp.client4-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client5-camera1-tcp-8081",
+        "destination": "tcp.client5-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.client6-camera1-tcp-8081",
+        "destination": "tcp.client6-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.web1-camera1-tcp-8081",
+        "destination": "tcp.web1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.api1-camera1-tcp-8081",
+        "destination": "tcp.api1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.files1-camera1-tcp-8081",
+        "destination": "tcp.files1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.echo1-camera1-tcp-8081",
+        "destination": "tcp.echo1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.admin1-camera1-tcp-8081",
+        "destination": "tcp.admin1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.monitor1-camera1-tcp-8081",
+        "destination": "tcp.monitor1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.sensor1-camera1-tcp-8081",
+        "destination": "tcp.sensor1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.iot1-camera1-tcp-8081",
+        "destination": "tcp.iot1-camera1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "protocol.health-server-47080",
+        "destination": "protocol.health-server-47080",
+        "port": 47080,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "protocol.health-server-47443",
+        "destination": "protocol.health-server-47443",
+        "port": 47443,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "protocol.application",
+        "destination": "protocol.application",
+        "port": 47080,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "protocol.administration",
+        "destination": "protocol.administration",
+        "port": 47443,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      }
+    ],
+    "errors": [],
+    "metrics": {
+      "total": 94,
+      "inconclusive": 0,
+      "violations": 1
+    }
+  },
+  "detection": {
+    "mutation_id": "policy-port-replace-e486f222703b",
+    "rule": "POLICY_PORT_REPLACE",
+    "observability": "observable",
+    "outcome": "detected",
+    "expected_violations": 1,
+    "matched": 1,
+    "missed": 0,
+    "inconclusive": 0,
+    "unexpected": 0,
+    "evidence_complete": true,
+    "matched_cells": [
+      {
+        "source": "tcp.client1-api1-tcp-8080",
+        "destination": "tcp.client1-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "unexpected_unreachability"
+      }
+    ],
+    "missed_cells": [],
+    "inconclusive_cells": [],
+    "unexpected_cells": [],
+    "notes": []
+  },
+  "scanner_counts": {
+    "pass": 93,
+    "violation": 1
+  },
+  "limitations": [
+    "TCP verdicts are reclassified from raw evidence; protocol verdicts use the v3 scanner's protocol interpretation."
+  ]
+}

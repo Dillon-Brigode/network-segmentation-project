@@ -1,0 +1,414 @@
+{
+  "format_version": 1,
+  "label": {
+    "mutation_id": "router-prefix-change-79865ea8fb73",
+    "rule": "ROUTER_PREFIX_CHANGE",
+    "baseline_hash": "522d3b8cb4fb4409f6df18de769bdfc5498a60a3fbf481cfabfcb89383092ed7",
+    "scope": "actual_endpoint_ipv4_tcp",
+    "scope_checks": [
+      "tcp.health-nas1-tcp-8000",
+      "tcp.laptop1-nas1-tcp-8000",
+      "tcp.desktop1-nas1-tcp-8000",
+      "tcp.phone1-nas1-tcp-8000",
+      "tcp.media1-nas1-tcp-8000",
+      "tcp.printer1-nas1-tcp-8000",
+      "tcp.thermo1-nas1-tcp-8000",
+      "tcp.doorbell1-nas1-tcp-8000",
+      "tcp.guest1-nas1-tcp-8000",
+      "tcp.guest2-nas1-tcp-8000",
+      "tcp.health-media1-tcp-8200",
+      "tcp.laptop1-media1-tcp-8200",
+      "tcp.desktop1-media1-tcp-8200",
+      "tcp.phone1-media1-tcp-8200",
+      "tcp.nas1-media1-tcp-8200",
+      "tcp.printer1-media1-tcp-8200",
+      "tcp.thermo1-media1-tcp-8200",
+      "tcp.doorbell1-media1-tcp-8200",
+      "tcp.guest1-media1-tcp-8200",
+      "tcp.guest2-media1-tcp-8200",
+      "tcp.health-printer1-tcp-9100",
+      "tcp.laptop1-printer1-tcp-9100",
+      "tcp.desktop1-printer1-tcp-9100",
+      "tcp.phone1-printer1-tcp-9100",
+      "tcp.nas1-printer1-tcp-9100",
+      "tcp.media1-printer1-tcp-9100",
+      "tcp.thermo1-printer1-tcp-9100",
+      "tcp.doorbell1-printer1-tcp-9100",
+      "tcp.guest1-printer1-tcp-9100",
+      "tcp.guest2-printer1-tcp-9100",
+      "tcp.health-doorbell1-tcp-8081",
+      "tcp.laptop1-doorbell1-tcp-8081",
+      "tcp.desktop1-doorbell1-tcp-8081",
+      "tcp.phone1-doorbell1-tcp-8081",
+      "tcp.nas1-doorbell1-tcp-8081",
+      "tcp.media1-doorbell1-tcp-8081",
+      "tcp.printer1-doorbell1-tcp-8081",
+      "tcp.thermo1-doorbell1-tcp-8081",
+      "tcp.guest1-doorbell1-tcp-8081",
+      "tcp.guest2-doorbell1-tcp-8081"
+    ],
+    "observability": "unobservable",
+    "expected_violations": [],
+    "expected_inconclusive": [],
+    "errors": [],
+    "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+    "limitations": [
+      "A predicted effect is a model hypothesis, not a live result.",
+      "Legacy TCP labels exclude supplementary protocol checks.",
+      "Unobservable means no predicted change in these planned checks, not a harmless fault."
+    ]
+  },
+  "report": {
+    "records": [
+      {
+        "source": "tcp.health-nas1-tcp-8000",
+        "destination": "tcp.health-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.laptop1-nas1-tcp-8000",
+        "destination": "tcp.laptop1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.desktop1-nas1-tcp-8000",
+        "destination": "tcp.desktop1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.phone1-nas1-tcp-8000",
+        "destination": "tcp.phone1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.media1-nas1-tcp-8000",
+        "destination": "tcp.media1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.printer1-nas1-tcp-8000",
+        "destination": "tcp.printer1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.thermo1-nas1-tcp-8000",
+        "destination": "tcp.thermo1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.doorbell1-nas1-tcp-8000",
+        "destination": "tcp.doorbell1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.guest1-nas1-tcp-8000",
+        "destination": "tcp.guest1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.guest2-nas1-tcp-8000",
+        "destination": "tcp.guest2-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.health-media1-tcp-8200",
+        "destination": "tcp.health-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.laptop1-media1-tcp-8200",
+        "destination": "tcp.laptop1-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.desktop1-media1-tcp-8200",
+        "destination": "tcp.desktop1-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.phone1-media1-tcp-8200",
+        "destination": "tcp.phone1-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.nas1-media1-tcp-8200",
+        "destination": "tcp.nas1-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.printer1-media1-tcp-8200",
+        "destination": "tcp.printer1-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.thermo1-media1-tcp-8200",
+        "destination": "tcp.thermo1-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.doorbell1-media1-tcp-8200",
+        "destination": "tcp.doorbell1-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.guest1-media1-tcp-8200",
+        "destination": "tcp.guest1-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.guest2-media1-tcp-8200",
+        "destination": "tcp.guest2-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.health-printer1-tcp-9100",
+        "destination": "tcp.health-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.laptop1-printer1-tcp-9100",
+        "destination": "tcp.laptop1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.desktop1-printer1-tcp-9100",
+        "destination": "tcp.desktop1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.phone1-printer1-tcp-9100",
+        "destination": "tcp.phone1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.nas1-printer1-tcp-9100",
+        "destination": "tcp.nas1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.media1-printer1-tcp-9100",
+        "destination": "tcp.media1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.thermo1-printer1-tcp-9100",
+        "destination": "tcp.thermo1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.doorbell1-printer1-tcp-9100",
+        "destination": "tcp.doorbell1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.guest1-printer1-tcp-9100",
+        "destination": "tcp.guest1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.guest2-printer1-tcp-9100",
+        "destination": "tcp.guest2-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.health-doorbell1-tcp-8081",
+        "destination": "tcp.health-doorbell1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.laptop1-doorbell1-tcp-8081",
+        "destination": "tcp.laptop1-doorbell1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.desktop1-doorbell1-tcp-8081",
+        "destination": "tcp.desktop1-doorbell1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.phone1-doorbell1-tcp-8081",
+        "destination": "tcp.phone1-doorbell1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.nas1-doorbell1-tcp-8081",
+        "destination": "tcp.nas1-doorbell1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.media1-doorbell1-tcp-8081",
+        "destination": "tcp.media1-doorbell1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.printer1-doorbell1-tcp-8081",
+        "destination": "tcp.printer1-doorbell1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.thermo1-doorbell1-tcp-8081",
+        "destination": "tcp.thermo1-doorbell1-tcp-8081",
+        "port": 8081,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      },
+      {
+        "source": "tcp.guest1-doorbell1-tcp-8081",
+        "destination": "tcp.guest1-doorbell1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      },
+      {
+        "source": "tcp.guest2-doorbell1-tcp-8081",
+        "destination": "tcp.guest2-doorbell1-tcp-8081",
+        "port": 8081,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      }
+    ],
+    "errors": [],
+    "metrics": {
+      "total": 40,
+      "inconclusive": 0,
+      "violations": 0
+    }
+  },
+  "detection": {
+    "mutation_id": "router-prefix-change-79865ea8fb73",
+    "rule": "ROUTER_PREFIX_CHANGE",
+    "observability": "unobservable",
+    "outcome": "no_effect_confirmed",
+    "expected_violations": 0,
+    "matched": 0,
+    "missed": 0,
+    "inconclusive": 0,
+    "unexpected": 0,
+    "evidence_complete": true,
+    "matched_cells": [],
+    "missed_cells": [],
+    "inconclusive_cells": [],
+    "unexpected_cells": [],
+    "notes": []
+  },
+  "scanner_counts": {
+    "pass": 45
+  },
+  "limitations": [
+    "TCP verdicts are reclassified from raw evidence; protocol verdicts use the v3 scanner's protocol interpretation."
+  ]
+}
