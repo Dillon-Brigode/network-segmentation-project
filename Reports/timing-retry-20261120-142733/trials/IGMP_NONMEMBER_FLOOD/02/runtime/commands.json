@@ -1,0 +1,378 @@
+[
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-N",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-m",
+      "conntrack",
+      "--ctstate",
+      "INVALID",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-m",
+      "conntrack",
+      "--ctstate",
+      "ESTABLISHED,RELATED",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.1.10",
+      "-d",
+      "192.168.3.10",
+      "-p",
+      "icmp",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.3.10",
+      "-d",
+      "192.168.2.10",
+      "-p",
+      "tcp",
+      "--dport",
+      "8000",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.168.3.12",
+      "-d",
+      "192.168.2.11",
+      "-p",
+      "tcp",
+      "--dport",
+      "9100",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-i",
+      "router1-eth0.10",
+      "-o",
+      "router1-eth0.20",
+      "-p",
+      "tcp",
+      "--dport",
+      "8000",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-i",
+      "router1-eth0.10",
+      "-o",
+      "router1-eth0.20",
+      "-p",
+      "tcp",
+      "--dport",
+      "9100",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-i",
+      "router1-eth0.10",
+      "-o",
+      "router1-eth0.30",
+      "-p",
+      "tcp",
+      "--dport",
+      "8081",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-i",
+      "router1-eth0.10",
+      "-o",
+      "router1-eth0.30",
+      "-p",
+      "udp",
+      "--dport",
+      "9999",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-i",
+      "router1-eth0.30",
+      "-o",
+      "router1-eth0.20",
+      "-p",
+      "tcp",
+      "--dport",
+      "9100",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth0.10",
+      "-o",
+      "router1-eth0.20",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth0.10",
+      "-o",
+      "router1-eth0.30",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth0.20",
+      "-o",
+      "router1-eth0.10",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth0.20",
+      "-o",
+      "router1-eth0.30",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth0.30",
+      "-o",
+      "router1-eth0.10",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "router1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "router1-eth0.30",
+      "-o",
+      "router1-eth0.20",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "s1",
+    "argv": [
+      "ovs-vsctl",
+      "set",
+      "Bridge",
+      "s1",
+      "mcast_snooping_enable=true"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "s1",
+    "argv": [
+      "ovs-vsctl",
+      "set",
+      "Port",
+      "s1-eth3",
+      "other_config:mcast-snooping-flood=false"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

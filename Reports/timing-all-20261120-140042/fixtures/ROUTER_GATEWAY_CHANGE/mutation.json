@@ -1,0 +1,22 @@
+{
+  "id": "router-gateway-change-fae61a25f9d2",
+  "rule": "ROUTER_GATEWAY_CHANGE",
+  "category": "layer3",
+  "description": "change router1 vlan 30 address from 192.168.30.1 to 192.168.30.2",
+  "baseline_hash": "606f5750617b9c2069d91824cb5af5fc87fe2e305ecc5c180ed1248f25cc078b",
+  "operations": [
+    {
+      "file": "links.json",
+      "op": "replace",
+      "path": "/links/14/node1_vlan_interfaces/0/ip",
+      "expect": "192.168.30.1/24",
+      "value": "192.168.30.2/24"
+    }
+  ],
+  "metadata": {
+    "router": "router1",
+    "vlan": 30,
+    "from_address": "192.168.30.1",
+    "to_address": "192.168.30.2"
+  }
+}

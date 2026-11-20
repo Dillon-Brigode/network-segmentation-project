@@ -1,0 +1,50 @@
+{
+  "rule": "POLICY_HOST_ENDPOINT_REPLACE",
+  "repetition": 3,
+  "directory": "trials/POLICY_HOST_ENDPOINT_REPLACE/03",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 57239.714056124,
+      "activation_confirmed_monotonic": 57239.71737562,
+      "probe_started_monotonic": 57239.757292105,
+      "probe_completed_monotonic": 57239.797752075,
+      "alert_published_monotonic": 57239.805822413,
+      "lower_seconds": 0.0884467930009123,
+      "upper_seconds": 0.0917662889987696
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

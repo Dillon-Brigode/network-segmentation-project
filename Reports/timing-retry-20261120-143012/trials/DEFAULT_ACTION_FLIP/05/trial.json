@@ -1,0 +1,50 @@
+{
+  "rule": "DEFAULT_ACTION_FLIP",
+  "repetition": 5,
+  "directory": "trials/DEFAULT_ACTION_FLIP/05",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 57383.293591097,
+      "activation_confirmed_monotonic": 57383.296982856,
+      "probe_started_monotonic": 57383.336367164,
+      "probe_completed_monotonic": 57383.37754833,
+      "alert_published_monotonic": 57383.385967368,
+      "lower_seconds": 0.08898451199638657,
+      "upper_seconds": 0.09237627100083046
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

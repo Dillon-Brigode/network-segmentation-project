@@ -1,0 +1,37 @@
+{
+  "format_version": 1,
+  "intent_hash": "83fffc48c4b692cba53ad257cd5fff5dd384ebd930d9399afaa38cbff4867d1b",
+  "status": "completed",
+  "records": [
+    {
+      "id": "health",
+      "expected": "allow",
+      "source": "tmserver",
+      "destination": "198.51.100.130",
+      "port": 47881,
+      "status": "pass",
+      "verdict": "expected_reachability",
+      "outcome": "connected",
+      "reason": "A new TCP connection succeeded as allowed.",
+      "scanner_status": "pass",
+      "evidence_file": "checks/health.json"
+    },
+    {
+      "id": "test-path",
+      "expected": "allow",
+      "source": "tmclient",
+      "destination": "198.51.100.130",
+      "port": 47881,
+      "status": "pass",
+      "verdict": "expected_reachability",
+      "outcome": "connected",
+      "reason": "A new TCP connection succeeded as allowed.",
+      "scanner_status": "pass",
+      "evidence_file": "checks/test-path.json"
+    }
+  ],
+  "counts": {
+    "pass": 2
+  },
+  "errors": []
+}

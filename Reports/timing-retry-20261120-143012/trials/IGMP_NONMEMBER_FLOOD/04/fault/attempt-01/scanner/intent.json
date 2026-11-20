@@ -1,0 +1,156 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "host.laptop1": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 932271
+      }
+    },
+    "host.desktop1": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 932273
+      }
+    },
+    "host.phone1": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 932275
+      }
+    },
+    "host.nas1": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 932277
+      }
+    },
+    "host.printer1": {
+      "ip": "192.168.2.11",
+      "interface": "printer1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 932279
+      }
+    },
+    "host.camera1": {
+      "ip": "192.168.3.10",
+      "interface": "camera1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 932281
+      }
+    },
+    "host.sensor1": {
+      "ip": "192.168.3.11",
+      "interface": "sensor1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 932283
+      }
+    },
+    "host.guest1": {
+      "ip": "192.168.3.12",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 932285
+      }
+    },
+    "fixture.client": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 932273
+      }
+    },
+    "fixture.peer": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 932271
+      }
+    },
+    "fixture.nonmember": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 932275
+      }
+    },
+    "fixture.server": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 932277
+      }
+    },
+    "fixture.alternate": {
+      "ip": "192.168.2.11",
+      "interface": "printer1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 932279
+      }
+    },
+    "fixture.restricted": {
+      "ip": "192.168.3.12",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 932285
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "protocol.multicast-scope",
+      "kind": "multicast",
+      "sender": "fixture.client",
+      "member": "fixture.peer",
+      "excluded": "fixture.nonmember",
+      "nonmember": true,
+      "group": "239.252.3.1",
+      "port": 47001,
+      "expect": false,
+      "duration": 3,
+      "classes": [
+        "IGMP_NONMEMBER_FLOOD"
+      ],
+      "controls": [],
+      "timeout": 2,
+      "warmup": 2,
+      "packets_per_second": 25
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "workers": 4,
+    "min_free_mib": 2048
+  },
+  "origin": {
+    "baseline_hash": "211d1c02f3482abf1a928c45e24005d29d5acb782720e5cdbdd78f22a3b22b14",
+    "role_hosts": {
+      "client": "desktop1",
+      "peer": "laptop1",
+      "nonmember": "phone1",
+      "server": "nas1",
+      "alternate": "printer1",
+      "restricted": "guest1"
+    },
+    "scope": "All declared non-fixture TCP services from actual endpoints, plus explicit protocol checks"
+  }
+}

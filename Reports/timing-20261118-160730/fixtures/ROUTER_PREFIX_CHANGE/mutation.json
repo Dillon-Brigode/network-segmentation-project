@@ -1,0 +1,22 @@
+{
+  "id": "router-prefix-change-357d56d90797",
+  "rule": "ROUTER_PREFIX_CHANGE",
+  "category": "layer3",
+  "description": "change tmr1 vlan 20 prefix length from /24 to /25",
+  "baseline_hash": "cb0eef93020a7950598685f26ff5a9f20a2799f511003f56f1101cca141bb658",
+  "operations": [
+    {
+      "file": "links.json",
+      "op": "replace",
+      "path": "/links/3/node1_vlan_interfaces/1/ip",
+      "expect": "198.51.100.1/24",
+      "value": "198.51.100.1/25"
+    }
+  ],
+  "metadata": {
+    "router": "tmr1",
+    "vlan": 20,
+    "from_prefix": 24,
+    "to_prefix": 25
+  }
+}

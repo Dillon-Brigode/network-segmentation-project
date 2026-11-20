@@ -1,0 +1,26 @@
+{
+  "mutation_id": "upnp-third-party-mapping-1fbfc1ab729e",
+  "rule": "UPNP_THIRD_PARTY_MAPPING",
+  "baseline_hash": "606f5750617b9c2069d91824cb5af5fc87fe2e305ecc5c180ed1248f25cc078b",
+  "scope": "fixed_protocol_checks_and_endpoint_tcp",
+  "scope_checks": [
+    "protocol.restricted-mapping"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "protocol.restricted-mapping",
+      "destination": "protocol.restricted-mapping",
+      "port": 48080,
+      "verdict": "unexpected_reachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

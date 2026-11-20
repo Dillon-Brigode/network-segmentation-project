@@ -1,0 +1,50 @@
+{
+  "rule": "MDNS_REFLECTOR_SCOPE_LEAK",
+  "repetition": 1,
+  "directory": "trials/MDNS_REFLECTOR_SCOPE_LEAK/01",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 56002.038535281,
+      "activation_confirmed_monotonic": 56004.070859341,
+      "probe_started_monotonic": 56013.151558724,
+      "probe_completed_monotonic": 56016.190487939,
+      "alert_published_monotonic": 56016.199416874,
+      "lower_seconds": 12.128557532996638,
+      "upper_seconds": 14.16088159300125
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

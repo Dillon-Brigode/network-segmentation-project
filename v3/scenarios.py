@@ -27,6 +27,10 @@ class Scenario:
     def agent(self, role):
         return self.runtime.agent(self.roles[role]["name"])
 
+    def helper_gateway(self, role):
+        """Local bind address for helpers in the fixed, baseline-built lab."""
+        return self.roles[role]["gateway"]
+
     def router(self, command, allow_failure=False):
         return self.runtime.command(self.runtime.router, command, allow_failure)
 
@@ -79,9 +83,8 @@ class Scenario:
                 if node.name in {role["switch"] for role in self.roles.values()}:
                     self.runtime.command(node.name, ["ovs-vsctl", "set", "Bridge", node.name,
                                                     "mcast_snooping_enable=true"])
-            client = self.roles["client"]
             self.runtime.agent(self.runtime.router).call({"op": "multicast_start", "key": "querier", "kind": "querier",
-                "source": client["gateway"]})
+                "source": self.helper_gateway("client")})
             self.agent("peer").call(self.stream_job("receiver", "peer", "receiver"))
             self.agent("nonmember").call(self.stream_job("raw", "nonmember", "raw"))
             self.agent("client").call(self.stream_job("sender", "client", "sender"))
@@ -156,7 +159,7 @@ class Scenario:
             self.iptables("-A", "NFV3_F", "-i", "v3-wan0", "-j", "NFV3_UPNP_F")
             self.iptables("-A", "NFV3_F", "-j", "DROP")
             config = folder / "miniupnpd.conf"
-            listening = [role["gateway"] for role in self.roles.values()]
+            listening = [self.helper_gateway(role) for role in self.roles]
             config.write_text(miniupnp_config(bundle, listening, folder / "leases"))
             self.phase_processes.append(self.runtime.start(self.runtime.router,
                 ["miniupnpd", "-4", "-d", "-f", config, "-P", folder / "miniupnpd.pid"], f"{stage}-miniupnpd"))

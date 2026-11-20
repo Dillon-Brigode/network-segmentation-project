@@ -1,0 +1,256 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "host.client1": {
+      "ip": "192.168.10.10",
+      "interface": "client1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874954
+      }
+    },
+    "host.client2": {
+      "ip": "192.168.10.11",
+      "interface": "client2-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874956
+      }
+    },
+    "host.client3": {
+      "ip": "192.168.10.12",
+      "interface": "client3-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874958
+      }
+    },
+    "host.client4": {
+      "ip": "192.168.10.13",
+      "interface": "client4-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874960
+      }
+    },
+    "host.client5": {
+      "ip": "192.168.10.14",
+      "interface": "client5-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874962
+      }
+    },
+    "host.client6": {
+      "ip": "192.168.10.15",
+      "interface": "client6-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874964
+      }
+    },
+    "host.web1": {
+      "ip": "192.168.20.10",
+      "interface": "web1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874966
+      }
+    },
+    "host.api1": {
+      "ip": "192.168.20.11",
+      "interface": "api1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874968
+      }
+    },
+    "host.files1": {
+      "ip": "192.168.20.12",
+      "interface": "files1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874970
+      }
+    },
+    "host.echo1": {
+      "ip": "192.168.20.13",
+      "interface": "echo1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874972
+      }
+    },
+    "host.admin1": {
+      "ip": "192.168.30.10",
+      "interface": "admin1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874974
+      }
+    },
+    "host.monitor1": {
+      "ip": "192.168.30.11",
+      "interface": "monitor1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874976
+      }
+    },
+    "host.sensor1": {
+      "ip": "192.168.40.10",
+      "interface": "sensor1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874978
+      }
+    },
+    "host.camera1": {
+      "ip": "192.168.40.11",
+      "interface": "camera1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874980
+      }
+    },
+    "host.iot1": {
+      "ip": "192.168.40.12",
+      "interface": "iot1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874982
+      }
+    },
+    "fixture.client": {
+      "ip": "192.168.10.10",
+      "interface": "client1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874954
+      }
+    },
+    "fixture.peer": {
+      "ip": "192.168.10.11",
+      "interface": "client2-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874956
+      }
+    },
+    "fixture.nonmember": {
+      "ip": "192.168.10.12",
+      "interface": "client3-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874958
+      }
+    },
+    "fixture.server": {
+      "ip": "192.168.20.11",
+      "interface": "api1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874968
+      }
+    },
+    "fixture.alternate": {
+      "ip": "192.168.20.13",
+      "interface": "echo1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874972
+      }
+    },
+    "fixture.restricted": {
+      "ip": "192.168.40.11",
+      "interface": "camera1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 874980
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "protocol.publisher-public",
+      "kind": "mdns",
+      "source": "fixture.server",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "nf3-8a428645d7da45d0-public._ipp._tcp.local",
+      "expect": true,
+      "controls": [],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "protocol.publisher-private",
+      "kind": "mdns",
+      "source": "fixture.server",
+      "types": [
+        "_ssh._tcp.local"
+      ],
+      "instance": "nf3-8a428645d7da45d0-private._ssh._tcp.local",
+      "expect": true,
+      "controls": [],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "protocol.allowed-public",
+      "kind": "mdns",
+      "source": "fixture.client",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "nf3-8a428645d7da45d0-public._ipp._tcp.local",
+      "expect": true,
+      "controls": [
+        "protocol.publisher-public"
+      ],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "protocol.filtered-service",
+      "kind": "mdns",
+      "source": "fixture.client",
+      "types": [
+        "_ssh._tcp.local"
+      ],
+      "instance": "nf3-8a428645d7da45d0-private._ssh._tcp.local",
+      "expect": false,
+      "controls": [
+        "protocol.publisher-private",
+        "protocol.allowed-public"
+      ],
+      "duration": 3,
+      "classes": [
+        "MDNS_SERVICE_FILTER_LEAK"
+      ],
+      "timeout": 2
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "workers": 4,
+    "min_free_mib": 2048
+  },
+  "origin": {
+    "baseline_hash": "69882255de5320a42856024d4573f3dd0385df8d207d2c58ad977debc549b535",
+    "role_hosts": {
+      "client": "client1",
+      "peer": "client2",
+      "nonmember": "client3",
+      "server": "api1",
+      "alternate": "echo1",
+      "restricted": "camera1"
+    },
+    "scope": "All declared non-fixture TCP services from actual endpoints, plus explicit protocol checks"
+  }
+}

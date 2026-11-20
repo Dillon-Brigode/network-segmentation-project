@@ -1,0 +1,50 @@
+{
+  "rule": "ROUTER_PREFIX_CHANGE",
+  "repetition": 5,
+  "directory": "trials/ROUTER_PREFIX_CHANGE/05",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "status": "completed",
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "status": "completed",
+        "verdict": "unexpected_unreachability",
+        "positive_controls_passed": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 55720.639813425,
+      "activation_confirmed_monotonic": 55720.643832403,
+      "probe_started_monotonic": 55720.682469443,
+      "probe_completed_monotonic": 55720.72242391,
+      "alert_published_monotonic": 55720.73017077,
+      "lower_seconds": 0.08633836700028041,
+      "upper_seconds": 0.09035734500503168
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "status": "completed",
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

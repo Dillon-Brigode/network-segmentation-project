@@ -1,0 +1,50 @@
+{
+  "rule": "HAIRPIN_WRONG_BACKEND",
+  "repetition": 2,
+  "directory": "trials/HAIRPIN_WRONG_BACKEND/02",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_unreachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 57716.430057578,
+      "activation_confirmed_monotonic": 57717.460837485,
+      "probe_started_monotonic": 57717.541904298,
+      "probe_completed_monotonic": 57717.582800867,
+      "alert_published_monotonic": 57717.591765572,
+      "lower_seconds": 0.13092808699730085,
+      "upper_seconds": 1.16170799399697
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

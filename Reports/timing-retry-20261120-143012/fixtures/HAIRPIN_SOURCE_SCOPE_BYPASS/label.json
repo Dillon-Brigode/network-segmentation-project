@@ -1,0 +1,26 @@
+{
+  "mutation_id": "hairpin-source-scope-bypass-55477018cb97",
+  "rule": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+  "baseline_hash": "522d3b8cb4fb4409f6df18de769bdfc5498a60a3fbf481cfabfcb89383092ed7",
+  "scope": "fixed_protocol_checks_and_endpoint_tcp",
+  "scope_checks": [
+    "protocol.restricted-reflection"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "protocol.restricted-reflection",
+      "destination": "protocol.restricted-reflection",
+      "port": 48080,
+      "verdict": "unexpected_reachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

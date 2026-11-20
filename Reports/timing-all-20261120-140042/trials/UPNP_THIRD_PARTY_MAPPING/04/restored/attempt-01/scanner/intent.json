@@ -1,0 +1,279 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "host.client1": {
+      "ip": "192.168.10.10",
+      "interface": "client1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888526
+      }
+    },
+    "host.client2": {
+      "ip": "192.168.10.11",
+      "interface": "client2-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888528
+      }
+    },
+    "host.client3": {
+      "ip": "192.168.10.12",
+      "interface": "client3-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888530
+      }
+    },
+    "host.client4": {
+      "ip": "192.168.10.13",
+      "interface": "client4-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888532
+      }
+    },
+    "host.client5": {
+      "ip": "192.168.10.14",
+      "interface": "client5-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888534
+      }
+    },
+    "host.client6": {
+      "ip": "192.168.10.15",
+      "interface": "client6-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888536
+      }
+    },
+    "host.web1": {
+      "ip": "192.168.20.10",
+      "interface": "web1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888538
+      }
+    },
+    "host.api1": {
+      "ip": "192.168.20.11",
+      "interface": "api1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888540
+      }
+    },
+    "host.files1": {
+      "ip": "192.168.20.12",
+      "interface": "files1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888542
+      }
+    },
+    "host.echo1": {
+      "ip": "192.168.20.13",
+      "interface": "echo1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888544
+      }
+    },
+    "host.admin1": {
+      "ip": "192.168.30.10",
+      "interface": "admin1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888546
+      }
+    },
+    "host.monitor1": {
+      "ip": "192.168.30.11",
+      "interface": "monitor1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888548
+      }
+    },
+    "host.sensor1": {
+      "ip": "192.168.40.10",
+      "interface": "sensor1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888550
+      }
+    },
+    "host.camera1": {
+      "ip": "192.168.40.11",
+      "interface": "camera1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888552
+      }
+    },
+    "host.iot1": {
+      "ip": "192.168.40.12",
+      "interface": "iot1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888554
+      }
+    },
+    "fixture.client": {
+      "ip": "192.168.10.10",
+      "interface": "client1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888526
+      }
+    },
+    "fixture.peer": {
+      "ip": "192.168.10.11",
+      "interface": "client2-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888528
+      }
+    },
+    "fixture.nonmember": {
+      "ip": "192.168.10.12",
+      "interface": "client3-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888530
+      }
+    },
+    "fixture.server": {
+      "ip": "192.168.20.11",
+      "interface": "api1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888540
+      }
+    },
+    "fixture.alternate": {
+      "ip": "192.168.20.13",
+      "interface": "echo1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888544
+      }
+    },
+    "fixture.restricted": {
+      "ip": "192.168.40.11",
+      "interface": "camera1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 888552
+      }
+    },
+    "fixture.wan": {
+      "ip": "11.0.0.2",
+      "transport": {
+        "kind": "pid",
+        "pid": 888695
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "protocol.health-client-47080",
+      "kind": "tcp",
+      "source": "fixture.client",
+      "host": "192.168.10.10",
+      "port": 47080,
+      "expect": true,
+      "identity": "client",
+      "controls": [],
+      "classes": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "id": "protocol.health-peer-47080",
+      "kind": "tcp",
+      "source": "fixture.peer",
+      "host": "192.168.10.11",
+      "port": 47080,
+      "expect": true,
+      "identity": "peer",
+      "controls": [],
+      "classes": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "id": "protocol.authorized-mapping",
+      "kind": "upnp",
+      "source": "fixture.client",
+      "witness": "fixture.wan",
+      "gateway": "192.168.10.1",
+      "gateway_addresses": [
+        "192.168.10.1",
+        "192.168.20.1",
+        "192.168.40.1"
+      ],
+      "target": "192.168.10.10",
+      "internal_port": 47080,
+      "external_port": 48081,
+      "external_host": "11.0.0.1",
+      "identity": "client",
+      "expect": true,
+      "allow_temporary_mapping": true,
+      "controls": [
+        "protocol.health-client-47080"
+      ],
+      "classes": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "id": "protocol.restricted-mapping",
+      "kind": "upnp",
+      "source": "fixture.client",
+      "witness": "fixture.wan",
+      "gateway": "192.168.10.1",
+      "gateway_addresses": [
+        "192.168.10.1",
+        "192.168.20.1",
+        "192.168.40.1"
+      ],
+      "target": "192.168.10.11",
+      "internal_port": 47080,
+      "external_port": 48080,
+      "external_host": "11.0.0.1",
+      "identity": "peer",
+      "expect": false,
+      "allow_temporary_mapping": true,
+      "controls": [
+        "protocol.health-peer-47080",
+        "protocol.authorized-mapping"
+      ],
+      "classes": [
+        "UPNP_THIRD_PARTY_MAPPING"
+      ],
+      "timeout": 2,
+      "duration": 3
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "workers": 4,
+    "min_free_mib": 2048
+  },
+  "origin": {
+    "baseline_hash": "606f5750617b9c2069d91824cb5af5fc87fe2e305ecc5c180ed1248f25cc078b",
+    "role_hosts": {
+      "client": "client1",
+      "peer": "client2",
+      "nonmember": "client3",
+      "server": "api1",
+      "alternate": "echo1",
+      "restricted": "camera1"
+    },
+    "scope": "All declared non-fixture TCP services from actual endpoints, plus explicit protocol checks"
+  }
+}

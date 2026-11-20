@@ -1,0 +1,50 @@
+{
+  "rule": "TRUNK_VLAN_REPLACE",
+  "repetition": 4,
+  "directory": "trials/TRUNK_VLAN_REPLACE/04",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_unreachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 55646.859210207,
+      "activation_confirmed_monotonic": 55646.877499347,
+      "probe_started_monotonic": 55646.917849403,
+      "probe_completed_monotonic": 55648.960646982,
+      "alert_published_monotonic": 55648.96934801,
+      "lower_seconds": 2.091848663003475,
+      "upper_seconds": 2.110137802999816
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

@@ -1,0 +1,50 @@
+{
+  "rule": "POLICY_DELETE",
+  "repetition": 2,
+  "directory": "trials/POLICY_DELETE/02",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_unreachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 55756.663085999,
+      "activation_confirmed_monotonic": 55756.666545385,
+      "probe_started_monotonic": 55756.70735937,
+      "probe_completed_monotonic": 55758.749530867,
+      "alert_published_monotonic": 55758.758205125,
+      "lower_seconds": 2.0916597399991588,
+      "upper_seconds": 2.095119126002828
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

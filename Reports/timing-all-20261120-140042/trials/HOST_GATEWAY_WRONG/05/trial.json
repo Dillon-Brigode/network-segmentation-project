@@ -1,0 +1,50 @@
+{
+  "rule": "HOST_GATEWAY_WRONG",
+  "repetition": 5,
+  "directory": "trials/HOST_GATEWAY_WRONG/05",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_unreachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 55681.409455545,
+      "activation_confirmed_monotonic": 55681.418513534,
+      "probe_started_monotonic": 55681.457983217,
+      "probe_completed_monotonic": 55683.500470914,
+      "alert_published_monotonic": 55683.50939007,
+      "lower_seconds": 2.090876535999996,
+      "upper_seconds": 2.099934525002027
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

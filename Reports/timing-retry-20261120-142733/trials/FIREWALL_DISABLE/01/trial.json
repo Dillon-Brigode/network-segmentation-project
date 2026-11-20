@@ -1,0 +1,50 @@
+{
+  "rule": "FIREWALL_DISABLE",
+  "repetition": 1,
+  "directory": "trials/FIREWALL_DISABLE/01",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 57308.583371235,
+      "activation_confirmed_monotonic": 57308.58628508,
+      "probe_started_monotonic": 57308.625876067,
+      "probe_completed_monotonic": 57308.666904218,
+      "alert_published_monotonic": 57308.674738003,
+      "lower_seconds": 0.0884529230024782,
+      "upper_seconds": 0.0913667679997161
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

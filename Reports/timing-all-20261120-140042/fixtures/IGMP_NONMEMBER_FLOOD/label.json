@@ -1,0 +1,26 @@
+{
+  "mutation_id": "igmp-nonmember-flood-4191691c9c08",
+  "rule": "IGMP_NONMEMBER_FLOOD",
+  "baseline_hash": "211d1c02f3482abf1a928c45e24005d29d5acb782720e5cdbdd78f22a3b22b14",
+  "scope": "fixed_protocol_checks_and_endpoint_tcp",
+  "scope_checks": [
+    "protocol.multicast-scope"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "protocol.multicast-scope",
+      "destination": "protocol.multicast-scope",
+      "port": 47001,
+      "verdict": "unexpected_reachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

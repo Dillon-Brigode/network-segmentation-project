@@ -1,0 +1,57 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "tmclient": {
+      "ip": "198.51.100.2",
+      "transport": {
+        "kind": "pid",
+        "pid": 6513
+      }
+    },
+    "tmserver": {
+      "ip": "198.51.100.130",
+      "transport": {
+        "kind": "pid",
+        "pid": 6515
+      }
+    }
+  },
+  "checks": [
+    {
+      "kind": "tcp",
+      "host": "198.51.100.130",
+      "port": 47881,
+      "identity": "tmserver",
+      "timeout": 0.5,
+      "id": "health",
+      "source": "tmserver",
+      "expect": true,
+      "classes": [],
+      "controls": [],
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "198.51.100.130",
+      "port": 47881,
+      "identity": "tmserver",
+      "timeout": 0.5,
+      "id": "test-path",
+      "source": "tmclient",
+      "expect": false,
+      "controls": [
+        "health"
+      ],
+      "classes": [
+        "TRUNK_VLAN_ADD"
+      ],
+      "duration": 3
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 32,
+    "max_new_connections_per_second": 25,
+    "workers": 4,
+    "min_free_mib": 128
+  }
+}

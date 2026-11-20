@@ -1,0 +1,26 @@
+{
+  "mutation_id": "policy-host-endpoint-replace-dae72c15ce02",
+  "rule": "POLICY_HOST_ENDPOINT_REPLACE",
+  "baseline_hash": "84cbca7f642bc33c925704fccaa66770301a42d8a8b7ce5f161a2406e6ca7662",
+  "scope": "actual_endpoint_ipv4_tcp",
+  "scope_checks": [
+    "tcp.phone1-nas1-tcp-8000"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "tcp.phone1-nas1-tcp-8000",
+      "destination": "tcp.phone1-nas1-tcp-8000",
+      "port": 8000,
+      "verdict": "unexpected_reachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

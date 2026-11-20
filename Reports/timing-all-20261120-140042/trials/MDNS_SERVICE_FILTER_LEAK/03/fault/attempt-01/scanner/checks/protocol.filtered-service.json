@@ -1,0 +1,31 @@
+{
+  "id": "protocol.filtered-service",
+  "kind": "mdns",
+  "classes": [
+    "MDNS_SERVICE_FILTER_LEAK"
+  ],
+  "expected": false,
+  "started_at": "2026-11-20T19:12:48.596767+00:00",
+  "started_monotonic": 56315.724956453,
+  "evidence": {
+    "instances": [
+      "nf3-a73c7570db634a9c-private._ssh._tcp.local"
+    ],
+    "records": [
+      {
+        "name": "_ssh._tcp.local",
+        "type": 12,
+        "class": 1,
+        "ttl": 4500,
+        "target": "nf3-a73c7570db634a9c-private._ssh._tcp.local"
+      }
+    ],
+    "malformed_packets": 0,
+    "truncated": false,
+    "nonce": "nfscan-ba778256528d4d4c8f5c9c966495951b"
+  },
+  "status": "violation",
+  "reason": "DNS-SD discovery differs from declared service visibility",
+  "completed_at": "2026-11-20T19:12:51.598191+00:00",
+  "completed_monotonic": 56318.726388764
+}

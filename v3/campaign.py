@@ -81,13 +81,18 @@ def balanced(candidates, count):
     return result
 
 
-def prepare(args):
-    output = args.output.resolve()
+def new_output(output):
+    """Reject reused evidence and paths containing source/configuration inputs."""
     if output == ROOT or output in ROOT.parents or any(output == ROOT / name or ROOT / name in output.parents
         for name in ("config", "v3", "verifier", "permutation_engine", "batch config", "scanner_1.0", "examples")):
         raise ValueError("Use a separate evidence directory, for example Reports/v3-campaign")
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError("Use a new or empty output directory; run resumes an existing campaign")
+
+
+def prepare(args):
+    output = args.output.resolve()
+    new_output(output)
     output.mkdir(parents=True, exist_ok=True)
     settings = {key: getattr(args, key) for key in ("workers", "min_free_mib", "window_seconds", "settle_seconds",
                                                  "max_concurrent_probes", "max_new_connections_per_second")}
@@ -147,6 +152,62 @@ def prepare(args):
     save_summary(output, summary)
     print(f"Pregenerated {len(candidates)} distinct mutants; queued {len(selected)} across "
           f"{len({c['rule'] for c in selected})} classes. {output / 'summary.json'}")
+    return immutable
+
+
+def prepare_retest(args):
+    """Copy exact execution-error cases to a separate campaign under current code."""
+    source, output = args.source.resolve(), args.output.resolve()
+    if source == output or source in output.parents or output in source.parents:
+        raise ValueError("Retest output must be separate from the source campaign")
+    new_output(output)
+    manifest, summary = read(source / "manifest.json"), read(source / "summary.json")
+    check_inputs(source, manifest, summary, check_code=False)
+    if summary.get("status") == "running" or runner_alive(source, summary.get("pid")):
+        raise ValueError("Stop the source campaign before preparing its retest")
+    if summary.get("cleanup_blocked"):
+        raise ValueError("Resolve the source campaign's unconfirmed cleanup before retesting")
+    errors = {c["case_id"]: c for c in summary["cases"] if c["status"] == "error"}
+    selected = [item for item in manifest["selected"] if item["case_id"] in errors]
+    if not selected or len(selected) != len(errors):
+        raise ValueError("Source must contain execution errors matching its frozen selection")
+    for item in selected:
+        case_id = item["case_id"]
+        context = source / "baselines" / item["context"]
+        expected = read(source / "labels" / (case_id + ".json"))
+        if (digest(expected) != item["label_hash"]
+            or ConfigBundle.load(source / "mutants" / case_id).baseline_hash() != case_id
+            or Mutation.from_dict(item["mutation"]).apply(ConfigBundle.load(context / "bundle")).baseline_hash() != case_id):
+            raise ValueError(f"Frozen mutation or label changed: {case_id}")
+        attempts = errors[case_id].get("attempts", [])
+        if not attempts or not cleaned(source / attempts[-1]):
+            raise ValueError(f"Source error cleanup is unconfirmed: {case_id}")
+    contexts = {item["context"]: manifest["contexts"][item["context"]] for item in selected}
+    for key in contexts:
+        origin, target = source / "baselines" / key, output / "baselines" / key
+        shutil.copytree(origin / "bundle", target / "bundle")
+        for name in ("experiment.json", "scanner-intent.json"):
+            shutil.copyfile(origin / name, target / name)
+    (output / "labels").mkdir()
+    for item in selected:
+        case_id = item["case_id"]
+        shutil.copytree(source / "mutants" / case_id, output / "mutants" / case_id)
+        shutil.copyfile(source / "labels" / (case_id + ".json"), output / "labels" / (case_id + ".json"))
+    immutable = {"format_version": 1, "kind": "v3_mutation_campaign", "created_at": now(),
+                 "implementation_hash": implementation_hash(), "settings": manifest["settings"],
+                 "contexts": contexts, "generated_mutations": 0, "distinct_mutants": len(selected),
+                 "selected": selected, "inventory": selected,
+                 "selection": "Exact execution-error cases copied from the source campaign",
+                 "retest_source": {"directory": str(source), "manifest_hash": digest(manifest),
+                                   "summary_hash": digest(summary),
+                                   "attempts": {key: value["attempts"] for key, value in errors.items()}}}
+    write_json(output / "manifest.json", immutable)
+    state = {"format_version": 1, "kind": "v3_mutation_campaign", "manifest_hash": digest(immutable),
+             "status": "prepared", "active": None, "baselines": {},
+             "cases": [{key: item[key] for key in ("case_id", "config", "rule", "category", "context")}
+                       | {"status": "pending", "attempts": []} for item in selected]}
+    save_summary(output, state)
+    print(f"Prepared {len(selected)} exact error retests across {len(contexts)} fresh baseline contexts: {output}")
     return immutable
 
 
@@ -407,6 +468,8 @@ def parser():
     prep.add_argument("--settle-seconds", type=bounded_seconds(0, 10), default=1)
     prep.add_argument("--max-concurrent-probes", type=positive, choices=range(3, 501), default=500)
     prep.add_argument("--max-new-connections-per-second", type=bounded_seconds(.01, 100000), default=100)
+    retest = sub.add_parser("prepare-retest", help="copy execution errors to a separate campaign with fresh baselines")
+    retest.add_argument("--source", type=Path, required=True, help="stopped source campaign; evidence is preserved")
     for command, help_text in (("run", "run in this terminal; repeat to resume"),
                                ("start", "detach a runner that continues after terminal logout")):
         live = sub.add_parser(command, help=help_text)
@@ -429,6 +492,9 @@ def main(argv=None):
     try:
         if args.command == "prepare":
             prepare(args)
+        elif args.command == "prepare-retest":
+            with locked(args.source.resolve() / ".campaign.lock"):
+                prepare_retest(args)
         elif args.command == "status":
             summary = read(output / "summary.json")
             display = {k: summary.get(k) for k in ("status", "updated_at", "counts", "active", "pid", "evaluation", "error", "exit_code")}

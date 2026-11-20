@@ -280,6 +280,31 @@ inconclusive. There is currently no CLI switch to select a completed case ID
 for an in-place rerun; prepare a separate focused campaign for a repeat and
 compare its baseline/mutation identity with the original.
 
+### Retest execution errors in a separate campaign
+
+`prepare-retest` copies exactly the stopped source campaign's `status: error`
+cases into a new directory. It checks frozen baseline, mutation, label, and
+cleanup evidence, preserves the original intent and execution settings, and
+records source manifest/summary hashes and attempt pointers. Running the copy
+uses the current implementation and fresh clean baselines; the source campaign
+and its completed trials remain intact. Preparation requires no root.
+
+```bash
+python3 -B -m v3.campaign prepare-retest \
+  --source Reports/v3-campaign-2500-20261109 \
+  -o Reports/my-v3-error-retest
+sudo /usr/bin/python3 -u -B -m v3.campaign run \
+  -o Reports/my-v3-error-retest
+```
+
+The November 11 gateway-error retest is already prepared at
+`Reports/v3-campaign-errors-retest-20261111`: 12 faults and six baseline
+contexts. Its [investigation report](Reports/V3_CAMPAIGN_ERROR_REPORT_2026-11-11.md)
+explains the repair, regression tests, and live execution status. Run that
+prepared directory with `run` as above; it does not need another preparation
+or `adopt-code`. `prepare-retest` excludes completed inconclusive/unexpected
+outcomes, which remain separate follow-up items.
+
 Foreground exit codes are **0** for requested work without flagged issues,
 **1** for disagreements needing evaluation, **2** for errors/incomplete evidence,
 and **130** for interruption. A bounded invocation can exit 0 with work pending.

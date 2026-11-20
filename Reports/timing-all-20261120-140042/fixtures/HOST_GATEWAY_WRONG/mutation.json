@@ -1,0 +1,21 @@
+{
+  "id": "host-gateway-wrong-8cf4f37c4ebf",
+  "rule": "HOST_GATEWAY_WRONG",
+  "category": "layer3",
+  "description": "change printer1 default gateway from 192.168.2.1 to 192.168.2.10",
+  "baseline_hash": "ae6adce0da053065902303cd082664ed12fda29a8dcc6bc8b6ab4b15120b2a6f",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/nodes/4/default_route",
+      "expect": "via 192.168.2.1",
+      "value": "via 192.168.2.10"
+    }
+  ],
+  "metadata": {
+    "host": "printer1",
+    "from_gateway": "192.168.2.1",
+    "to_gateway": "192.168.2.10"
+  }
+}

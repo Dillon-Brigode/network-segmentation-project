@@ -1,0 +1,422 @@
+{
+  "format_version": 1,
+  "fixtures": [
+    {
+      "rule": "ACCESS_VLAN_REASSIGN",
+      "config": "large",
+      "target": {
+        "source": "tcp.admin1-monitor1-tcp-9090",
+        "destination": "tcp.admin1-monitor1-tcp-9090",
+        "port": 9090,
+        "verdict": "unexpected_unreachability"
+      },
+      "baseline_hash": "11a7a3a33ac6bd2dc4937cddab1ee00067abef05fe46570685d81fea2038bc30",
+      "mutant_hash": "01609eddab2b554db2ad973ad8afb9bdca44eb98e1cf6208cd435d7bea790150",
+      "mutation_id": "access-vlan-reassign-9b2dc290f18b",
+      "recipe": "MDNS_REFLECTOR_SCOPE_LEAK"
+    },
+    {
+      "rule": "TRUNK_VLAN_REMOVE",
+      "config": "medium",
+      "target": {
+        "source": "protocol.application",
+        "destination": "protocol.application",
+        "port": 47080,
+        "verdict": "unexpected_unreachability"
+      },
+      "baseline_hash": "111dffe697c507acf5d8aec261bcaa3e476efa62ee9d2030c020e39da5676703",
+      "mutant_hash": "008d55ecedb8f71b31e3f7a9a6e0b871800a0b8a3b88cf11551dd0c28a081ebc",
+      "mutation_id": "trunk-vlan-remove-0b7f1db513d6",
+      "recipe": "POLICY_PORT_REPLACE"
+    },
+    {
+      "rule": "TRUNK_VLAN_ADD",
+      "source": "tmclient",
+      "destination": "tmserver",
+      "port": 47881,
+      "baseline_expected_reachable": false,
+      "expected_fault_verdict": "unexpected_reachability",
+      "baseline_hash": "bf67fd15cdef7e9168e194b81584847e9e8fe5f41239e540b336a32c22c36f68",
+      "mutant_hash": "04d3f0f233ae7e00ca584041b630ab6d81be2a0aa9d8b6ef2907119a921949c1",
+      "mutation_id": "trunk-vlan-add-afe76f033aa3"
+    },
+    {
+      "rule": "TRUNK_VLAN_REPLACE",
+      "config": "large",
+      "target": {
+        "source": "tcp.admin1-api1-tcp-8080",
+        "destination": "tcp.admin1-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "unexpected_unreachability"
+      },
+      "baseline_hash": "69882255de5320a42856024d4573f3dd0385df8d207d2c58ad977debc549b535",
+      "mutant_hash": "0b4e2b8bf166e5811f30597c64d26bde4bd82baccdaebc7da7eca8c9555a385a",
+      "mutation_id": "trunk-vlan-replace-50bdb77a4582",
+      "recipe": "MDNS_SERVICE_FILTER_LEAK"
+    },
+    {
+      "rule": "TRUNK_TO_ACCESS",
+      "config": "medium",
+      "target": {
+        "source": "tcp.desktop1-doorbell1-tcp-8081",
+        "destination": "tcp.desktop1-doorbell1-tcp-8081",
+        "port": 8081,
+        "verdict": "unexpected_unreachability"
+      },
+      "baseline_hash": "522d3b8cb4fb4409f6df18de769bdfc5498a60a3fbf481cfabfcb89383092ed7",
+      "mutant_hash": "1e57edad2c961b4ec238c62b5d4d345a1c844bac382e8044e5a257e1e53764f0",
+      "mutation_id": "trunk-to-access-e8a97239bb41",
+      "recipe": "HAIRPIN_SOURCE_SCOPE_BYPASS"
+    },
+    {
+      "rule": "HOST_GATEWAY_WRONG",
+      "config": "small",
+      "target": {
+        "source": "tcp.camera1-printer1-tcp-9100",
+        "destination": "tcp.camera1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "unexpected_unreachability"
+      },
+      "baseline_hash": "ae6adce0da053065902303cd082664ed12fda29a8dcc6bc8b6ab4b15120b2a6f",
+      "mutant_hash": "011896987e329f3ffdf47949b1624e1775e7e277883c810704dfdae62ab6b8e8",
+      "mutation_id": "host-gateway-wrong-8cf4f37c4ebf",
+      "recipe": "MDNS_SERVICE_FILTER_LEAK"
+    },
+    {
+      "rule": "HOST_PREFIX_CHANGE",
+      "config": "small",
+      "target": {
+        "source": "tcp.sensor1-printer1-tcp-9100",
+        "destination": "tcp.sensor1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "unexpected_unreachability"
+      },
+      "baseline_hash": "19243f575f1b748db9831bed14efd4fe781e054a3a4d21da9ed95a713d9fd127",
+      "mutant_hash": "170af6cfb3a7b3f3a447139988529a44c354f1ac8c3336956d5fc82a1aa01265",
+      "mutation_id": "host-prefix-change-f56b75378d5d",
+      "recipe": "MDNS_REFLECTOR_SCOPE_LEAK"
+    },
+    {
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "config": "large",
+      "target": {
+        "source": "tcp.admin1-api1-tcp-8080",
+        "destination": "tcp.admin1-api1-tcp-8080",
+        "port": 8080,
+        "verdict": "unexpected_unreachability"
+      },
+      "baseline_hash": "606f5750617b9c2069d91824cb5af5fc87fe2e305ecc5c180ed1248f25cc078b",
+      "mutant_hash": "034fd915f66a36d5eaa7933acf811f0f09673a4ab6a2029aaae78d368f52f384",
+      "mutation_id": "router-gateway-change-fae61a25f9d2",
+      "recipe": "UPNP_UNTRUSTED_CLIENT_MAPPING"
+    },
+    {
+      "rule": "ROUTER_PREFIX_CHANGE",
+      "source": "tmclient",
+      "destination": "tmserver",
+      "port": 47881,
+      "baseline_expected_reachable": true,
+      "expected_fault_verdict": "unexpected_unreachability",
+      "baseline_hash": "cb0eef93020a7950598685f26ff5a9f20a2799f511003f56f1101cca141bb658",
+      "mutant_hash": "002d171c3ba2347cbc639118e7aedc4b50d8bc2f8c02da1b839e3935c12b80be",
+      "mutation_id": "router-prefix-change-357d56d90797"
+    },
+    {
+      "rule": "POLICY_ACTION_FLIP",
+      "source": "tmclient",
+      "destination": "tmserver",
+      "port": 47881,
+      "baseline_expected_reachable": true,
+      "expected_fault_verdict": "unexpected_unreachability",
+      "baseline_hash": "cb0eef93020a7950598685f26ff5a9f20a2799f511003f56f1101cca141bb658",
+      "mutant_hash": "e1f3e9ded85e3a6e296c9e8a20d1441a9f9ef8dcd3cdaa7abc462d536eb9d7e5",
+      "mutation_id": "policy-action-flip-b356e4aa6a69"
+    },
+    {
+      "rule": "DEFAULT_ACTION_FLIP",
+      "config": "medium",
+      "target": {
+        "source": "tcp.doorbell1-media1-tcp-8200",
+        "destination": "tcp.doorbell1-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "unexpected_reachability"
+      },
+      "baseline_hash": "35a0a5058a9ab6de358adfef83a445f5d8d85ad0b9bc522e525fdbc354882455",
+      "mutant_hash": "0a59243bb92efe262fa9abcd9b77adffa7071ff0f2d229dc617df6fa156a47a6",
+      "mutation_id": "default-action-flip-c9ef2a3d21f4",
+      "recipe": "IGMP_INTERVLAN_FORWARD_LEAK"
+    },
+    {
+      "rule": "POLICY_DELETE",
+      "config": "small",
+      "target": {
+        "source": "tcp.camera1-printer1-tcp-9100",
+        "destination": "tcp.camera1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "unexpected_unreachability"
+      },
+      "baseline_hash": "ae6adce0da053065902303cd082664ed12fda29a8dcc6bc8b6ab4b15120b2a6f",
+      "mutant_hash": "010a0d4337476ed64e85b08f9070936826b7c860969a83f09134d34508dcbb57",
+      "mutation_id": "policy-delete-49fddc37059b",
+      "recipe": "MDNS_SERVICE_FILTER_LEAK"
+    },
+    {
+      "rule": "POLICY_DIRECTION_REVERSE",
+      "config": "small",
+      "target": {
+        "source": "tcp.camera1-printer1-tcp-9100",
+        "destination": "tcp.camera1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "unexpected_unreachability"
+      },
+      "baseline_hash": "360cb7e103735133071ee34a8a9d5ce4f008498d3ad1b5c8282d93f15f083905",
+      "mutant_hash": "044f4d13575654ce56c14a000c741a4f4ebe9545e9a2057dae4894a133f5e916",
+      "mutation_id": "policy-direction-reverse-1c425d2e0492",
+      "recipe": "POLICY_PORT_REPLACE"
+    },
+    {
+      "rule": "POLICY_HOST_ENDPOINT_REPLACE",
+      "config": "medium",
+      "target": {
+        "source": "tcp.phone1-nas1-tcp-8000",
+        "destination": "tcp.phone1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_reachability"
+      },
+      "baseline_hash": "84cbca7f642bc33c925704fccaa66770301a42d8a8b7ce5f161a2406e6ca7662",
+      "mutant_hash": "01aaceef3327a4434b6488d05ec40df6adf76e8f0c9a83c7416815e2f8e30732",
+      "mutation_id": "policy-host-endpoint-replace-dae72c15ce02",
+      "recipe": "MDNS_SERVICE_FILTER_LEAK"
+    },
+    {
+      "rule": "POLICY_VLAN_ENDPOINT_REPLACE",
+      "config": "large",
+      "target": {
+        "source": "tcp.client2-echo1-tcp-9000",
+        "destination": "tcp.client2-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "unexpected_reachability"
+      },
+      "baseline_hash": "31a26bbd579085190788e83d44b5375d0b9661d8757379a72908519d12bde163",
+      "mutant_hash": "04ecd957ff88e911d481e1a0c0d1d0aec8da12d9002ecbf7529da85ed1ea9c41",
+      "mutation_id": "policy-vlan-endpoint-replace-6fa2e70fb97c",
+      "recipe": "POLICY_ORDER_SWAP"
+    },
+    {
+      "rule": "POLICY_PROTOCOL_SWAP",
+      "config": "large",
+      "target": {
+        "source": "tcp.client1-echo1-tcp-9000",
+        "destination": "tcp.client1-echo1-tcp-9000",
+        "port": 9000,
+        "verdict": "unexpected_unreachability"
+      },
+      "baseline_hash": "11a7a3a33ac6bd2dc4937cddab1ee00067abef05fe46570685d81fea2038bc30",
+      "mutant_hash": "0062dbb2869805e2af53bb69ab8c0d3a028e1e733eafa2d2b5cbf718c4fe9b32",
+      "mutation_id": "policy-protocol-swap-a4e7b919a4ff",
+      "recipe": "MDNS_REFLECTOR_SCOPE_LEAK"
+    },
+    {
+      "rule": "POLICY_PORT_REPLACE",
+      "config": "small",
+      "target": {
+        "source": "protocol.administration",
+        "destination": "protocol.administration",
+        "port": 47443,
+        "verdict": "unexpected_reachability"
+      },
+      "baseline_hash": "360cb7e103735133071ee34a8a9d5ce4f008498d3ad1b5c8282d93f15f083905",
+      "mutant_hash": "9598e419e764b4685726871a096e5792fb797b0fced07392cd8ffb5736a22a0a",
+      "mutation_id": "policy-port-replace-9ffb561d63c2",
+      "recipe": "POLICY_PORT_REPLACE"
+    },
+    {
+      "rule": "POLICY_PORT_RESTRICTION_REMOVE",
+      "config": "medium",
+      "target": {
+        "source": "tcp.desktop1-media1-tcp-8200",
+        "destination": "tcp.desktop1-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "unexpected_unreachability"
+      },
+      "baseline_hash": "111dffe697c507acf5d8aec261bcaa3e476efa62ee9d2030c020e39da5676703",
+      "mutant_hash": "206e34f850d4fb75a1869e47961236230f93c843df3b12d829dc560728b9ad1a",
+      "mutation_id": "policy-port-restriction-remove-3e608f832cfb",
+      "recipe": "POLICY_PORT_REPLACE"
+    },
+    {
+      "rule": "POLICY_PORT_LIST_REMOVE",
+      "config": "small",
+      "target": {
+        "source": "tcp.desktop1-nas1-tcp-8000",
+        "destination": "tcp.desktop1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_unreachability"
+      },
+      "baseline_hash": "360cb7e103735133071ee34a8a9d5ce4f008498d3ad1b5c8282d93f15f083905",
+      "mutant_hash": "0aba72bad2c8988797c6cef1eb8a8a96b2a24b411b2b09e331b8a2865b257c78",
+      "mutation_id": "policy-port-list-remove-45075737b040",
+      "recipe": "POLICY_PORT_REPLACE"
+    },
+    {
+      "rule": "POLICY_PORT_LIST_ADD",
+      "config": "medium",
+      "target": {
+        "source": "tcp.guest1-nas1-tcp-8000",
+        "destination": "tcp.guest1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_reachability"
+      },
+      "baseline_hash": "111dffe697c507acf5d8aec261bcaa3e476efa62ee9d2030c020e39da5676703",
+      "mutant_hash": "0df211dfddbd5f12458d9caefe289c4bd7cd6aab96cc8209f3aac8518bc48d0c",
+      "mutation_id": "policy-port-list-add-4d2077ee0210",
+      "recipe": "POLICY_PORT_REPLACE"
+    },
+    {
+      "rule": "POLICY_ORDER_SWAP",
+      "config": "large",
+      "target": {
+        "source": "protocol.administration",
+        "destination": "protocol.administration",
+        "port": 47443,
+        "verdict": "unexpected_reachability"
+      },
+      "baseline_hash": "31a26bbd579085190788e83d44b5375d0b9661d8757379a72908519d12bde163",
+      "mutant_hash": "dba5a89ae4f193e613a576b992c94fe8199620abebb352958a81ce94309bb7a5",
+      "mutation_id": "policy-order-swap-8004ae006da2",
+      "recipe": "POLICY_ORDER_SWAP"
+    },
+    {
+      "rule": "FIREWALL_DISABLE",
+      "config": "small",
+      "target": {
+        "source": "tcp.guest1-nas1-tcp-8000",
+        "destination": "tcp.guest1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_reachability"
+      },
+      "baseline_hash": "ae6adce0da053065902303cd082664ed12fda29a8dcc6bc8b6ab4b15120b2a6f",
+      "mutant_hash": "000d914999dadf31018464f514fb05220b9718b45046a3f62c6918a5733bd78b",
+      "mutation_id": "firewall-disable-02edded46166",
+      "recipe": "MDNS_SERVICE_FILTER_LEAK"
+    },
+    {
+      "rule": "MDNS_REFLECTOR_SCOPE_LEAK",
+      "config": "medium",
+      "target": {
+        "source": "protocol.excluded-private",
+        "destination": "protocol.excluded-private",
+        "port": 0,
+        "verdict": "unexpected_reachability"
+      },
+      "baseline_hash": "3c7ff709236f18555ea695c2b2c57e0e7f342f5946422ddba103b0abeb651714",
+      "mutant_hash": "6e10aa6ee6861ea1b6784472b0277fc3cfc01450edeae4e8fb52fa90ea4ec000",
+      "mutation_id": "mdns-reflector-scope-leak-8349cfaff302",
+      "recipe": "MDNS_REFLECTOR_SCOPE_LEAK"
+    },
+    {
+      "rule": "MDNS_SERVICE_FILTER_LEAK",
+      "config": "large",
+      "target": {
+        "source": "protocol.filtered-service",
+        "destination": "protocol.filtered-service",
+        "port": 0,
+        "verdict": "unexpected_reachability"
+      },
+      "baseline_hash": "69882255de5320a42856024d4573f3dd0385df8d207d2c58ad977debc549b535",
+      "mutant_hash": "11a7a3a33ac6bd2dc4937cddab1ee00067abef05fe46570685d81fea2038bc30",
+      "mutation_id": "mdns-service-filter-leak-faf555b3ac31",
+      "recipe": "MDNS_SERVICE_FILTER_LEAK"
+    },
+    {
+      "rule": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "config": "medium",
+      "target": {
+        "source": "protocol.restricted-mapping",
+        "destination": "protocol.restricted-mapping",
+        "port": 48080,
+        "verdict": "unexpected_reachability"
+      },
+      "baseline_hash": "3d8e15eb1b7a2e3c944a84278a8c664b4a2c99a5fab6ee0b80dc541cc0dfc961",
+      "mutant_hash": "1d9f073354f3299f81d9722e865984866094c3b03a10c837d933e3339f986d65",
+      "mutation_id": "upnp-untrusted-client-mapping-40f9d0096846",
+      "recipe": "UPNP_UNTRUSTED_CLIENT_MAPPING"
+    },
+    {
+      "rule": "UPNP_THIRD_PARTY_MAPPING",
+      "config": "large",
+      "target": {
+        "source": "protocol.restricted-mapping",
+        "destination": "protocol.restricted-mapping",
+        "port": 48080,
+        "verdict": "unexpected_reachability"
+      },
+      "baseline_hash": "606f5750617b9c2069d91824cb5af5fc87fe2e305ecc5c180ed1248f25cc078b",
+      "mutant_hash": "96b5b71f90580974a200e9f9e57ea2702d2247ddce4839883a76ef78fd4ca908",
+      "mutation_id": "upnp-third-party-mapping-1fbfc1ab729e",
+      "recipe": "UPNP_THIRD_PARTY_MAPPING"
+    },
+    {
+      "rule": "IGMP_NONMEMBER_FLOOD",
+      "config": "small",
+      "target": {
+        "source": "protocol.multicast-scope",
+        "destination": "protocol.multicast-scope",
+        "port": 47001,
+        "verdict": "unexpected_reachability"
+      },
+      "baseline_hash": "211d1c02f3482abf1a928c45e24005d29d5acb782720e5cdbdd78f22a3b22b14",
+      "mutant_hash": "ec6c5e6c8cc518a826bfeeaf66e0dd6b599c0b6e1a5bc7b00d8a57ae83f78dc8",
+      "mutation_id": "igmp-nonmember-flood-4191691c9c08",
+      "recipe": "IGMP_NONMEMBER_FLOOD"
+    },
+    {
+      "rule": "IGMP_INTERVLAN_FORWARD_LEAK",
+      "config": "large",
+      "target": {
+        "source": "protocol.multicast-scope",
+        "destination": "protocol.multicast-scope",
+        "port": 47001,
+        "verdict": "unexpected_reachability"
+      },
+      "baseline_hash": "f323538d13bf6a64aef1b20039bc6f98bf7888ba5673cb77bb58d935c79477b0",
+      "mutant_hash": "11b1634f93d9d25682cdfb200eaf9b4cb7f816075974ce69f53b78bcb13d234f",
+      "mutation_id": "igmp-intervlan-forward-leak-c04151d87378",
+      "recipe": "IGMP_INTERVLAN_FORWARD_LEAK"
+    },
+    {
+      "rule": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+      "config": "medium",
+      "target": {
+        "source": "protocol.restricted-reflection",
+        "destination": "protocol.restricted-reflection",
+        "port": 48080,
+        "verdict": "unexpected_reachability"
+      },
+      "baseline_hash": "522d3b8cb4fb4409f6df18de769bdfc5498a60a3fbf481cfabfcb89383092ed7",
+      "mutant_hash": "aa9490a6b2c8d441377faa30922a012eac0275d712f6533ebd1b40aa8c2ab63e",
+      "mutation_id": "hairpin-source-scope-bypass-55477018cb97",
+      "recipe": "HAIRPIN_SOURCE_SCOPE_BYPASS"
+    },
+    {
+      "rule": "HAIRPIN_WRONG_BACKEND",
+      "config": "small",
+      "target": {
+        "source": "protocol.trusted-reflection",
+        "destination": "protocol.trusted-reflection",
+        "port": 48080,
+        "verdict": "unexpected_unreachability"
+      },
+      "baseline_hash": "3e8318d59c697e782a61eee7197b2f2b3e1e3ded8b0749d84c141fb668706883",
+      "mutant_hash": "24233a075e02d35af3556a9ae09cb950baddd1bc32f50a276c65369d05b009c7",
+      "mutation_id": "hairpin-wrong-backend-b80037ae57da",
+      "recipe": "HAIRPIN_WRONG_BACKEND"
+    }
+  ],
+  "source_campaign": "/home/dev/info-sec-netfish/Reports/v3-campaign-2500-20261109",
+  "settings": {
+    "repetitions": 5,
+    "attempts": 5,
+    "interval_seconds": 0.2
+  }
+}

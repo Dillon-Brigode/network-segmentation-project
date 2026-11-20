@@ -1,0 +1,50 @@
+{
+  "rule": "ROUTER_GATEWAY_CHANGE",
+  "repetition": 2,
+  "directory": "trials/ROUTER_GATEWAY_CHANGE/02",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_unreachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 55702.941333516,
+      "activation_confirmed_monotonic": 55702.95811356,
+      "probe_started_monotonic": 55702.997077485,
+      "probe_completed_monotonic": 55705.038035668,
+      "alert_published_monotonic": 55705.047090447,
+      "lower_seconds": 2.0889768869965337,
+      "upper_seconds": 2.1057569309996325
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

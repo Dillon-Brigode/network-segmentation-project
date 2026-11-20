@@ -1,0 +1,26 @@
+{
+  "mutation_id": "trunk-vlan-replace-50bdb77a4582",
+  "rule": "TRUNK_VLAN_REPLACE",
+  "baseline_hash": "69882255de5320a42856024d4573f3dd0385df8d207d2c58ad977debc549b535",
+  "scope": "actual_endpoint_ipv4_tcp",
+  "scope_checks": [
+    "tcp.admin1-api1-tcp-8080"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "tcp.admin1-api1-tcp-8080",
+      "destination": "tcp.admin1-api1-tcp-8080",
+      "port": 8080,
+      "verdict": "unexpected_unreachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

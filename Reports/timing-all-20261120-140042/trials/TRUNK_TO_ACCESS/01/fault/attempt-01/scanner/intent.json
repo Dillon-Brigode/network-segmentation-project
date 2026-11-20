@@ -1,0 +1,202 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "host.laptop1": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813399
+      }
+    },
+    "host.desktop1": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813401
+      }
+    },
+    "host.phone1": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813403
+      }
+    },
+    "host.nas1": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813405
+      }
+    },
+    "host.media1": {
+      "ip": "192.168.2.11",
+      "interface": "media1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813407
+      }
+    },
+    "host.printer1": {
+      "ip": "192.168.2.12",
+      "interface": "printer1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813409
+      }
+    },
+    "host.thermo1": {
+      "ip": "192.168.3.10",
+      "interface": "thermo1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813411
+      }
+    },
+    "host.doorbell1": {
+      "ip": "192.168.3.11",
+      "interface": "doorbell1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813413
+      }
+    },
+    "host.guest1": {
+      "ip": "192.168.4.10",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813415
+      }
+    },
+    "host.guest2": {
+      "ip": "192.168.4.11",
+      "interface": "guest2-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813417
+      }
+    },
+    "fixture.client": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813401
+      }
+    },
+    "fixture.peer": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813399
+      }
+    },
+    "fixture.nonmember": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813403
+      }
+    },
+    "fixture.server": {
+      "ip": "192.168.2.11",
+      "interface": "media1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813407
+      }
+    },
+    "fixture.alternate": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813405
+      }
+    },
+    "fixture.restricted": {
+      "ip": "192.168.4.10",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 813415
+      }
+    }
+  },
+  "checks": [
+    {
+      "kind": "tcp",
+      "host": "192.168.3.11",
+      "port": 8081,
+      "id": "tcp.health-doorbell1-tcp-8081",
+      "source": "host.doorbell1",
+      "expect": true,
+      "classes": [],
+      "controls": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.3.11",
+      "port": 8081,
+      "id": "tcp.desktop1-doorbell1-tcp-8081",
+      "source": "host.desktop1",
+      "expect": true,
+      "controls": [
+        "tcp.health-doorbell1-tcp-8081"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "workers": 4,
+    "min_free_mib": 2048
+  },
+  "origin": {
+    "baseline_hash": "522d3b8cb4fb4409f6df18de769bdfc5498a60a3fbf481cfabfcb89383092ed7",
+    "role_hosts": {
+      "client": "desktop1",
+      "peer": "laptop1",
+      "nonmember": "phone1",
+      "server": "media1",
+      "alternate": "nas1",
+      "restricted": "guest1"
+    },
+    "scope": "All declared non-fixture TCP services from actual endpoints, plus explicit protocol checks"
+  }
+}

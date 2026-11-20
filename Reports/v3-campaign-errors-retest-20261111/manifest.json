@@ -1,0 +1,852 @@
+{
+  "format_version": 1,
+  "kind": "v3_mutation_campaign",
+  "created_at": "2026-11-11T22:33:19.764936+00:00",
+  "implementation_hash": "aa926cce93e65dbeb8410a47d0e68f9216cac76ad37ed9db217608643ed345dc",
+  "settings": {
+    "workers": 4,
+    "min_free_mib": 2048,
+    "window_seconds": 3,
+    "settle_seconds": 1,
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100
+  },
+  "contexts": {
+    "large-igmp_nonmember_flood": {
+      "config": "large",
+      "recipe": "IGMP_NONMEMBER_FLOOD",
+      "bundle_hash": "da9afdb5308a562acf54c13c41e7be48d91d4516c611f13a7f3e43658a6bd3e5",
+      "spec_hash": "c4e99d2f912a7f7cfd40576d62355e0621e492f0362a1f99a529c46c1734fc27",
+      "intent_hash": "1d7fa8872252f58d3258f61ed640a682a210c60abc06484bbe9cc9b0e68eeca6"
+    },
+    "large-upnp_untrusted_client_mapping": {
+      "config": "large",
+      "recipe": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "bundle_hash": "606f5750617b9c2069d91824cb5af5fc87fe2e305ecc5c180ed1248f25cc078b",
+      "spec_hash": "593c789bca454d64d74d42b264ee5148ffb01b84639e486e27bd845a588c08f4",
+      "intent_hash": "19e7c0dce36f1cf607fb77ec90055e24b4f1c6ada6248dbd11b03fbd381f17ce"
+    },
+    "medium-igmp_nonmember_flood": {
+      "config": "medium",
+      "recipe": "IGMP_NONMEMBER_FLOOD",
+      "bundle_hash": "107a6cf33a1a0922419cf28dbf8bfde66895613ef39981757608ffc41686e513",
+      "spec_hash": "827a6db6613b362ed9ad5cef9e4660f8373c591db02c3c6cb7679a3aabe09a0c",
+      "intent_hash": "13934384b3751326d52578d97569896491f71598fd079dea76b005c6af97a2cf"
+    },
+    "medium-upnp_untrusted_client_mapping": {
+      "config": "medium",
+      "recipe": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "bundle_hash": "3d8e15eb1b7a2e3c944a84278a8c664b4a2c99a5fab6ee0b80dc541cc0dfc961",
+      "spec_hash": "b7ce04b0c233d44b75e47e1d7c463d21d9dcdd71e4e2629a019b2621a6dcc179",
+      "intent_hash": "3f20bff765683e01a14fe0fb7278624546023bdc0ffa769e0ba0d6d33670055a"
+    },
+    "small-igmp_nonmember_flood": {
+      "config": "small",
+      "recipe": "IGMP_NONMEMBER_FLOOD",
+      "bundle_hash": "211d1c02f3482abf1a928c45e24005d29d5acb782720e5cdbdd78f22a3b22b14",
+      "spec_hash": "e6afb79ae67fa07478843eec3f94a641703dff95edd6d6a778d721ae8a7130a9",
+      "intent_hash": "b76309138ff945b8af4d81b91576d13019347ed4aad27f0f93de39103991e967"
+    },
+    "small-upnp_untrusted_client_mapping": {
+      "config": "small",
+      "recipe": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+      "bundle_hash": "41a8bd76d8574ec1d9c63cd726c987b82c88947789effd88b6cced0ba5f64fe9",
+      "spec_hash": "69f628ae500548a8f894d6b1857d6a3215443b6251af0858ab5dc9d7bc370302",
+      "intent_hash": "ec347200724fcb183129aedbac3b0ca3095e84e0de4a12317f2b6681c0c21160"
+    }
+  },
+  "generated_mutations": 0,
+  "distinct_mutants": 12,
+  "selected": [
+    {
+      "case_id": "0263de1001553d8d71f13842c47aee8a664dd891dd96983e1870d8a05ce45077",
+      "config": "large",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "large-igmp_nonmember_flood",
+      "mutation": {
+        "id": "router-gateway-change-10bac89af2ed",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 10 address from 192.168.10.1 to 192.168.10.2",
+        "baseline_hash": "da9afdb5308a562acf54c13c41e7be48d91d4516c611f13a7f3e43658a6bd3e5",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/6/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.10.1/24",
+            "value": "192.168.10.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 10,
+          "from_address": "192.168.10.1",
+          "to_address": "192.168.10.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "30271f5ce34af087dddc12f05bb749851fcf7e2e0b4288224c6c4fac57df9183"
+    },
+    {
+      "case_id": "850d76846036b0f347ab423d39bb572cc17b16eca479bf995863508a9fd7fe77",
+      "config": "large",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "large-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-02ec23f40c03",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 20 address from 192.168.20.1 to 192.168.20.2",
+        "baseline_hash": "606f5750617b9c2069d91824cb5af5fc87fe2e305ecc5c180ed1248f25cc078b",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/11/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.20.1/24",
+            "value": "192.168.20.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 20,
+          "from_address": "192.168.20.1",
+          "to_address": "192.168.20.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "814c318a7ea25de0bb9d89a8a45c672b4c1d4411919fe6bed1b06fb6535c4fab"
+    },
+    {
+      "case_id": "a1e463e6c3a688ed1800252daaafa87248cc4062e40f0768686b8891f5fbad55",
+      "config": "large",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "large-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-6d93f9867eb2",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 40 address from 192.168.40.1 to 192.168.40.2",
+        "baseline_hash": "606f5750617b9c2069d91824cb5af5fc87fe2e305ecc5c180ed1248f25cc078b",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/18/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.40.1/24",
+            "value": "192.168.40.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 40,
+          "from_address": "192.168.40.1",
+          "to_address": "192.168.40.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "c67c8c11e4fa28b45585bf6e11afe6adb4eb11a583778318bb0f745de726899a"
+    },
+    {
+      "case_id": "b9f57427bd39ed4e5e8146d530cb64bb3871d1cd10af9f3aa7a71f964319b021",
+      "config": "large",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "large-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-adec6b346466",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 10 address from 192.168.10.1 to 192.168.10.2",
+        "baseline_hash": "606f5750617b9c2069d91824cb5af5fc87fe2e305ecc5c180ed1248f25cc078b",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/6/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.10.1/24",
+            "value": "192.168.10.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 10,
+          "from_address": "192.168.10.1",
+          "to_address": "192.168.10.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "d09d04add2d642204b173c5d636216cac7431712ad119ee0c77932c57085644a"
+    },
+    {
+      "case_id": "86fde6b69497964dc25965d99c175a076642b74f9535072847a8e761e81641f9",
+      "config": "medium",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "medium-igmp_nonmember_flood",
+      "mutation": {
+        "id": "router-gateway-change-ecf0d67074e6",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 10 address from 192.168.1.1 to 192.168.1.2",
+        "baseline_hash": "107a6cf33a1a0922419cf28dbf8bfde66895613ef39981757608ffc41686e513",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/6/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.1.1/24",
+            "value": "192.168.1.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 10,
+          "from_address": "192.168.1.1",
+          "to_address": "192.168.1.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "bdb6f2c8ae2f74531ccc4eae9ef109c6ccd3ed5386063cf21588fee756420606"
+    },
+    {
+      "case_id": "6305256d7d15e7a7827da89e1d19f6e84a577d53c830c47b45027da37c3fc0de",
+      "config": "medium",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "medium-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-6f57a42484d6",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 40 address from 192.168.4.1 to 192.168.4.2",
+        "baseline_hash": "3d8e15eb1b7a2e3c944a84278a8c664b4a2c99a5fab6ee0b80dc541cc0dfc961",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/11/node1_vlan_interfaces/1/ip",
+            "expect": "192.168.4.1/24",
+            "value": "192.168.4.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 40,
+          "from_address": "192.168.4.1",
+          "to_address": "192.168.4.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "7b7d7f2dbfb2a316ccc373fbf66bee55bfa15e87a7acf7d327ed65ed5f4a81c9"
+    },
+    {
+      "case_id": "bbe451eede988d7bb697a566a27e5d3f9545fab20bab39e437df9b70f4f0f1a4",
+      "config": "medium",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "medium-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-6e781ea74e16",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 10 address from 192.168.1.1 to 192.168.1.2",
+        "baseline_hash": "3d8e15eb1b7a2e3c944a84278a8c664b4a2c99a5fab6ee0b80dc541cc0dfc961",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/6/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.1.1/24",
+            "value": "192.168.1.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 10,
+          "from_address": "192.168.1.1",
+          "to_address": "192.168.1.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "d51a13ce80eff7b0281ce4e3cfc0076f1750739cc7f93830ce0adc1d5bacd678"
+    },
+    {
+      "case_id": "e2dbf60e321c94c4020bb0f6e72c1864d6218b7307ed2e64cc7a91329abaae02",
+      "config": "medium",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "medium-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-72ec0370da7c",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 20 address from 192.168.2.1 to 192.168.2.2",
+        "baseline_hash": "3d8e15eb1b7a2e3c944a84278a8c664b4a2c99a5fab6ee0b80dc541cc0dfc961",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/6/node1_vlan_interfaces/1/ip",
+            "expect": "192.168.2.1/24",
+            "value": "192.168.2.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 20,
+          "from_address": "192.168.2.1",
+          "to_address": "192.168.2.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "103bd3f8e5c9efe0fde71e2fed1ffa9e666028ed2fc478a3d73eb1545484336b"
+    },
+    {
+      "case_id": "e9706e1c307ffba8008dd034b727deceac447cd1b5f888d4622c69e223d37cd8",
+      "config": "small",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "small-igmp_nonmember_flood",
+      "mutation": {
+        "id": "router-gateway-change-79454388659a",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 10 address from 192.168.1.1 to 192.168.1.2",
+        "baseline_hash": "211d1c02f3482abf1a928c45e24005d29d5acb782720e5cdbdd78f22a3b22b14",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/8/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.1.1/24",
+            "value": "192.168.1.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 10,
+          "from_address": "192.168.1.1",
+          "to_address": "192.168.1.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "c476057dc48b260920afffe9588de642021cc7fa5e291977bb9016d1e9ff5d98"
+    },
+    {
+      "case_id": "2a92e349dba0d5e4b30a5369c91e8e56e0e89969798e2d55cb0b513ac959655c",
+      "config": "small",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "small-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-2c665ed6bbd1",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 10 address from 192.168.1.1 to 192.168.1.2",
+        "baseline_hash": "41a8bd76d8574ec1d9c63cd726c987b82c88947789effd88b6cced0ba5f64fe9",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/8/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.1.1/24",
+            "value": "192.168.1.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 10,
+          "from_address": "192.168.1.1",
+          "to_address": "192.168.1.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "19d6cc148820df13e16151c66c3cb46b589273f9b35838fa237e4e58feda2bed"
+    },
+    {
+      "case_id": "6481aa3b2575c848a6b636f481ddc4aa2f41515cfa0cbb389ad766abe3b30fbe",
+      "config": "small",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "small-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-d5cac85597eb",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 30 address from 192.168.3.1 to 192.168.3.2",
+        "baseline_hash": "41a8bd76d8574ec1d9c63cd726c987b82c88947789effd88b6cced0ba5f64fe9",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/8/node1_vlan_interfaces/2/ip",
+            "expect": "192.168.3.1/24",
+            "value": "192.168.3.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 30,
+          "from_address": "192.168.3.1",
+          "to_address": "192.168.3.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "38fa45ad33cb54c3d138dee3537515f0c02895c030b577bff041f0843e7326ce"
+    },
+    {
+      "case_id": "75f98000f1b5c71396f293d5a6e4ab8bf309ad4ea9d4dac035a0c049e2994ab0",
+      "config": "small",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "small-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-d9eae2b01075",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 20 address from 192.168.2.1 to 192.168.2.2",
+        "baseline_hash": "41a8bd76d8574ec1d9c63cd726c987b82c88947789effd88b6cced0ba5f64fe9",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/8/node1_vlan_interfaces/1/ip",
+            "expect": "192.168.2.1/24",
+            "value": "192.168.2.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 20,
+          "from_address": "192.168.2.1",
+          "to_address": "192.168.2.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "d98054dcbd90bfa68d269f1b810ed65fa42020f54db5f06971b3c2e29e13ab82"
+    }
+  ],
+  "inventory": [
+    {
+      "case_id": "0263de1001553d8d71f13842c47aee8a664dd891dd96983e1870d8a05ce45077",
+      "config": "large",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "large-igmp_nonmember_flood",
+      "mutation": {
+        "id": "router-gateway-change-10bac89af2ed",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 10 address from 192.168.10.1 to 192.168.10.2",
+        "baseline_hash": "da9afdb5308a562acf54c13c41e7be48d91d4516c611f13a7f3e43658a6bd3e5",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/6/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.10.1/24",
+            "value": "192.168.10.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 10,
+          "from_address": "192.168.10.1",
+          "to_address": "192.168.10.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "30271f5ce34af087dddc12f05bb749851fcf7e2e0b4288224c6c4fac57df9183"
+    },
+    {
+      "case_id": "850d76846036b0f347ab423d39bb572cc17b16eca479bf995863508a9fd7fe77",
+      "config": "large",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "large-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-02ec23f40c03",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 20 address from 192.168.20.1 to 192.168.20.2",
+        "baseline_hash": "606f5750617b9c2069d91824cb5af5fc87fe2e305ecc5c180ed1248f25cc078b",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/11/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.20.1/24",
+            "value": "192.168.20.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 20,
+          "from_address": "192.168.20.1",
+          "to_address": "192.168.20.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "814c318a7ea25de0bb9d89a8a45c672b4c1d4411919fe6bed1b06fb6535c4fab"
+    },
+    {
+      "case_id": "a1e463e6c3a688ed1800252daaafa87248cc4062e40f0768686b8891f5fbad55",
+      "config": "large",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "large-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-6d93f9867eb2",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 40 address from 192.168.40.1 to 192.168.40.2",
+        "baseline_hash": "606f5750617b9c2069d91824cb5af5fc87fe2e305ecc5c180ed1248f25cc078b",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/18/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.40.1/24",
+            "value": "192.168.40.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 40,
+          "from_address": "192.168.40.1",
+          "to_address": "192.168.40.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "c67c8c11e4fa28b45585bf6e11afe6adb4eb11a583778318bb0f745de726899a"
+    },
+    {
+      "case_id": "b9f57427bd39ed4e5e8146d530cb64bb3871d1cd10af9f3aa7a71f964319b021",
+      "config": "large",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "large-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-adec6b346466",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 10 address from 192.168.10.1 to 192.168.10.2",
+        "baseline_hash": "606f5750617b9c2069d91824cb5af5fc87fe2e305ecc5c180ed1248f25cc078b",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/6/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.10.1/24",
+            "value": "192.168.10.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 10,
+          "from_address": "192.168.10.1",
+          "to_address": "192.168.10.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "d09d04add2d642204b173c5d636216cac7431712ad119ee0c77932c57085644a"
+    },
+    {
+      "case_id": "86fde6b69497964dc25965d99c175a076642b74f9535072847a8e761e81641f9",
+      "config": "medium",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "medium-igmp_nonmember_flood",
+      "mutation": {
+        "id": "router-gateway-change-ecf0d67074e6",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 10 address from 192.168.1.1 to 192.168.1.2",
+        "baseline_hash": "107a6cf33a1a0922419cf28dbf8bfde66895613ef39981757608ffc41686e513",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/6/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.1.1/24",
+            "value": "192.168.1.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 10,
+          "from_address": "192.168.1.1",
+          "to_address": "192.168.1.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "bdb6f2c8ae2f74531ccc4eae9ef109c6ccd3ed5386063cf21588fee756420606"
+    },
+    {
+      "case_id": "6305256d7d15e7a7827da89e1d19f6e84a577d53c830c47b45027da37c3fc0de",
+      "config": "medium",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "medium-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-6f57a42484d6",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 40 address from 192.168.4.1 to 192.168.4.2",
+        "baseline_hash": "3d8e15eb1b7a2e3c944a84278a8c664b4a2c99a5fab6ee0b80dc541cc0dfc961",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/11/node1_vlan_interfaces/1/ip",
+            "expect": "192.168.4.1/24",
+            "value": "192.168.4.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 40,
+          "from_address": "192.168.4.1",
+          "to_address": "192.168.4.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "7b7d7f2dbfb2a316ccc373fbf66bee55bfa15e87a7acf7d327ed65ed5f4a81c9"
+    },
+    {
+      "case_id": "bbe451eede988d7bb697a566a27e5d3f9545fab20bab39e437df9b70f4f0f1a4",
+      "config": "medium",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "medium-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-6e781ea74e16",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 10 address from 192.168.1.1 to 192.168.1.2",
+        "baseline_hash": "3d8e15eb1b7a2e3c944a84278a8c664b4a2c99a5fab6ee0b80dc541cc0dfc961",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/6/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.1.1/24",
+            "value": "192.168.1.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 10,
+          "from_address": "192.168.1.1",
+          "to_address": "192.168.1.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "d51a13ce80eff7b0281ce4e3cfc0076f1750739cc7f93830ce0adc1d5bacd678"
+    },
+    {
+      "case_id": "e2dbf60e321c94c4020bb0f6e72c1864d6218b7307ed2e64cc7a91329abaae02",
+      "config": "medium",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "medium-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-72ec0370da7c",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 20 address from 192.168.2.1 to 192.168.2.2",
+        "baseline_hash": "3d8e15eb1b7a2e3c944a84278a8c664b4a2c99a5fab6ee0b80dc541cc0dfc961",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/6/node1_vlan_interfaces/1/ip",
+            "expect": "192.168.2.1/24",
+            "value": "192.168.2.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 20,
+          "from_address": "192.168.2.1",
+          "to_address": "192.168.2.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "103bd3f8e5c9efe0fde71e2fed1ffa9e666028ed2fc478a3d73eb1545484336b"
+    },
+    {
+      "case_id": "e9706e1c307ffba8008dd034b727deceac447cd1b5f888d4622c69e223d37cd8",
+      "config": "small",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "small-igmp_nonmember_flood",
+      "mutation": {
+        "id": "router-gateway-change-79454388659a",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 10 address from 192.168.1.1 to 192.168.1.2",
+        "baseline_hash": "211d1c02f3482abf1a928c45e24005d29d5acb782720e5cdbdd78f22a3b22b14",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/8/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.1.1/24",
+            "value": "192.168.1.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 10,
+          "from_address": "192.168.1.1",
+          "to_address": "192.168.1.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "c476057dc48b260920afffe9588de642021cc7fa5e291977bb9016d1e9ff5d98"
+    },
+    {
+      "case_id": "2a92e349dba0d5e4b30a5369c91e8e56e0e89969798e2d55cb0b513ac959655c",
+      "config": "small",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "small-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-2c665ed6bbd1",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 10 address from 192.168.1.1 to 192.168.1.2",
+        "baseline_hash": "41a8bd76d8574ec1d9c63cd726c987b82c88947789effd88b6cced0ba5f64fe9",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/8/node1_vlan_interfaces/0/ip",
+            "expect": "192.168.1.1/24",
+            "value": "192.168.1.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 10,
+          "from_address": "192.168.1.1",
+          "to_address": "192.168.1.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "19d6cc148820df13e16151c66c3cb46b589273f9b35838fa237e4e58feda2bed"
+    },
+    {
+      "case_id": "6481aa3b2575c848a6b636f481ddc4aa2f41515cfa0cbb389ad766abe3b30fbe",
+      "config": "small",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "small-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-d5cac85597eb",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 30 address from 192.168.3.1 to 192.168.3.2",
+        "baseline_hash": "41a8bd76d8574ec1d9c63cd726c987b82c88947789effd88b6cced0ba5f64fe9",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/8/node1_vlan_interfaces/2/ip",
+            "expect": "192.168.3.1/24",
+            "value": "192.168.3.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 30,
+          "from_address": "192.168.3.1",
+          "to_address": "192.168.3.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "38fa45ad33cb54c3d138dee3537515f0c02895c030b577bff041f0843e7326ce"
+    },
+    {
+      "case_id": "75f98000f1b5c71396f293d5a6e4ab8bf309ad4ea9d4dac035a0c049e2994ab0",
+      "config": "small",
+      "rule": "ROUTER_GATEWAY_CHANGE",
+      "category": "layer3",
+      "context": "small-upnp_untrusted_client_mapping",
+      "mutation": {
+        "id": "router-gateway-change-d9eae2b01075",
+        "rule": "ROUTER_GATEWAY_CHANGE",
+        "category": "layer3",
+        "description": "change router1 vlan 20 address from 192.168.2.1 to 192.168.2.2",
+        "baseline_hash": "41a8bd76d8574ec1d9c63cd726c987b82c88947789effd88b6cced0ba5f64fe9",
+        "operations": [
+          {
+            "file": "links.json",
+            "op": "replace",
+            "path": "/links/8/node1_vlan_interfaces/1/ip",
+            "expect": "192.168.2.1/24",
+            "value": "192.168.2.2/24"
+          }
+        ],
+        "metadata": {
+          "router": "router1",
+          "vlan": 20,
+          "from_address": "192.168.2.1",
+          "to_address": "192.168.2.2"
+        }
+      },
+      "anchor": false,
+      "label_hash": "d98054dcbd90bfa68d269f1b810ed65fa42020f54db5f06971b3c2e29e13ab82"
+    }
+  ],
+  "selection": "Exact execution-error cases copied from the source campaign",
+  "retest_source": {
+    "directory": "/home/dev/info-sec-netfish/Reports/v3-campaign-2500-20261109",
+    "manifest_hash": "c1728774539fa187de2537638406f572c9d6826c1aec331c1439fd8eac16afb4",
+    "summary_hash": "7d64ea4f41f963321360f7ff909dde93b92408c4097ca3290dcf708e260d0e2d",
+    "attempts": {
+      "0263de1001553d8d71f13842c47aee8a664dd891dd96983e1870d8a05ce45077": [
+        "runs/0263de1001553d8d71f13842c47aee8a664dd891dd96983e1870d8a05ce45077/1794275860220178172"
+      ],
+      "850d76846036b0f347ab423d39bb572cc17b16eca479bf995863508a9fd7fe77": [
+        "runs/850d76846036b0f347ab423d39bb572cc17b16eca479bf995863508a9fd7fe77/1794323792853928774"
+      ],
+      "a1e463e6c3a688ed1800252daaafa87248cc4062e40f0768686b8891f5fbad55": [
+        "runs/a1e463e6c3a688ed1800252daaafa87248cc4062e40f0768686b8891f5fbad55/1794323795414200861"
+      ],
+      "b9f57427bd39ed4e5e8146d530cb64bb3871d1cd10af9f3aa7a71f964319b021": [
+        "runs/b9f57427bd39ed4e5e8146d530cb64bb3871d1cd10af9f3aa7a71f964319b021/1794323797991347711"
+      ],
+      "86fde6b69497964dc25965d99c175a076642b74f9535072847a8e761e81641f9": [
+        "runs/86fde6b69497964dc25965d99c175a076642b74f9535072847a8e761e81641f9/1794328566209208757"
+      ],
+      "6305256d7d15e7a7827da89e1d19f6e84a577d53c830c47b45027da37c3fc0de": [
+        "runs/6305256d7d15e7a7827da89e1d19f6e84a577d53c830c47b45027da37c3fc0de/1794338116208139193"
+      ],
+      "bbe451eede988d7bb697a566a27e5d3f9545fab20bab39e437df9b70f4f0f1a4": [
+        "runs/bbe451eede988d7bb697a566a27e5d3f9545fab20bab39e437df9b70f4f0f1a4/1794338131127916341"
+      ],
+      "e2dbf60e321c94c4020bb0f6e72c1864d6218b7307ed2e64cc7a91329abaae02": [
+        "runs/e2dbf60e321c94c4020bb0f6e72c1864d6218b7307ed2e64cc7a91329abaae02/1794338133255195455"
+      ],
+      "e9706e1c307ffba8008dd034b727deceac447cd1b5f888d4622c69e223d37cd8": [
+        "runs/e9706e1c307ffba8008dd034b727deceac447cd1b5f888d4622c69e223d37cd8/1794341270417233331"
+      ],
+      "2a92e349dba0d5e4b30a5369c91e8e56e0e89969798e2d55cb0b513ac959655c": [
+        "runs/2a92e349dba0d5e4b30a5369c91e8e56e0e89969798e2d55cb0b513ac959655c/1794347270917228101"
+      ],
+      "6481aa3b2575c848a6b636f481ddc4aa2f41515cfa0cbb389ad766abe3b30fbe": [
+        "runs/6481aa3b2575c848a6b636f481ddc4aa2f41515cfa0cbb389ad766abe3b30fbe/1794347272867720342"
+      ],
+      "75f98000f1b5c71396f293d5a6e4ab8bf309ad4ea9d4dac035a0c049e2994ab0": [
+        "runs/75f98000f1b5c71396f293d5a6e4ab8bf309ad4ea9d4dac035a0c049e2994ab0/1794347274775188643"
+      ]
+    }
+  }
+}

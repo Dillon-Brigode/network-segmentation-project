@@ -1,0 +1,26 @@
+{
+  "mutation_id": "access-vlan-reassign-9b2dc290f18b",
+  "rule": "ACCESS_VLAN_REASSIGN",
+  "baseline_hash": "11a7a3a33ac6bd2dc4937cddab1ee00067abef05fe46570685d81fea2038bc30",
+  "scope": "actual_endpoint_ipv4_tcp",
+  "scope_checks": [
+    "tcp.admin1-monitor1-tcp-9090"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "tcp.admin1-monitor1-tcp-9090",
+      "destination": "tcp.admin1-monitor1-tcp-9090",
+      "port": 9090,
+      "verdict": "unexpected_unreachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

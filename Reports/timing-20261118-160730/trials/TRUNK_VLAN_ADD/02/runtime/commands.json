@@ -1,0 +1,180 @@
+[
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-N",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-m",
+      "conntrack",
+      "--ctstate",
+      "INVALID",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-m",
+      "conntrack",
+      "--ctstate",
+      "ESTABLISHED,RELATED",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "198.51.100.2",
+      "-d",
+      "198.51.100.130",
+      "-p",
+      "tcp",
+      "--dport",
+      "47881",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "tmr1-eth0.10",
+      "-o",
+      "tmr1-eth0.20",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "tmr1-eth0.20",
+      "-o",
+      "tmr1-eth0.10",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tms1",
+    "argv": [
+      "ovs-vsctl",
+      "--timeout=4",
+      "set",
+      "Port",
+      "tms1-eth2",
+      "trunks=10,20"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tms1",
+    "argv": [
+      "ovs-vsctl",
+      "--timeout=4",
+      "get",
+      "Port",
+      "tms1-eth2",
+      "trunks"
+    ],
+    "code": 0,
+    "stdout": "[10, 20]\n",
+    "stderr": ""
+  },
+  {
+    "node": "tms1",
+    "argv": [
+      "ovs-vsctl",
+      "--timeout=4",
+      "set",
+      "Port",
+      "tms1-eth2",
+      "trunks=10"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tms1",
+    "argv": [
+      "ovs-vsctl",
+      "--timeout=4",
+      "get",
+      "Port",
+      "tms1-eth2",
+      "trunks"
+    ],
+    "code": 0,
+    "stdout": "[10]\n",
+    "stderr": ""
+  }
+]

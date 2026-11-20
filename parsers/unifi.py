@@ -63,6 +63,8 @@ ASSUMPTIONS = (
     "network's VLAN; native-only profiles become access ports; unprofiled ports behave like 'All'.",
     "Wired clients attach to their switch port as access ports in their network's VLAN even when the "
     "port profile is a trunk; wireless clients attach to their access point, modeled as a switch.",
+    "An explicitly reported wireless uplink becomes a logical link with synthetic port numbers. "
+    "Virtual clients behind a known wired client share that client's physical link.",
     "Established/related traffic is accepted before any rule, so only NEW-connection rules matter.",
     "Classic rulesets: LAN_IN governs corporate networks and GUEST_IN governs guest networks, each "
     "with an implicit final accept; guest networks and networks with isolation enabled receive deny "
@@ -118,7 +120,22 @@ class Device:
     raw: dict[str, Any]
 
 
+def device_role(row: dict[str, Any]) -> str | None:
+    kind = row.get("type")
+    if kind in GATEWAY_TYPES:
+        return "ap" if row.get("is_access_point") is True else "gateway"
+    if kind in AP_TYPES:
+        return "ap"
+    if kind in SWITCH_TYPES:
+        return "switch"
+    return None
 
+
+def synthetic_port(node: str, used_ports: set[tuple[str, int]]) -> int:
+    port = 100
+    while (node, port) in used_ports:
+        port += 1
+    return port
 
 class UnifiImporter(ConfigImporter):
     FORMAT = "unifi"
@@ -191,14 +208,13 @@ class UnifiImporter(ConfigImporter):
     def map_devices(self) -> None:
         gateways = []
         for row in self.export["device"]:
-            mac, kind = _mac(row.get("mac")), row.get("type")
-            if mac is None or kind not in GATEWAY_TYPES | SWITCH_TYPES | AP_TYPES:
+            mac, role = _mac(row.get("mac")), device_role(row)
+            if mac is None or role is None:
                 self.report.skipped_devices.append({"name": row.get("name"), "mac": mac,
-                                                    "reason": f"unsupported device type {kind!r}"})
+                                                    "reason": f"unsupported device type {row.get('type')!r}"})
                 continue
             label = row.get("name") or row.get("hostname") or mac.replace(":", "")[-6:]
             prefix = {"gateway": "gw", "switch": "sw", "ap": "ap"}
-            role = "gateway" if kind in GATEWAY_TYPES else "switch" if kind in SWITCH_TYPES else "ap"
             device = Device(row.get("_id") or mac, mac, label,
                             self._name(label, f"{prefix[role]}{len(self.devices) + 1}", "router" if role == "gateway" else "switch"),
                             role, row)
@@ -215,12 +231,17 @@ class UnifiImporter(ConfigImporter):
 
     def _profile(self, device: Device, port_idx: int) -> dict[str, Any] | None:
         """The effective port profile: override first, then the port table."""
-        for override in device.raw.get("port_overrides", []) or []:
-            if _int(override.get("port_idx")) == port_idx and isinstance(override.get("portconf_id"), str):
-                return self.profiles.get(override["portconf_id"], {"_id": override["portconf_id"], "missing": True})
-        for port in device.raw.get("port_table", []) or []:
-            if _int(port.get("port_idx")) == port_idx and isinstance(port.get("portconf_id"), str):
-                return self.profiles.get(port["portconf_id"], {"_id": port["portconf_id"], "missing": True})
+        for section in ("port_overrides", "port_table"):
+            for port in device.raw.get(section, []) or []:
+                if _int(port.get("port_idx")) != port_idx:
+                    continue
+                if port.get("enable") is False:
+                    return {"forward": "disabled"}
+                profile_id = port.get("portconf_id")
+                if isinstance(profile_id, str) and profile_id:
+                    return self.profiles.get(profile_id, {"_id": profile_id, "missing": True})
+                if port.get("forward") or port.get("tagged_vlan_mgmt"):
+                    return {**port, "forward": port.get("forward") or "customize"}
         return None
 
     def _switch_port(self, device: Device, port_idx: int, where: str) -> dict[str, Any] | None:
@@ -274,6 +295,13 @@ class UnifiImporter(ConfigImporter):
                            "node1_vlan_interfaces": [{"vlan": n.vlan, "ip": str(n.gateway)}
                                                      for n in sorted(self.networks.values(), key=lambda n: n.vlan)]})
         self.connected = {self.gateway.mac}
+        used_ports = {(self.gateway_switch, 0)}
+        known_ports = {
+            (self.gateway_switch if device.kind == "gateway" else device.node, port)
+            for device in self.devices.values()
+            for record in device.raw.get("port_table", []) or []
+            if (port := _int(record.get("port_idx"))) is not None
+        }
         pending = [d for d in self.devices.values() if d.kind != "gateway"]
         progress = True
         while pending and progress:
@@ -283,7 +311,8 @@ class UnifiImporter(ConfigImporter):
                 upstream = _mac(uplink.get("uplink_mac"))
                 remote_port = _int(uplink.get("uplink_remote_port"))
                 local_port = _int(uplink.get("port_idx"))
-                if upstream is None or remote_port is None:
+                wireless = device.kind == "ap" and uplink.get("type") == "wireless"
+                if not wireless and (upstream is None or remote_port is None or remote_port < 0):
                     port = self._lldp_uplink(device)
                     if port is not None:
                         upstream, remote_port, local_port = port
@@ -292,15 +321,25 @@ class UnifiImporter(ConfigImporter):
                     continue
                 parent = self.devices[upstream]
                 parent_node = self.gateway_switch if parent.kind == "gateway" else parent.node
-                parent_port = self._switch_port(parent, remote_port, f"{parent.name} port {remote_port}")
+                if wireless:
+                    remote_port = synthetic_port(parent_node, used_ports | known_ports)
+                    local_port = synthetic_port(device.node, used_ports | known_ports)
+                    parent_port = {"mode": "trunk", "allowed_vlans": every}
+                    self.report.warnings.append(
+                        f"{device.name} uses a wireless uplink to {parent.name}. The logical link uses "
+                        "synthetic ports and assumes it carries all modeled VLANs."
+                    )
+                elif remote_port is None or remote_port < 0 or (parent_node, remote_port) in used_ports:
+                    remaining.append(device)
+                    continue
+                else:
+                    parent_port = self._switch_port(parent, remote_port, f"{parent.name} port {remote_port}")
                 if parent_port is None:
                     self.report.skipped_devices.append({"name": device.name, "mac": device.mac,
                                                         "reason": f"uplink port {remote_port} on {parent.name} is disabled"})
-                    self.connected.add(device.mac)
                     device.kind = "skipped"
-                    progress = True
                     continue
-                if local_port is None:
+                if local_port is None or local_port < 0:
                     local_port = 0
                 own_port = self._switch_port(device, local_port, f"{device.name} uplink port {local_port}") \
                     if device.kind == "switch" else {"mode": "trunk", "allowed_vlans": every}
@@ -311,6 +350,7 @@ class UnifiImporter(ConfigImporter):
                                    "node1_port": local_port, "node1_interface": f"{device.node}-eth{local_port}",
                                    "node2_port": remote_port, "node2_interface": f"{parent_node}-eth{remote_port}",
                                    "node1_switch_port": own_port, "node2_switch_port": parent_port})
+                used_ports.update(((device.node, local_port), (parent_node, remote_port)))
                 self.connected.add(device.mac)
                 progress = True
             pending = remaining
@@ -337,6 +377,31 @@ class UnifiImporter(ConfigImporter):
 
     # Clients -----------------------------------------------------------------
 
+    def _virtual_client_ports(self) -> dict[str, tuple[str, int]]:
+        """Resolve a reported child-to-wired-client uplink to its physical port."""
+        stations = {mac: row for row in self.export["sta"] if (mac := _mac(row.get("mac")))}
+        parents_by_port: dict[tuple[str, int], dict[str, set[str]]] = {}
+        for client_mac, row in stations.items():
+            parent_mac = _mac(row.get("sw_mac"))
+            parent = stations.get(parent_mac)
+            if (parent is None or parent_mac == client_mac or parent_mac in self.devices
+                    or not row.get("is_wired", True) or not parent.get("is_wired", True)):
+                continue
+            switch_mac = _mac(parent.get("sw_mac"))
+            port = _int(parent.get("sw_port"))
+            if switch_mac not in self.connected or port is None or port < 0:
+                continue
+            reported_parent = _mac(row.get("last_uplink_mac"))
+            reported_port = _int(row.get("last_uplink_remote_port"))
+            if reported_parent != parent_mac or reported_port not in (None, port):
+                continue
+            parents = parents_by_port.setdefault((switch_mac, port), {})
+            parents.setdefault(parent_mac, {parent_mac}).add(client_mac)
+        return {
+            mac: attachment for attachment, parents in parents_by_port.items() if len(parents) == 1
+            for members in parents.values() for mac in members
+        }
+
     def map_clients(self) -> None:
         known = {}
         for row in self.export["user"]:
@@ -345,7 +410,8 @@ class UnifiImporter(ConfigImporter):
                 known[mac] = row
         seen = set()
         device_macs = set(self.devices)
-        ap_ports: dict[str, int] = {}
+        virtual_ports = self._virtual_client_ports()
+        virtual_switches: dict[tuple[str, int], str] = {}
         used_addresses = self.used_addresses
         used_addresses.update(n.gateway.ip for n in self.networks.values())
         used_ports: set[tuple[str, int]] = {(link["node2"], link["node2_port"]) for link in self.links} | \
@@ -385,22 +451,27 @@ class UnifiImporter(ConfigImporter):
             if ip in used_addresses:
                 self.report.skipped_clients.append({"label": label, "mac": mac, "reason": f"{ip} is already assigned"})
                 continue
-            switch_mac = _mac(row.get("sw_mac")) if row.get("is_wired", True) else None
+            virtual_port = virtual_ports.get(mac)
+            is_wired = row.get("is_wired", True)
+            switch_mac = _mac(row.get("sw_mac")) if is_wired else None
+            port = _int(row.get("sw_port"))
+            if virtual_port:
+                switch_mac, port = virtual_port
             ap_mac = _mac(row.get("ap_mac"))
             attach = self.devices.get(switch_mac) or self.devices.get(ap_mac) or self.devices.get(_mac(user.get("last_uplink_mac")))
             if attach is None or attach.kind == "skipped" or attach.mac not in self.connected:
                 self.report.skipped_clients.append({"label": label, "mac": mac, "reason": "no modeled switch or access point attachment"})
                 continue
-            if attach.kind == "ap":
-                port = ap_ports[attach.mac] = ap_ports.get(attach.mac, 100) + 1
+            if attach.kind == "ap" and (not is_wired or port is None):
                 node = attach.node
+                port = synthetic_port(node, used_ports)
             else:
-                port = _int(row.get("sw_port"))
                 node = self.gateway_switch if attach.kind == "gateway" else attach.node
-                if port is None:
+                if port is None or port < 0:
                     self.report.skipped_clients.append({"label": label, "mac": mac, "reason": "wired client without a switch port"})
                     continue
-                if (node, port) in used_ports:
+                bridge = virtual_switches.get(virtual_port)
+                if (node, port) in used_ports and bridge is None:
                     self.report.skipped_clients.append({"label": label, "mac": mac,
                                                         "reason": f"port {port} on {attach.name} is an uplink or already used; "
                                                                   "an unmanaged switch behind it is not modeled"})
@@ -409,7 +480,25 @@ class UnifiImporter(ConfigImporter):
                 if mode is None:
                     self.report.skipped_clients.append({"label": label, "mac": mac, "reason": f"port {port} on {attach.name} is disabled"})
                     continue
-                if mode["mode"] == "access" and mode["vlan"] != network.vlan:
+                if virtual_port:
+                    allowed = mode["allowed_vlans"] if mode["mode"] == "trunk" else [mode["vlan"]]
+                    if network.vlan not in allowed:
+                        self.report.skipped_clients.append({
+                            "label": label, "mac": mac,
+                            "reason": f"virtual client VLAN {network.vlan} is outside the modeled uplink VLANs"
+                        })
+                        continue
+                    if bridge is None:
+                        bridge = self._name("bridge", "bridge", "switch")
+                        virtual_switches[virtual_port] = bridge
+                        self.nodes.append({"name": bridge, "type": "switch"})
+                        self.links.append({"node1": bridge, "node1_port": 0, "node1_interface": f"{bridge}-eth0",
+                                           "node2": node, "node2_port": port, "node2_interface": f"{node}-eth{port}",
+                                           "node1_switch_port": mode, "node2_switch_port": mode})
+                        used_ports.update(((bridge, 0), (node, port)))
+                        self.report.warnings.append(f"{bridge} models shared client attachment on {attach.name} port {port}.")
+                    node, port = bridge, synthetic_port(bridge, used_ports)
+                elif mode["mode"] == "access" and mode["vlan"] != network.vlan:
                     self.report.warnings.append(f"client {label!r} reports network {network.name!r} (VLAN {network.vlan}) but its "
                                                 f"port is access VLAN {mode['vlan']}; the client's network is used")
             used_ports.add((node, port))

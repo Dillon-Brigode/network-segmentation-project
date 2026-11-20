@@ -1,0 +1,50 @@
+{
+  "rule": "POLICY_VLAN_ENDPOINT_REPLACE",
+  "repetition": 2,
+  "directory": "trials/POLICY_VLAN_ENDPOINT_REPLACE/02",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 57260.928434505,
+      "activation_confirmed_monotonic": 57260.932614975,
+      "probe_started_monotonic": 57260.972277953,
+      "probe_completed_monotonic": 57261.013181796,
+      "alert_published_monotonic": 57261.021458716,
+      "lower_seconds": 0.08884374100307468,
+      "upper_seconds": 0.09302421100437641
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

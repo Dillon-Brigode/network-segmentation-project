@@ -1,0 +1,22 @@
+{
+  "id": "access-vlan-reassign-9b2dc290f18b",
+  "rule": "ACCESS_VLAN_REASSIGN",
+  "category": "layer2",
+  "description": "change s3 access port for monitor1 from vlan 30 to vlan 10",
+  "baseline_hash": "11a7a3a33ac6bd2dc4937cddab1ee00067abef05fe46570685d81fea2038bc30",
+  "operations": [
+    {
+      "file": "links.json",
+      "op": "replace",
+      "path": "/links/13/node2_switch_port/vlan",
+      "expect": 30,
+      "value": 10
+    }
+  ],
+  "metadata": {
+    "switch": "s3",
+    "peer": "monitor1",
+    "from_vlan": 30,
+    "to_vlan": 10
+  }
+}

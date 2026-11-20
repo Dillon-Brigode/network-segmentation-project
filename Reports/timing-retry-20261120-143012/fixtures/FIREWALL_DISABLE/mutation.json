@@ -1,0 +1,60 @@
+{
+  "id": "firewall-disable-02edded46166",
+  "rule": "FIREWALL_DISABLE",
+  "category": "firewall",
+  "description": "disable inter-vlan firewall enforcement",
+  "baseline_hash": "ae6adce0da053065902303cd082664ed12fda29a8dcc6bc8b6ab4b15120b2a6f",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "remove",
+      "path": "/vlan_policies",
+      "expect": [
+        {
+          "source_vlan": 10,
+          "destination_vlan": 20,
+          "protocol": "tcp",
+          "ports": [
+            8000,
+            9100
+          ],
+          "action": "allow"
+        },
+        {
+          "source_vlan": 10,
+          "destination_vlan": 30,
+          "protocol": "tcp",
+          "ports": [
+            8081
+          ],
+          "action": "allow"
+        },
+        {
+          "source_vlan": 10,
+          "destination_vlan": 30,
+          "protocol": "udp",
+          "ports": [
+            9999
+          ],
+          "action": "allow"
+        },
+        {
+          "source_vlan": 30,
+          "destination_vlan": 20,
+          "protocol": "tcp",
+          "ports": [
+            9100
+          ],
+          "action": "allow"
+        }
+      ]
+    },
+    {
+      "file": "policies.json",
+      "op": "remove",
+      "path": "/inter_vlan_default_action",
+      "expect": "deny"
+    }
+  ],
+  "metadata": {}
+}

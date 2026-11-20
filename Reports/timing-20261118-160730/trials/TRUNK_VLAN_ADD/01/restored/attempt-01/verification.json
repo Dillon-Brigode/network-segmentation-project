@@ -1,0 +1,37 @@
+{
+  "format_version": 1,
+  "intent_hash": "e1b1823bd863dfab1b1cef5016cbf7efd1f4759313ab3aff7a6a2a9f51b185e1",
+  "status": "completed",
+  "records": [
+    {
+      "id": "health",
+      "expected": "allow",
+      "source": "tmserver",
+      "destination": "198.51.100.130",
+      "port": 47881,
+      "status": "pass",
+      "verdict": "expected_reachability",
+      "outcome": "connected",
+      "reason": "A new TCP connection succeeded as allowed.",
+      "scanner_status": "pass",
+      "evidence_file": "checks/health.json"
+    },
+    {
+      "id": "test-path",
+      "expected": "deny",
+      "source": "tmclient",
+      "destination": "198.51.100.130",
+      "port": 47881,
+      "status": "pass",
+      "verdict": "consistent_with_deny",
+      "outcome": "timeout",
+      "reason": "The connection failed with a healthy local control; the cause is unproven.",
+      "scanner_status": "pass",
+      "evidence_file": "checks/test-path.json"
+    }
+  ],
+  "counts": {
+    "pass": 2
+  },
+  "errors": []
+}

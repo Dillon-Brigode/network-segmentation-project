@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "label": {
+    "mutation_id": "hairpin-wrong-backend-b80037ae57da",
+    "rule": "HAIRPIN_WRONG_BACKEND",
+    "baseline_hash": "3e8318d59c697e782a61eee7197b2f2b3e1e3ded8b0749d84c141fb668706883",
+    "scope": "fixed_protocol_checks_and_endpoint_tcp",
+    "scope_checks": [
+      "protocol.trusted-reflection"
+    ],
+    "observability": "observable",
+    "expected_violations": [
+      {
+        "source": "protocol.trusted-reflection",
+        "destination": "protocol.trusted-reflection",
+        "port": 48080,
+        "verdict": "unexpected_unreachability"
+      }
+    ],
+    "expected_inconclusive": [],
+    "errors": [],
+    "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+    "limitations": [
+      "A predicted effect is a model hypothesis, not a live result.",
+      "Legacy TCP labels exclude supplementary protocol checks.",
+      "Unobservable means no predicted change in these planned checks, not a harmless fault."
+    ]
+  },
+  "report": {
+    "records": [
+      {
+        "source": "protocol.trusted-reflection",
+        "destination": "protocol.trusted-reflection",
+        "port": 48080,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      }
+    ],
+    "errors": [],
+    "metrics": {
+      "total": 1,
+      "inconclusive": 0,
+      "violations": 0
+    }
+  },
+  "detection": {
+    "mutation_id": "hairpin-wrong-backend-b80037ae57da",
+    "rule": "HAIRPIN_WRONG_BACKEND",
+    "observability": "observable",
+    "outcome": "missed",
+    "expected_violations": 1,
+    "matched": 0,
+    "missed": 1,
+    "inconclusive": 0,
+    "unexpected": 0,
+    "evidence_complete": true,
+    "matched_cells": [],
+    "missed_cells": [
+      {
+        "source": "protocol.trusted-reflection",
+        "destination": "protocol.trusted-reflection",
+        "port": 48080,
+        "expected_verdict": "unexpected_unreachability",
+        "observed_verdict": "expected_reachability"
+      }
+    ],
+    "inconclusive_cells": [],
+    "unexpected_cells": [],
+    "notes": []
+  },
+  "scanner_counts": {
+    "pass": 3
+  },
+  "limitations": [
+    "TCP verdicts are reclassified from raw evidence; protocol verdicts use the v3 scanner's protocol interpretation."
+  ]
+}

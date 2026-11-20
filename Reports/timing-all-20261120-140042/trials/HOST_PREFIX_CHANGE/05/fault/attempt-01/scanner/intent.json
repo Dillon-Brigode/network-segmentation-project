@@ -1,0 +1,186 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "host.laptop1": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 820805
+      }
+    },
+    "host.desktop1": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 820807
+      }
+    },
+    "host.phone1": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 820809
+      }
+    },
+    "host.nas1": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 820811
+      }
+    },
+    "host.printer1": {
+      "ip": "192.168.2.11",
+      "interface": "printer1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 820813
+      }
+    },
+    "host.camera1": {
+      "ip": "192.168.3.10",
+      "interface": "camera1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 820815
+      }
+    },
+    "host.sensor1": {
+      "ip": "192.168.3.11",
+      "interface": "sensor1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 820817
+      }
+    },
+    "host.guest1": {
+      "ip": "192.168.3.12",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 820819
+      }
+    },
+    "fixture.client": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 820807
+      }
+    },
+    "fixture.peer": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 820805
+      }
+    },
+    "fixture.nonmember": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 820809
+      }
+    },
+    "fixture.server": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 820811
+      }
+    },
+    "fixture.alternate": {
+      "ip": "192.168.2.11",
+      "interface": "printer1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 820813
+      }
+    },
+    "fixture.restricted": {
+      "ip": "192.168.3.12",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 820819
+      }
+    }
+  },
+  "checks": [
+    {
+      "kind": "tcp",
+      "host": "192.168.2.11",
+      "port": 9100,
+      "id": "tcp.health-printer1-tcp-9100",
+      "source": "host.printer1",
+      "expect": true,
+      "classes": [],
+      "controls": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "kind": "tcp",
+      "host": "192.168.2.11",
+      "port": 9100,
+      "id": "tcp.sensor1-printer1-tcp-9100",
+      "source": "host.sensor1",
+      "expect": true,
+      "controls": [
+        "tcp.health-printer1-tcp-9100"
+      ],
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "workers": 4,
+    "min_free_mib": 2048
+  },
+  "origin": {
+    "baseline_hash": "19243f575f1b748db9831bed14efd4fe781e054a3a4d21da9ed95a713d9fd127",
+    "role_hosts": {
+      "client": "desktop1",
+      "peer": "laptop1",
+      "nonmember": "phone1",
+      "server": "nas1",
+      "alternate": "printer1",
+      "restricted": "guest1"
+    },
+    "scope": "All declared non-fixture TCP services from actual endpoints, plus explicit protocol checks"
+  }
+}

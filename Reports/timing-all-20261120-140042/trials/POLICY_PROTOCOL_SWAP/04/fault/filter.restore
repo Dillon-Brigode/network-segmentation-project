@@ -1,0 +1,44 @@
+*filter
+-F NETFISH_VLAN
+-A NETFISH_VLAN -m conntrack --ctstate INVALID -j DROP
+-A NETFISH_VLAN -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.10 -d 192.168.20.10 -p tcp --dport 80 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.10 -d 192.168.20.11 -p tcp --dport 8080 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.10 -d 192.168.20.12 -p tcp --dport 8000 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.11 -d 192.168.20.10 -p tcp --dport 80 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.11 -d 192.168.20.11 -p tcp --dport 8080 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.11 -d 192.168.20.12 -p tcp --dport 8000 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.12 -d 192.168.20.10 -p tcp --dport 80 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.12 -d 192.168.20.11 -p tcp --dport 8080 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.12 -d 192.168.20.12 -p tcp --dport 8000 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.13 -d 192.168.20.10 -p tcp --dport 80 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.13 -d 192.168.20.11 -p tcp --dport 8080 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.13 -d 192.168.20.12 -p tcp --dport 8000 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.14 -d 192.168.20.10 -p tcp --dport 80 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.14 -d 192.168.20.11 -p tcp --dport 8080 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.14 -d 192.168.20.12 -p tcp --dport 8000 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.15 -d 192.168.20.10 -p tcp --dport 80 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.15 -d 192.168.20.11 -p tcp --dport 8080 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.15 -d 192.168.20.12 -p tcp --dport 8000 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.30.10 -d 192.168.20.10 -p tcp --dport 80 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.30.10 -d 192.168.20.11 -p tcp --dport 8080 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.30.10 -d 192.168.20.12 -p tcp --dport 8000 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.30.10 -d 192.168.20.13 -p tcp --dport 9000 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.30.10 -d 192.168.30.11 -p tcp --dport 9090 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.30.10 -d 192.168.40.10 -p udp --dport 9999 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.30.10 -d 192.168.40.11 -p tcp --dport 8081 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.30.11 -d 192.168.40.10 -p udp --dport 9999 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.30.11 -d 192.168.40.11 -p tcp --dport 8081 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.40.12 -d 192.168.40.10 -p udp --dport 9999 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.10.10 -d 192.168.20.13 -p udp --dport 9000 -j ACCEPT
+-A NETFISH_VLAN -s 192.168.40.12 -d 192.168.20.12 -p tcp --dport 8000 -j DROP
+-A NETFISH_VLAN -s 192.168.40.11 -d 192.168.30.11 -p tcp --dport 9090 -j DROP
+-A NETFISH_VLAN -s 192.168.10.10 -d 192.168.30.11 -p tcp --dport 9090 -j DROP
+-A NETFISH_VLAN -i router1-eth0.10 -o router1-eth1.20 -p tcp --dport 80 -j ACCEPT
+-A NETFISH_VLAN -i router1-eth0.10 -o router1-eth1.20 -p tcp --dport 8080 -j ACCEPT
+-A NETFISH_VLAN -i router1-eth0.10 -o router1-eth1.20 -p tcp --dport 8000 -j ACCEPT
+-A NETFISH_VLAN -i router1-eth2.30 -o router1-eth0.10 -j ACCEPT
+-A NETFISH_VLAN -i router1-eth2.30 -o router1-eth1.20 -j ACCEPT
+-A NETFISH_VLAN -i router1-eth2.30 -o router1-eth3.40 -j ACCEPT
+-A NETFISH_VLAN -j DROP
+COMMIT

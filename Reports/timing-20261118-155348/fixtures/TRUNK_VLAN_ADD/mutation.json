@@ -1,0 +1,26 @@
+{
+  "id": "trunk-vlan-add-afe76f033aa3",
+  "rule": "TRUNK_VLAN_ADD",
+  "category": "layer2",
+  "description": "add vlan 20 to trunk tms1 to tms2",
+  "baseline_hash": "bf67fd15cdef7e9168e194b81584847e9e8fe5f41239e540b336a32c22c36f68",
+  "operations": [
+    {
+      "file": "links.json",
+      "op": "replace",
+      "path": "/links/2/node1_switch_port/allowed_vlans",
+      "expect": [
+        10
+      ],
+      "value": [
+        10,
+        20
+      ]
+    }
+  ],
+  "metadata": {
+    "switch": "tms1",
+    "peer": "tms2",
+    "vlan": 20
+  }
+}

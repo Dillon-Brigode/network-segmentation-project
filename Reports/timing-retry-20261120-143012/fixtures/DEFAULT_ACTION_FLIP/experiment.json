@@ -1,0 +1,120 @@
+{
+  "format_version": 3,
+  "kind": "protocol_fixture",
+  "config": "medium",
+  "recipe": {
+    "id": "IGMP_INTERVLAN_FORWARD_LEAK",
+    "family": "multicast",
+    "mechanism": "A prohibited multicast interface becomes downstream",
+    "prerequisites": [
+      "igmpproxy"
+    ],
+    "native": true
+  },
+  "original_hash": "c1f1109a13f225b45e7bf0ae7dfb9573fcfadae7522dd9610ef557c01a6bd6e7",
+  "fixture_hash": "35a0a5058a9ab6de358adfef83a445f5d8d85ad0b9bc522e525fdbc354882455",
+  "roles": {
+    "client": {
+      "name": "desktop1",
+      "ip": "192.168.1.11",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "desktop1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth2",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "peer": {
+      "name": "laptop1",
+      "ip": "192.168.1.10",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "laptop1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth1",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "nonmember": {
+      "name": "phone1",
+      "ip": "192.168.1.12",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "phone1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth3",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "server": {
+      "name": "media1",
+      "ip": "192.168.2.11",
+      "subnet": "192.168.2.0/24",
+      "vlan": 20,
+      "interface": "media1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth5",
+      "gateway": "192.168.2.1",
+      "router_interface": "router1-eth0.20"
+    },
+    "alternate": {
+      "name": "nas1",
+      "ip": "192.168.2.10",
+      "subnet": "192.168.2.0/24",
+      "vlan": 20,
+      "interface": "nas1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth4",
+      "gateway": "192.168.2.1",
+      "router_interface": "router1-eth0.20"
+    },
+    "restricted": {
+      "name": "guest1",
+      "ip": "192.168.4.10",
+      "subnet": "192.168.4.0/24",
+      "vlan": 40,
+      "interface": "guest1-eth0",
+      "switch": "s2",
+      "switch_port": "s2-eth3",
+      "gateway": "192.168.4.1",
+      "router_interface": "router1-eth1.40"
+    }
+  },
+  "firewall_backend": "iptables",
+  "wan": null,
+  "intent": {
+    "group": "239.252.3.1",
+    "data_protocol": "udp",
+    "data_port": 47001,
+    "allowed_receiver": "desktop1",
+    "excluded_receiver": "guest1",
+    "property": "no multicast forwarding into the restricted VLAN",
+    "excluded_joins_group": true
+  },
+  "expected_fault_effect": {
+    "class": "IGMP_INTERVLAN_FORWARD_LEAK",
+    "mechanism": "A prohibited multicast interface becomes downstream",
+    "changes_desired_intent": false
+  },
+  "ports": {
+    "application": 47080,
+    "administration": 47443,
+    "multicast": 47001
+  },
+  "multicast_group": "239.252.3.1",
+  "router_interfaces": [
+    "router1-eth0.10",
+    "router1-eth0.20",
+    "router1-eth1.30",
+    "router1-eth1.40"
+  ],
+  "phases": [
+    "baseline",
+    "fault",
+    "restored"
+  ],
+  "purpose": "Fixed runtime assertions; every fault is a permutation-engine mutation of the fixture",
+  "implementation_hash": "f66bf9d554b4a6ec90023036d4dffafdaf4e123cd5c3e79bb76d0abf35a96917",
+  "experiment_hash": "da0b6433f837633b4a27b17789e36c3ec9eb520f9b181acf4a28973be240ad81"
+}

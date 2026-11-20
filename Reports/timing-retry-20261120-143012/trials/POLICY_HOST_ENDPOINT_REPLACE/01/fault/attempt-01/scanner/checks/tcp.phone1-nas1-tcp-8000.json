@@ -1,0 +1,52 @@
+{
+  "id": "tcp.phone1-nas1-tcp-8000",
+  "kind": "tcp",
+  "classes": [
+    "ACCESS_VLAN_REASSIGN",
+    "TRUNK_VLAN_REMOVE",
+    "TRUNK_VLAN_ADD",
+    "TRUNK_VLAN_REPLACE",
+    "TRUNK_TO_ACCESS",
+    "HOST_GATEWAY_WRONG",
+    "HOST_PREFIX_CHANGE",
+    "ROUTER_GATEWAY_CHANGE",
+    "ROUTER_PREFIX_CHANGE",
+    "POLICY_ACTION_FLIP",
+    "DEFAULT_ACTION_FLIP",
+    "POLICY_DELETE",
+    "POLICY_DIRECTION_REVERSE",
+    "POLICY_HOST_ENDPOINT_REPLACE",
+    "POLICY_VLAN_ENDPOINT_REPLACE",
+    "POLICY_PROTOCOL_SWAP",
+    "POLICY_PORT_REPLACE",
+    "POLICY_PORT_RESTRICTION_REMOVE",
+    "POLICY_PORT_LIST_REMOVE",
+    "POLICY_PORT_LIST_ADD",
+    "POLICY_ORDER_SWAP",
+    "FIREWALL_DISABLE"
+  ],
+  "expected": false,
+  "started_at": "2026-11-20T19:30:41.317268+00:00",
+  "started_monotonic": 57388.445458694,
+  "evidence": {
+    "connected": true,
+    "backend": {
+      "nonce": "nfscan-a5b4e3e81dc442c6bfc357ca0eaa5470",
+      "identity": "declared-nas1",
+      "peer": [
+        "192.168.1.12",
+        37547
+      ],
+      "local": [
+        "192.168.2.10",
+        8000
+      ]
+    },
+    "outcome": "connected",
+    "nonce": "nfscan-a5b4e3e81dc442c6bfc357ca0eaa5470"
+  },
+  "status": "violation",
+  "reason": "Restricted service is reachable",
+  "completed_at": "2026-11-20T19:30:41.357911+00:00",
+  "completed_monotonic": 57388.486103752
+}

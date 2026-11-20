@@ -1,0 +1,26 @@
+{
+  "mutation_id": "router-gateway-change-fae61a25f9d2",
+  "rule": "ROUTER_GATEWAY_CHANGE",
+  "baseline_hash": "606f5750617b9c2069d91824cb5af5fc87fe2e305ecc5c180ed1248f25cc078b",
+  "scope": "actual_endpoint_ipv4_tcp",
+  "scope_checks": [
+    "tcp.admin1-api1-tcp-8080"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "tcp.admin1-api1-tcp-8080",
+      "destination": "tcp.admin1-api1-tcp-8080",
+      "port": 8080,
+      "verdict": "unexpected_unreachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

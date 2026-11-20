@@ -1,0 +1,50 @@
+{
+  "rule": "UPNP_THIRD_PARTY_MAPPING",
+  "repetition": 5,
+  "directory": "trials/UPNP_THIRD_PARTY_MAPPING/05",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 56494.236567095,
+      "activation_confirmed_monotonic": 56495.245934091,
+      "probe_started_monotonic": 56495.98780916,
+      "probe_completed_monotonic": 56496.646876222,
+      "alert_published_monotonic": 56496.656449444,
+      "lower_seconds": 1.410515353003575,
+      "upper_seconds": 2.419882349000545
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

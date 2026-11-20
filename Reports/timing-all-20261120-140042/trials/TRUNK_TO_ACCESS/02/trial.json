@@ -1,0 +1,50 @@
+{
+  "rule": "TRUNK_TO_ACCESS",
+  "repetition": 2,
+  "directory": "trials/TRUNK_TO_ACCESS/02",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_unreachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 55657.071945753,
+      "activation_confirmed_monotonic": 55657.085885554,
+      "probe_started_monotonic": 55657.124867618,
+      "probe_completed_monotonic": 55659.167437017,
+      "alert_published_monotonic": 55659.175942768,
+      "lower_seconds": 2.0900572140017175,
+      "upper_seconds": 2.1039970150013687
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

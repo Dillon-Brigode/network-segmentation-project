@@ -87,14 +87,18 @@ class BuildGuard:
 
 
 @contextmanager
-def graceful_signals():
+def graceful_signals(on_interrupt=None):
     """Convert terminal/termination signals into a single cleanup-unwinding interrupt."""
     watched = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
     original = {number: signal.getsignal(number) for number in watched}
     def interrupt(number, frame):
         for watched_signal in watched:
             signal.signal(watched_signal, signal.SIG_IGN)
-        raise KeyboardInterrupt(f"Received {signal.Signals(number).name}")
+        try:
+            if on_interrupt is not None:
+                on_interrupt()
+        finally:
+            raise KeyboardInterrupt(f"Received {signal.Signals(number).name}")
     try:
         for number in watched:
             signal.signal(number, interrupt)

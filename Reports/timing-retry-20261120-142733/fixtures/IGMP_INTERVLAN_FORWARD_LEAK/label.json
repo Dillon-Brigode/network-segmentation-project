@@ -1,0 +1,26 @@
+{
+  "mutation_id": "igmp-intervlan-forward-leak-c04151d87378",
+  "rule": "IGMP_INTERVLAN_FORWARD_LEAK",
+  "baseline_hash": "f323538d13bf6a64aef1b20039bc6f98bf7888ba5673cb77bb58d935c79477b0",
+  "scope": "fixed_protocol_checks_and_endpoint_tcp",
+  "scope_checks": [
+    "protocol.multicast-scope"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "protocol.multicast-scope",
+      "destination": "protocol.multicast-scope",
+      "port": 47001,
+      "verdict": "unexpected_reachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

@@ -7,10 +7,10 @@ from pathlib import Path
 import time
 import uuid
 
-from permutation_engine import ConfigBundle
+from permutation_engine import ConfigBundle, SemanticModel
 from .catalog import ADMIN_PORT, APP_PORT
 from .fixtures import write_json
-from .runtime import lab_session
+from .runtime import SetupError, lab_session
 from .scenarios import Scenario
 from .scanner.engine import run as scan
 from .scanner.fixture import fixture_plan
@@ -74,6 +74,14 @@ def bind_plan(frozen, runtime, spec, nonce):
 
 
 class CampaignScenario(Scenario):
+    def helper_gateway(self, role):
+        """Bind helpers to the installed bundle without changing desired intent."""
+        interface = self.roles[role]["router_interface"]
+        for ref in SemanticModel.build(self.bundle(self.stage)).router_vlans:
+            if ref.router_name == self.runtime.router and f"{ref.interface}.{ref.vlan}" == interface:
+                return str(IPv4Interface(ref.ip).ip)
+        raise SetupError(f"No installed router address for {role} on {interface}")
+
     def configure(self, stage):
         if self.recipe["family"] == "firewall":
             # This lab was built from the complete selected bundle, including

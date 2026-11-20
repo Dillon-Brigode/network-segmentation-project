@@ -1,0 +1,35 @@
+{
+  "name": "Timing TCP witnesses",
+  "nodes": [
+    {
+      "name": "tmclient",
+      "type": "host",
+      "ip": "198.51.100.2/24",
+      "default_route": "via 198.51.100.1"
+    },
+    {
+      "name": "tmserver",
+      "type": "host",
+      "ip": "198.51.100.130/24",
+      "default_route": "via 198.51.100.1",
+      "services": [
+        {
+          "protocol": "tcp",
+          "port": 47881
+        }
+      ]
+    },
+    {
+      "name": "tms1",
+      "type": "switch"
+    },
+    {
+      "name": "tms2",
+      "type": "switch"
+    },
+    {
+      "name": "tmr1",
+      "type": "router"
+    }
+  ]
+}

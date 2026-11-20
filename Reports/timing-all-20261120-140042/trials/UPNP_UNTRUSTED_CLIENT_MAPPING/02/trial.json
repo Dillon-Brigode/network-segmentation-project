@@ -1,0 +1,50 @@
+{
+  "rule": "UPNP_UNTRUSTED_CLIENT_MAPPING",
+  "repetition": 2,
+  "directory": "trials/UPNP_UNTRUSTED_CLIENT_MAPPING/02",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 56430.558263735,
+      "activation_confirmed_monotonic": 56431.567355567,
+      "probe_started_monotonic": 56432.308063375,
+      "probe_completed_monotonic": 56432.968448786,
+      "alert_published_monotonic": 56432.97707707,
+      "lower_seconds": 1.4097215029978543,
+      "upper_seconds": 2.41881333499623
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

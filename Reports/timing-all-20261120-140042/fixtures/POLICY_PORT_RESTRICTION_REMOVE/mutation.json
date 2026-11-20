@@ -1,0 +1,20 @@
+{
+  "id": "policy-port-restriction-remove-3e608f832cfb",
+  "rule": "POLICY_PORT_RESTRICTION_REMOVE",
+  "category": "firewall",
+  "description": "remove destination port restriction from policies[2]",
+  "baseline_hash": "111dffe697c507acf5d8aec261bcaa3e476efa62ee9d2030c020e39da5676703",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "remove",
+      "path": "/policies/2/port",
+      "expect": 47080
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "index": 2,
+    "field": "port"
+  }
+}

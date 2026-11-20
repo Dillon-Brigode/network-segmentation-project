@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-11-20T19:00:42.872550+00:00",
+  "programs": {
+    "avahi-daemon": "/usr/sbin/avahi-daemon",
+    "igmpproxy": "/usr/sbin/igmpproxy",
+    "ip": "/usr/sbin/ip",
+    "iptables": "/usr/sbin/iptables",
+    "iptables-legacy": "/usr/sbin/iptables-legacy",
+    "iptables-legacy-save": "/usr/sbin/iptables-legacy-save",
+    "iptables-save": "/usr/sbin/iptables-save",
+    "miniupnpd": "/usr/sbin/miniupnpd",
+    "mnexec": "/usr/bin/mnexec",
+    "mount": "/usr/bin/mount",
+    "ovs-appctl": "/usr/bin/ovs-appctl",
+    "ovs-vsctl": "/usr/bin/ovs-vsctl",
+    "unshare": "/usr/bin/unshare"
+  },
+  "ovs": {
+    "reachable": true,
+    "detail": "",
+    "bridges": []
+  },
+  "recipes": {
+    "MDNS_REFLECTOR_SCOPE_LEAK": {
+      "ready": true,
+      "reasons": [],
+      "feature_checks": "Daemon options, kernel multicast and OVS capabilities are checked during setup"
+    },
+    "MDNS_SERVICE_FILTER_LEAK": {
+      "ready": true,
+      "reasons": [],
+      "feature_checks": "Daemon options, kernel multicast and OVS capabilities are checked during setup"
+    },
+    "UPNP_UNTRUSTED_CLIENT_MAPPING": {
+      "ready": true,
+      "reasons": [],
+      "feature_checks": "Daemon options, kernel multicast and OVS capabilities are checked during setup"
+    },
+    "UPNP_THIRD_PARTY_MAPPING": {
+      "ready": true,
+      "reasons": [],
+      "feature_checks": "Daemon options, kernel multicast and OVS capabilities are checked during setup"
+    },
+    "IGMP_NONMEMBER_FLOOD": {
+      "ready": true,
+      "reasons": [],
+      "feature_checks": "Daemon options, kernel multicast and OVS capabilities are checked during setup"
+    },
+    "IGMP_INTERVLAN_FORWARD_LEAK": {
+      "ready": true,
+      "reasons": [],
+      "feature_checks": "Daemon options, kernel multicast and OVS capabilities are checked during setup"
+    },
+    "HAIRPIN_SOURCE_SCOPE_BYPASS": {
+      "ready": true,
+      "reasons": [],
+      "feature_checks": "Daemon options, kernel multicast and OVS capabilities are checked during setup"
+    },
+    "HAIRPIN_WRONG_BACKEND": {
+      "ready": true,
+      "reasons": [],
+      "feature_checks": "Daemon options, kernel multicast and OVS capabilities are checked during setup"
+    }
+  },
+  "ready": true,
+  "scanner": {
+    "namespace_program": "/usr/bin/nsenter",
+    "ready": true
+  }
+}

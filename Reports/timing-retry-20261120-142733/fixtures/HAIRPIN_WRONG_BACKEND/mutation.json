@@ -1,0 +1,22 @@
+{
+  "id": "hairpin-wrong-backend-b80037ae57da",
+  "rule": "HAIRPIN_WRONG_BACKEND",
+  "category": "nat",
+  "description": "retarget nat reflection tcp/48080 from nas1 to printer1",
+  "baseline_hash": "3e8318d59c697e782a61eee7197b2f2b3e1e3ded8b0749d84c141fb668706883",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/protocol_services/nat_reflection/0/backend",
+      "expect": "nas1",
+      "value": "printer1"
+    }
+  ],
+  "metadata": {
+    "index": 0,
+    "from_backend": "nas1",
+    "to_backend": "printer1",
+    "external_port": 48080
+  }
+}

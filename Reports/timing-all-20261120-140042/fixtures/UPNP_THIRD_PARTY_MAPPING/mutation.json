@@ -1,0 +1,19 @@
+{
+  "id": "upnp-third-party-mapping-1fbfc1ab729e",
+  "rule": "UPNP_THIRD_PARTY_MAPPING",
+  "category": "upnp",
+  "description": "disable upnp secure mode on router1 so clients can map other hosts",
+  "baseline_hash": "606f5750617b9c2069d91824cb5af5fc87fe2e305ecc5c180ed1248f25cc078b",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/protocol_services/upnp/secure_mode",
+      "expect": true,
+      "value": false
+    }
+  ],
+  "metadata": {
+    "router": "router1"
+  }
+}

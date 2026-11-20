@@ -1,0 +1,17 @@
+{
+  "id": "default-action-flip-c9ef2a3d21f4",
+  "rule": "DEFAULT_ACTION_FLIP",
+  "category": "firewall",
+  "description": "change inter-vlan default action from deny to allow",
+  "baseline_hash": "35a0a5058a9ab6de358adfef83a445f5d8d85ad0b9bc522e525fdbc354882455",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/inter_vlan_default_action",
+      "expect": "deny",
+      "value": "allow"
+    }
+  ],
+  "metadata": {}
+}

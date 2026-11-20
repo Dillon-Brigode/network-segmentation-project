@@ -1,0 +1,212 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "host.client1": {
+      "ip": "192.168.10.10",
+      "interface": "client1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "host.client2": {
+      "ip": "192.168.10.11",
+      "interface": "client2-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "host.client3": {
+      "ip": "192.168.10.12",
+      "interface": "client3-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "host.client4": {
+      "ip": "192.168.10.13",
+      "interface": "client4-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "host.client5": {
+      "ip": "192.168.10.14",
+      "interface": "client5-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "host.client6": {
+      "ip": "192.168.10.15",
+      "interface": "client6-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "host.web1": {
+      "ip": "192.168.20.10",
+      "interface": "web1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "host.api1": {
+      "ip": "192.168.20.11",
+      "interface": "api1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "host.files1": {
+      "ip": "192.168.20.12",
+      "interface": "files1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "host.echo1": {
+      "ip": "192.168.20.13",
+      "interface": "echo1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "host.admin1": {
+      "ip": "192.168.30.10",
+      "interface": "admin1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "host.monitor1": {
+      "ip": "192.168.30.11",
+      "interface": "monitor1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "host.sensor1": {
+      "ip": "192.168.40.10",
+      "interface": "sensor1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "host.camera1": {
+      "ip": "192.168.40.11",
+      "interface": "camera1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "host.iot1": {
+      "ip": "192.168.40.12",
+      "interface": "iot1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "fixture.client": {
+      "ip": "192.168.10.10",
+      "interface": "client1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "fixture.peer": {
+      "ip": "192.168.10.11",
+      "interface": "client2-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "fixture.nonmember": {
+      "ip": "192.168.10.12",
+      "interface": "client3-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "fixture.server": {
+      "ip": "192.168.20.11",
+      "interface": "api1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "fixture.alternate": {
+      "ip": "192.168.20.13",
+      "interface": "echo1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    },
+    "fixture.restricted": {
+      "ip": "192.168.40.11",
+      "interface": "camera1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 1
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "protocol.multicast-scope",
+      "kind": "multicast",
+      "sender": "fixture.server",
+      "member": "fixture.client",
+      "excluded": "fixture.restricted",
+      "nonmember": false,
+      "group": "239.252.3.1",
+      "port": 47001,
+      "expect": false,
+      "duration": 3,
+      "classes": [
+        "IGMP_INTERVLAN_FORWARD_LEAK"
+      ],
+      "controls": [],
+      "timeout": 2,
+      "warmup": 2,
+      "packets_per_second": 25
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "workers": 4,
+    "min_free_mib": 2048
+  },
+  "origin": {
+    "baseline_hash": "f323538d13bf6a64aef1b20039bc6f98bf7888ba5673cb77bb58d935c79477b0",
+    "role_hosts": {
+      "client": "client1",
+      "peer": "client2",
+      "nonmember": "client3",
+      "server": "api1",
+      "alternate": "echo1",
+      "restricted": "camera1"
+    },
+    "scope": "All declared non-fixture TCP services from actual endpoints, plus explicit protocol checks"
+  }
+}

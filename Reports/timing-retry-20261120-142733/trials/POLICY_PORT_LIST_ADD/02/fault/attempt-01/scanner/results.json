@@ -1,0 +1,367 @@
+{
+  "schema": "netfish.scanner-results/v3",
+  "scanner_version": "3.0.0",
+  "implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30",
+  "intent_hash": "160da2167b495a97fbd3b6f6d9b15808e7f223ffa6e5580ffe1ed925739fbac6",
+  "started_at": "2026-11-20T19:29:01.113377+00:00",
+  "updated_at": "2026-11-20T19:29:01.200627+00:00",
+  "status": "completed",
+  "counts": {
+    "pass": 1,
+    "violation": 1
+  },
+  "planned_checks": 2,
+  "completed_checks": 2,
+  "observations": [
+    {
+      "id": "tcp.health-nas1-tcp-8000",
+      "kind": "tcp",
+      "classes": [],
+      "expected": true,
+      "started_at": "2026-11-20T19:29:01.113700+00:00",
+      "started_monotonic": 57288.241890818,
+      "status": "pass",
+      "reason": "Observation agrees with declared intent within the observation window",
+      "completed_at": "2026-11-20T19:29:01.152178+00:00",
+      "completed_monotonic": 57288.280373195,
+      "evidence_file": "checks/tcp.health-nas1-tcp-8000.json",
+      "cleanup_pending": false
+    },
+    {
+      "id": "tcp.guest1-nas1-tcp-8000",
+      "kind": "tcp",
+      "classes": [
+        "ACCESS_VLAN_REASSIGN",
+        "TRUNK_VLAN_REMOVE",
+        "TRUNK_VLAN_ADD",
+        "TRUNK_VLAN_REPLACE",
+        "TRUNK_TO_ACCESS",
+        "HOST_GATEWAY_WRONG",
+        "HOST_PREFIX_CHANGE",
+        "ROUTER_GATEWAY_CHANGE",
+        "ROUTER_PREFIX_CHANGE",
+        "POLICY_ACTION_FLIP",
+        "DEFAULT_ACTION_FLIP",
+        "POLICY_DELETE",
+        "POLICY_DIRECTION_REVERSE",
+        "POLICY_HOST_ENDPOINT_REPLACE",
+        "POLICY_VLAN_ENDPOINT_REPLACE",
+        "POLICY_PROTOCOL_SWAP",
+        "POLICY_PORT_REPLACE",
+        "POLICY_PORT_RESTRICTION_REMOVE",
+        "POLICY_PORT_LIST_REMOVE",
+        "POLICY_PORT_LIST_ADD",
+        "POLICY_ORDER_SWAP",
+        "FIREWALL_DISABLE"
+      ],
+      "expected": false,
+      "started_at": "2026-11-20T19:29:01.152514+00:00",
+      "started_monotonic": 57288.280705071,
+      "status": "violation",
+      "reason": "Restricted service is reachable",
+      "completed_at": "2026-11-20T19:29:01.193543+00:00",
+      "completed_monotonic": 57288.321736272,
+      "evidence_file": "checks/tcp.guest1-nas1-tcp-8000.json",
+      "cleanup_pending": false
+    }
+  ],
+  "class_coverage": {
+    "ACCESS_VLAN_REASSIGN": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "TRUNK_VLAN_REMOVE": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "TRUNK_VLAN_ADD": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "TRUNK_VLAN_REPLACE": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "TRUNK_TO_ACCESS": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "HOST_GATEWAY_WRONG": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "HOST_PREFIX_CHANGE": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "ROUTER_GATEWAY_CHANGE": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "ROUTER_PREFIX_CHANGE": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "POLICY_ACTION_FLIP": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "DEFAULT_ACTION_FLIP": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "POLICY_DELETE": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "POLICY_DIRECTION_REVERSE": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "POLICY_HOST_ENDPOINT_REPLACE": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "POLICY_VLAN_ENDPOINT_REPLACE": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "POLICY_PROTOCOL_SWAP": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "POLICY_PORT_REPLACE": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "POLICY_PORT_RESTRICTION_REMOVE": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "POLICY_PORT_LIST_REMOVE": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "POLICY_PORT_LIST_ADD": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "POLICY_ORDER_SWAP": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "FIREWALL_DISABLE": {
+      "configured_checks": [
+        "tcp.guest1-nas1-tcp-8000"
+      ],
+      "completed_checks": 1,
+      "counts": {
+        "violation": 1
+      },
+      "status": "observed"
+    },
+    "MDNS_REFLECTOR_SCOPE_LEAK": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "MDNS_SERVICE_FILTER_LEAK": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "UPNP_UNTRUSTED_CLIENT_MAPPING": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "UPNP_THIRD_PARTY_MAPPING": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "IGMP_NONMEMBER_FLOOD": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "IGMP_INTERVLAN_FORWARD_LEAK": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "HAIRPIN_SOURCE_SCOPE_BYPASS": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    },
+    "HAIRPIN_WRONG_BACKEND": {
+      "configured_checks": [],
+      "completed_checks": 0,
+      "counts": {},
+      "status": "not_configured"
+    }
+  },
+  "resources": {
+    "active_probes": 0,
+    "peak_active_probes": 1,
+    "started_probes": 2,
+    "completed_probes": 2,
+    "cancelled_probes": 0,
+    "outcomes": {
+      "connected": 2
+    },
+    "resource_errors": 0,
+    "max_concurrent_probes": 8,
+    "max_new_connections_per_second": 25
+  },
+  "endpoint_helpers": {
+    "host.nas1": {
+      "ready": true,
+      "version": "3.0.0",
+      "python": "3.10.12",
+      "implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30"
+    },
+    "host.guest1": {
+      "ready": true,
+      "version": "3.0.0",
+      "python": "3.10.12",
+      "implementation_hash": "6a05f3d2b017d96a48a782549c7e8062ed968a5ff4cd0050935c0a0e648d8f30"
+    }
+  },
+  "cleanup_errors": [],
+  "interpretation": "Class tags describe configured behavioral coverage, not diagnosed causes or measured detection rates."
+}

@@ -1,0 +1,419 @@
+{
+  "source_campaign": "Reports/v3-campaign-2500-20261109",
+  "audit_date": "2026-11-11",
+  "manifest_hash": "c1728774539fa187de2537638406f572c9d6826c1aec331c1439fd8eac16afb4",
+  "source_implementation_hash": "1bdf9972107ca5a8929c05971b4f471c6acbe9c34d7acdf6924be428cccdd663",
+  "status": "completed",
+  "selected_cases": 2500,
+  "frozen_contexts_checked": 30,
+  "selected_mutants_and_labels_checked": 2500,
+  "completed_saved_scans_checked": 2488,
+  "current_baselines": 30,
+  "baseline_attempts_checked": 32,
+  "unclean_historical_baseline_attempts": [],
+  "outcomes": {
+    "detected": 1375,
+    "no_effect_confirmed": 1106,
+    "inconclusive": 6,
+    "unexpected_findings": 1
+  },
+  "execution_errors": [
+    {
+      "case_id": "0263de1001553d8d71f13842c47aee8a664dd891dd96983e1870d8a05ce45077",
+      "config": "large",
+      "context": "large-igmp_nonmember_flood",
+      "mutation": {
+        "router": "router1",
+        "vlan": 10,
+        "from_address": "192.168.10.1",
+        "to_address": "192.168.10.2"
+      },
+      "error": "SetupError: router1: OSError: [Errno 99] Cannot assign requested address",
+      "attempt": "runs/0263de1001553d8d71f13842c47aee8a664dd891dd96983e1870d8a05ce45077/1794275860220178172",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/info-sec-netfish/v3/campaign.py\", line 294, in run\n    result = executor(context, mutant, output / relative, manifest[\"settings\"], fault=True)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 114, in execute\n    scenario.prepare()\n  File \"/home/dev/info-sec-netfish/v3/scenarios.py\", line 83, in prepare\n    self.runtime.agent(self.runtime.router).call({\"op\": \"multicast_start\", \"key\": \"querier\", \"kind\": \"querier\",\n  File \"/home/dev/info-sec-netfish/v3/runtime.py\", line 76, in call\n    raise SetupError(f\"{self.name}: {event['error']}\")\nv3.runtime.SetupError: router1: OSError: [Errno 99] Cannot assign requested address\n",
+      "cleanup_confirmed": true
+    },
+    {
+      "case_id": "850d76846036b0f347ab423d39bb572cc17b16eca479bf995863508a9fd7fe77",
+      "config": "large",
+      "context": "large-upnp_untrusted_client_mapping",
+      "mutation": {
+        "router": "router1",
+        "vlan": 20,
+        "from_address": "192.168.20.1",
+        "to_address": "192.168.20.2"
+      },
+      "error": "SetupError: upnp daemon exited; inspect fault daemon logs/configuration",
+      "attempt": "runs/850d76846036b0f347ab423d39bb572cc17b16eca479bf995863508a9fd7fe77/1794323792853928774",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/info-sec-netfish/v3/campaign.py\", line 294, in run\n    result = executor(context, mutant, output / relative, manifest[\"settings\"], fault=True)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 116, in execute\n    scenario.configure(phase)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 84, in configure\n    super().configure(stage)\n  File \"/home/dev/info-sec-netfish/v3/scenarios.py\", line 186, in configure\n    raise SetupError(f\"{family} daemon exited; inspect {stage} daemon logs/configuration\")\nv3.runtime.SetupError: upnp daemon exited; inspect fault daemon logs/configuration\n",
+      "cleanup_confirmed": true,
+      "daemon_errors": [
+        "miniupnpd[984157]: setsockopt(udp, IP_ADD_MEMBERSHIP): No such device",
+        "miniupnpd[984157]: Failed to add multicast membership for interface 192.168.20.1",
+        "miniupnpd[984157]: setsockopt(udp_notify, IP_MULTICAST_IF): Cannot assign requested address",
+        "miniupnpd[984157]: Failed to open sockets for sending SSDP notify messages. EXITING"
+      ]
+    },
+    {
+      "case_id": "a1e463e6c3a688ed1800252daaafa87248cc4062e40f0768686b8891f5fbad55",
+      "config": "large",
+      "context": "large-upnp_untrusted_client_mapping",
+      "mutation": {
+        "router": "router1",
+        "vlan": 40,
+        "from_address": "192.168.40.1",
+        "to_address": "192.168.40.2"
+      },
+      "error": "SetupError: upnp daemon exited; inspect fault daemon logs/configuration",
+      "attempt": "runs/a1e463e6c3a688ed1800252daaafa87248cc4062e40f0768686b8891f5fbad55/1794323795414200861",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/info-sec-netfish/v3/campaign.py\", line 294, in run\n    result = executor(context, mutant, output / relative, manifest[\"settings\"], fault=True)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 116, in execute\n    scenario.configure(phase)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 84, in configure\n    super().configure(stage)\n  File \"/home/dev/info-sec-netfish/v3/scenarios.py\", line 186, in configure\n    raise SetupError(f\"{family} daemon exited; inspect {stage} daemon logs/configuration\")\nv3.runtime.SetupError: upnp daemon exited; inspect fault daemon logs/configuration\n",
+      "cleanup_confirmed": true,
+      "daemon_errors": [
+        "miniupnpd[985144]: setsockopt(udp, IP_ADD_MEMBERSHIP): No such device",
+        "miniupnpd[985144]: Failed to add multicast membership for interface 192.168.40.1",
+        "miniupnpd[985144]: setsockopt(udp_notify, IP_MULTICAST_IF): Cannot assign requested address",
+        "miniupnpd[985144]: Failed to open sockets for sending SSDP notify messages. EXITING"
+      ]
+    },
+    {
+      "case_id": "b9f57427bd39ed4e5e8146d530cb64bb3871d1cd10af9f3aa7a71f964319b021",
+      "config": "large",
+      "context": "large-upnp_untrusted_client_mapping",
+      "mutation": {
+        "router": "router1",
+        "vlan": 10,
+        "from_address": "192.168.10.1",
+        "to_address": "192.168.10.2"
+      },
+      "error": "SetupError: upnp daemon exited; inspect fault daemon logs/configuration",
+      "attempt": "runs/b9f57427bd39ed4e5e8146d530cb64bb3871d1cd10af9f3aa7a71f964319b021/1794323797991347711",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/info-sec-netfish/v3/campaign.py\", line 294, in run\n    result = executor(context, mutant, output / relative, manifest[\"settings\"], fault=True)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 116, in execute\n    scenario.configure(phase)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 84, in configure\n    super().configure(stage)\n  File \"/home/dev/info-sec-netfish/v3/scenarios.py\", line 186, in configure\n    raise SetupError(f\"{family} daemon exited; inspect {stage} daemon logs/configuration\")\nv3.runtime.SetupError: upnp daemon exited; inspect fault daemon logs/configuration\n",
+      "cleanup_confirmed": true,
+      "daemon_errors": [
+        "miniupnpd[986202]: setsockopt(udp, IP_ADD_MEMBERSHIP): No such device",
+        "miniupnpd[986202]: Failed to add multicast membership for interface 192.168.10.1",
+        "miniupnpd[986202]: setsockopt(udp_notify, IP_MULTICAST_IF): Cannot assign requested address",
+        "miniupnpd[986202]: Failed to open sockets for sending SSDP notify messages. EXITING"
+      ]
+    },
+    {
+      "case_id": "86fde6b69497964dc25965d99c175a076642b74f9535072847a8e761e81641f9",
+      "config": "medium",
+      "context": "medium-igmp_nonmember_flood",
+      "mutation": {
+        "router": "router1",
+        "vlan": 10,
+        "from_address": "192.168.1.1",
+        "to_address": "192.168.1.2"
+      },
+      "error": "SetupError: router1: OSError: [Errno 99] Cannot assign requested address",
+      "attempt": "runs/86fde6b69497964dc25965d99c175a076642b74f9535072847a8e761e81641f9/1794328566209208757",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/info-sec-netfish/v3/campaign.py\", line 294, in run\n    result = executor(context, mutant, output / relative, manifest[\"settings\"], fault=True)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 114, in execute\n    scenario.prepare()\n  File \"/home/dev/info-sec-netfish/v3/scenarios.py\", line 83, in prepare\n    self.runtime.agent(self.runtime.router).call({\"op\": \"multicast_start\", \"key\": \"querier\", \"kind\": \"querier\",\n  File \"/home/dev/info-sec-netfish/v3/runtime.py\", line 76, in call\n    raise SetupError(f\"{self.name}: {event['error']}\")\nv3.runtime.SetupError: router1: OSError: [Errno 99] Cannot assign requested address\n",
+      "cleanup_confirmed": true
+    },
+    {
+      "case_id": "6305256d7d15e7a7827da89e1d19f6e84a577d53c830c47b45027da37c3fc0de",
+      "config": "medium",
+      "context": "medium-upnp_untrusted_client_mapping",
+      "mutation": {
+        "router": "router1",
+        "vlan": 40,
+        "from_address": "192.168.4.1",
+        "to_address": "192.168.4.2"
+      },
+      "error": "SetupError: upnp daemon exited; inspect fault daemon logs/configuration",
+      "attempt": "runs/6305256d7d15e7a7827da89e1d19f6e84a577d53c830c47b45027da37c3fc0de/1794338116208139193",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/info-sec-netfish/v3/campaign.py\", line 294, in run\n    result = executor(context, mutant, output / relative, manifest[\"settings\"], fault=True)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 116, in execute\n    scenario.configure(phase)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 84, in configure\n    super().configure(stage)\n  File \"/home/dev/info-sec-netfish/v3/scenarios.py\", line 186, in configure\n    raise SetupError(f\"{family} daemon exited; inspect {stage} daemon logs/configuration\")\nv3.runtime.SetupError: upnp daemon exited; inspect fault daemon logs/configuration\n",
+      "cleanup_confirmed": true,
+      "daemon_errors": [
+        "miniupnpd[1533923]: setsockopt(udp, IP_ADD_MEMBERSHIP): No such device",
+        "miniupnpd[1533923]: Failed to add multicast membership for interface 192.168.4.1",
+        "miniupnpd[1533923]: setsockopt(udp_notify, IP_MULTICAST_IF): Cannot assign requested address",
+        "miniupnpd[1533923]: Failed to open sockets for sending SSDP notify messages. EXITING"
+      ]
+    },
+    {
+      "case_id": "bbe451eede988d7bb697a566a27e5d3f9545fab20bab39e437df9b70f4f0f1a4",
+      "config": "medium",
+      "context": "medium-upnp_untrusted_client_mapping",
+      "mutation": {
+        "router": "router1",
+        "vlan": 10,
+        "from_address": "192.168.1.1",
+        "to_address": "192.168.1.2"
+      },
+      "error": "SetupError: upnp daemon exited; inspect fault daemon logs/configuration",
+      "attempt": "runs/bbe451eede988d7bb697a566a27e5d3f9545fab20bab39e437df9b70f4f0f1a4/1794338131127916341",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/info-sec-netfish/v3/campaign.py\", line 294, in run\n    result = executor(context, mutant, output / relative, manifest[\"settings\"], fault=True)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 116, in execute\n    scenario.configure(phase)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 84, in configure\n    super().configure(stage)\n  File \"/home/dev/info-sec-netfish/v3/scenarios.py\", line 186, in configure\n    raise SetupError(f\"{family} daemon exited; inspect {stage} daemon logs/configuration\")\nv3.runtime.SetupError: upnp daemon exited; inspect fault daemon logs/configuration\n",
+      "cleanup_confirmed": true,
+      "daemon_errors": [
+        "miniupnpd[1535093]: setsockopt(udp, IP_ADD_MEMBERSHIP): No such device",
+        "miniupnpd[1535093]: Failed to add multicast membership for interface 192.168.1.1",
+        "miniupnpd[1535093]: setsockopt(udp_notify, IP_MULTICAST_IF): Cannot assign requested address",
+        "miniupnpd[1535093]: Failed to open sockets for sending SSDP notify messages. EXITING"
+      ]
+    },
+    {
+      "case_id": "e2dbf60e321c94c4020bb0f6e72c1864d6218b7307ed2e64cc7a91329abaae02",
+      "config": "medium",
+      "context": "medium-upnp_untrusted_client_mapping",
+      "mutation": {
+        "router": "router1",
+        "vlan": 20,
+        "from_address": "192.168.2.1",
+        "to_address": "192.168.2.2"
+      },
+      "error": "SetupError: upnp daemon exited; inspect fault daemon logs/configuration",
+      "attempt": "runs/e2dbf60e321c94c4020bb0f6e72c1864d6218b7307ed2e64cc7a91329abaae02/1794338133255195455",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/info-sec-netfish/v3/campaign.py\", line 294, in run\n    result = executor(context, mutant, output / relative, manifest[\"settings\"], fault=True)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 116, in execute\n    scenario.configure(phase)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 84, in configure\n    super().configure(stage)\n  File \"/home/dev/info-sec-netfish/v3/scenarios.py\", line 186, in configure\n    raise SetupError(f\"{family} daemon exited; inspect {stage} daemon logs/configuration\")\nv3.runtime.SetupError: upnp daemon exited; inspect fault daemon logs/configuration\n",
+      "cleanup_confirmed": true,
+      "daemon_errors": [
+        "miniupnpd[1535676]: setsockopt(udp, IP_ADD_MEMBERSHIP): No such device",
+        "miniupnpd[1535676]: Failed to add multicast membership for interface 192.168.2.1",
+        "miniupnpd[1535676]: setsockopt(udp_notify, IP_MULTICAST_IF): Cannot assign requested address",
+        "miniupnpd[1535676]: Failed to open sockets for sending SSDP notify messages. EXITING"
+      ]
+    },
+    {
+      "case_id": "e9706e1c307ffba8008dd034b727deceac447cd1b5f888d4622c69e223d37cd8",
+      "config": "small",
+      "context": "small-igmp_nonmember_flood",
+      "mutation": {
+        "router": "router1",
+        "vlan": 10,
+        "from_address": "192.168.1.1",
+        "to_address": "192.168.1.2"
+      },
+      "error": "SetupError: router1: OSError: [Errno 99] Cannot assign requested address",
+      "attempt": "runs/e9706e1c307ffba8008dd034b727deceac447cd1b5f888d4622c69e223d37cd8/1794341270417233331",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/info-sec-netfish/v3/campaign.py\", line 294, in run\n    result = executor(context, mutant, output / relative, manifest[\"settings\"], fault=True)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 114, in execute\n    scenario.prepare()\n  File \"/home/dev/info-sec-netfish/v3/scenarios.py\", line 83, in prepare\n    self.runtime.agent(self.runtime.router).call({\"op\": \"multicast_start\", \"key\": \"querier\", \"kind\": \"querier\",\n  File \"/home/dev/info-sec-netfish/v3/runtime.py\", line 76, in call\n    raise SetupError(f\"{self.name}: {event['error']}\")\nv3.runtime.SetupError: router1: OSError: [Errno 99] Cannot assign requested address\n",
+      "cleanup_confirmed": true
+    },
+    {
+      "case_id": "2a92e349dba0d5e4b30a5369c91e8e56e0e89969798e2d55cb0b513ac959655c",
+      "config": "small",
+      "context": "small-upnp_untrusted_client_mapping",
+      "mutation": {
+        "router": "router1",
+        "vlan": 10,
+        "from_address": "192.168.1.1",
+        "to_address": "192.168.1.2"
+      },
+      "error": "SetupError: upnp daemon exited; inspect fault daemon logs/configuration",
+      "attempt": "runs/2a92e349dba0d5e4b30a5369c91e8e56e0e89969798e2d55cb0b513ac959655c/1794347270917228101",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/info-sec-netfish/v3/campaign.py\", line 294, in run\n    result = executor(context, mutant, output / relative, manifest[\"settings\"], fault=True)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 116, in execute\n    scenario.configure(phase)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 84, in configure\n    super().configure(stage)\n  File \"/home/dev/info-sec-netfish/v3/scenarios.py\", line 186, in configure\n    raise SetupError(f\"{family} daemon exited; inspect {stage} daemon logs/configuration\")\nv3.runtime.SetupError: upnp daemon exited; inspect fault daemon logs/configuration\n",
+      "cleanup_confirmed": true,
+      "daemon_errors": [
+        "miniupnpd[1919498]: setsockopt(udp, IP_ADD_MEMBERSHIP): No such device",
+        "miniupnpd[1919498]: Failed to add multicast membership for interface 192.168.1.1",
+        "miniupnpd[1919498]: setsockopt(udp_notify, IP_MULTICAST_IF): Cannot assign requested address",
+        "miniupnpd[1919498]: Failed to open sockets for sending SSDP notify messages. EXITING"
+      ]
+    },
+    {
+      "case_id": "6481aa3b2575c848a6b636f481ddc4aa2f41515cfa0cbb389ad766abe3b30fbe",
+      "config": "small",
+      "context": "small-upnp_untrusted_client_mapping",
+      "mutation": {
+        "router": "router1",
+        "vlan": 30,
+        "from_address": "192.168.3.1",
+        "to_address": "192.168.3.2"
+      },
+      "error": "SetupError: upnp daemon exited; inspect fault daemon logs/configuration",
+      "attempt": "runs/6481aa3b2575c848a6b636f481ddc4aa2f41515cfa0cbb389ad766abe3b30fbe/1794347272867720342",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/info-sec-netfish/v3/campaign.py\", line 294, in run\n    result = executor(context, mutant, output / relative, manifest[\"settings\"], fault=True)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 116, in execute\n    scenario.configure(phase)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 84, in configure\n    super().configure(stage)\n  File \"/home/dev/info-sec-netfish/v3/scenarios.py\", line 186, in configure\n    raise SetupError(f\"{family} daemon exited; inspect {stage} daemon logs/configuration\")\nv3.runtime.SetupError: upnp daemon exited; inspect fault daemon logs/configuration\n",
+      "cleanup_confirmed": true,
+      "daemon_errors": [
+        "miniupnpd[1919922]: setsockopt(udp, IP_ADD_MEMBERSHIP): No such device",
+        "miniupnpd[1919922]: Failed to add multicast membership for interface 192.168.3.1",
+        "miniupnpd[1919922]: setsockopt(udp_notify, IP_MULTICAST_IF): Cannot assign requested address",
+        "miniupnpd[1919922]: Failed to open sockets for sending SSDP notify messages. EXITING"
+      ]
+    },
+    {
+      "case_id": "75f98000f1b5c71396f293d5a6e4ab8bf309ad4ea9d4dac035a0c049e2994ab0",
+      "config": "small",
+      "context": "small-upnp_untrusted_client_mapping",
+      "mutation": {
+        "router": "router1",
+        "vlan": 20,
+        "from_address": "192.168.2.1",
+        "to_address": "192.168.2.2"
+      },
+      "error": "SetupError: upnp daemon exited; inspect fault daemon logs/configuration",
+      "attempt": "runs/75f98000f1b5c71396f293d5a6e4ab8bf309ad4ea9d4dac035a0c049e2994ab0/1794347274775188643",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/dev/info-sec-netfish/v3/campaign.py\", line 294, in run\n    result = executor(context, mutant, output / relative, manifest[\"settings\"], fault=True)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 116, in execute\n    scenario.configure(phase)\n  File \"/home/dev/info-sec-netfish/v3/campaign_runtime.py\", line 84, in configure\n    super().configure(stage)\n  File \"/home/dev/info-sec-netfish/v3/scenarios.py\", line 186, in configure\n    raise SetupError(f\"{family} daemon exited; inspect {stage} daemon logs/configuration\")\nv3.runtime.SetupError: upnp daemon exited; inspect fault daemon logs/configuration\n",
+      "cleanup_confirmed": true,
+      "daemon_errors": [
+        "miniupnpd[1920325]: setsockopt(udp, IP_ADD_MEMBERSHIP): No such device",
+        "miniupnpd[1920325]: Failed to add multicast membership for interface 192.168.2.1",
+        "miniupnpd[1920325]: setsockopt(udp_notify, IP_MULTICAST_IF): Cannot assign requested address",
+        "miniupnpd[1920325]: Failed to open sockets for sending SSDP notify messages. EXITING"
+      ]
+    }
+  ],
+  "incomplete_completed_outcomes": {
+    "detected": 207,
+    "inconclusive": 6
+  },
+  "other_flagged_outcomes": [
+    {
+      "case_id": "029ec7a2169a2987f982a2e2b38149e76e2114340992b6000dc1be38563819a1",
+      "context": "large-hairpin_source_scope_bypass",
+      "rule": "HOST_GATEWAY_WRONG",
+      "outcome": "inconclusive",
+      "verification": "runs/029ec7a2169a2987f982a2e2b38149e76e2114340992b6000dc1be38563819a1/1794265470770463747/verification.json",
+      "observations": [
+        {
+          "check_id": "tcp.sensor1-api1-tcp-8080",
+          "status": "inconclusive",
+          "reason": "Source has no usable route to the destination"
+        }
+      ]
+    },
+    {
+      "case_id": "e95730eaf4921df39fd4291dada4b07618e158d26107dd951051a250772fe1a3",
+      "context": "large-hairpin_source_scope_bypass",
+      "rule": "POLICY_PORT_REPLACE",
+      "outcome": "unexpected_findings",
+      "verification": "runs/e95730eaf4921df39fd4291dada4b07618e158d26107dd951051a250772fe1a3/1794266919566514019/verification.json",
+      "observations": [
+        {
+          "check_id": "tcp.client6-api1-tcp-8080",
+          "status": "violation",
+          "reason": "Expected service is unreachable while health controls pass"
+        }
+      ]
+    },
+    {
+      "case_id": "02516f0560ff0b1640aca2a680f3c6535becba95480053b2d36b87c42fa7ff28",
+      "context": "large-policy_port_replace",
+      "rule": "HOST_GATEWAY_WRONG",
+      "outcome": "inconclusive",
+      "verification": "runs/02516f0560ff0b1640aca2a680f3c6535becba95480053b2d36b87c42fa7ff28/1794318666804911052/verification.json",
+      "observations": [
+        {
+          "check_id": "tcp.sensor1-api1-tcp-8080",
+          "status": "inconclusive",
+          "reason": "Source has no usable route to the destination"
+        }
+      ]
+    },
+    {
+      "case_id": "08dddf6888adb81d6c6a5fc1c7a35e29c45e36b282d0913e610444d3ffb8a1c2",
+      "context": "large-policy_port_replace",
+      "rule": "HOST_GATEWAY_WRONG",
+      "outcome": "inconclusive",
+      "verification": "runs/08dddf6888adb81d6c6a5fc1c7a35e29c45e36b282d0913e610444d3ffb8a1c2/1794318721012747880/verification.json",
+      "observations": [
+        {
+          "check_id": "tcp.iot1-api1-tcp-8080",
+          "status": "inconclusive",
+          "reason": "Source has no usable route to the destination"
+        }
+      ]
+    },
+    {
+      "case_id": "0905444e0c54b663f8ff10461d19402467b9bf11ff480cbe56f844e500000546",
+      "context": "large-upnp_untrusted_client_mapping",
+      "rule": "HOST_GATEWAY_WRONG",
+      "outcome": "inconclusive",
+      "verification": "runs/0905444e0c54b663f8ff10461d19402467b9bf11ff480cbe56f844e500000546/1794322080699004340/verification.json",
+      "observations": [
+        {
+          "check_id": "tcp.sensor1-api1-tcp-8080",
+          "status": "inconclusive",
+          "reason": "Source has no usable route to the destination"
+        }
+      ]
+    },
+    {
+      "case_id": "0a79a2a2db5b50d820ae993c483a8d0850abe102af5a5353dcae24d78c33b86b",
+      "context": "small-igmp_nonmember_flood",
+      "rule": "HOST_GATEWAY_WRONG",
+      "outcome": "inconclusive",
+      "verification": "runs/0a79a2a2db5b50d820ae993c483a8d0850abe102af5a5353dcae24d78c33b86b/1794340405308895464/verification.json",
+      "observations": [
+        {
+          "check_id": "tcp.guest1-printer1-tcp-9100",
+          "status": "inconclusive",
+          "reason": "Source has no usable route to the destination"
+        }
+      ]
+    },
+    {
+      "case_id": "34d10c26c535d11208034c76290b5df5e3fb92fa47528b2e581dc77d936c4104",
+      "context": "small-mdns_service_filter_leak",
+      "rule": "HOST_GATEWAY_WRONG",
+      "outcome": "inconclusive",
+      "verification": "runs/34d10c26c535d11208034c76290b5df5e3fb92fa47528b2e581dc77d936c4104/1794343439117373511/verification.json",
+      "observations": [
+        {
+          "check_id": "tcp.guest1-printer1-tcp-9100",
+          "status": "inconclusive",
+          "reason": "Source has no usable route to the destination"
+        }
+      ]
+    }
+  ],
+  "source_evidence_sha256": {
+    "manifest.json": "66ecf59f38425d51a12885de4b755bcfc88e3f5e29f96f9229fb7a7a875f6aaf",
+    "summary.json": "577b2cb9903f54d5df2d103d07a628a25e2500ba80ff7d8ae2e8c12b1d428684",
+    "runs/0263de1001553d8d71f13842c47aee8a664dd891dd96983e1870d8a05ce45077/1794275860220178172/error.json": "aa429eb31dd8a16857080aa008cd3047dd3a9ede8ee02d4e9bc9df3c8b7ffe84",
+    "runs/0263de1001553d8d71f13842c47aee8a664dd891dd96983e1870d8a05ce45077/1794275860220178172/runtime/lifecycle.json": "2ed1507413461b1b7891ac86423b074941e434e07293e0daddadbbf0d4cf64f5",
+    "runs/850d76846036b0f347ab423d39bb572cc17b16eca479bf995863508a9fd7fe77/1794323792853928774/error.json": "4e4d49823d0f81516e0d939205a51cdc40b0304a2e59ea7c0d86cdb5548507fb",
+    "runs/850d76846036b0f347ab423d39bb572cc17b16eca479bf995863508a9fd7fe77/1794323792853928774/runtime/lifecycle.json": "684ddfcec9b738b6fdd47bfe3c86c749e14c79509c94b175f4ede8e7d6597a36",
+    "runs/850d76846036b0f347ab423d39bb572cc17b16eca479bf995863508a9fd7fe77/1794323792853928774/runtime/fault-miniupnpd.log": "bce6ac84e2c24bdc6bc5733509e136e1279d6fc9bd810cd00829281c97aa1677",
+    "runs/a1e463e6c3a688ed1800252daaafa87248cc4062e40f0768686b8891f5fbad55/1794323795414200861/error.json": "4e4d49823d0f81516e0d939205a51cdc40b0304a2e59ea7c0d86cdb5548507fb",
+    "runs/a1e463e6c3a688ed1800252daaafa87248cc4062e40f0768686b8891f5fbad55/1794323795414200861/runtime/lifecycle.json": "705d0844c4903786b4a8c25a1d1a6b446f690dee57cc172bbc5a98bf2d5550de",
+    "runs/a1e463e6c3a688ed1800252daaafa87248cc4062e40f0768686b8891f5fbad55/1794323795414200861/runtime/fault-miniupnpd.log": "0d506e422d19a0191b25f6c0f44b0bbb4881dc7920c57dbf13ae603d96db48a1",
+    "runs/b9f57427bd39ed4e5e8146d530cb64bb3871d1cd10af9f3aa7a71f964319b021/1794323797991347711/error.json": "4e4d49823d0f81516e0d939205a51cdc40b0304a2e59ea7c0d86cdb5548507fb",
+    "runs/b9f57427bd39ed4e5e8146d530cb64bb3871d1cd10af9f3aa7a71f964319b021/1794323797991347711/runtime/lifecycle.json": "e4e7740a86b8721306d653349599732f1ef6de7c5b89534f43e0d2ec4a2906d0",
+    "runs/b9f57427bd39ed4e5e8146d530cb64bb3871d1cd10af9f3aa7a71f964319b021/1794323797991347711/runtime/fault-miniupnpd.log": "06527019fdd577cad9782a0035d8f0e6eb05583592d90de9772bb16a71270842",
+    "runs/86fde6b69497964dc25965d99c175a076642b74f9535072847a8e761e81641f9/1794328566209208757/error.json": "aa429eb31dd8a16857080aa008cd3047dd3a9ede8ee02d4e9bc9df3c8b7ffe84",
+    "runs/86fde6b69497964dc25965d99c175a076642b74f9535072847a8e761e81641f9/1794328566209208757/runtime/lifecycle.json": "111e4a96be910927b5b8d03364a2b40105a753b9bb64f18cdbda38dbeff195bf",
+    "runs/6305256d7d15e7a7827da89e1d19f6e84a577d53c830c47b45027da37c3fc0de/1794338116208139193/error.json": "4e4d49823d0f81516e0d939205a51cdc40b0304a2e59ea7c0d86cdb5548507fb",
+    "runs/6305256d7d15e7a7827da89e1d19f6e84a577d53c830c47b45027da37c3fc0de/1794338116208139193/runtime/lifecycle.json": "71dba76cdfa15d4a3a2d6242be5d9479e8e326cb7e6615d443459e26e2fedb25",
+    "runs/6305256d7d15e7a7827da89e1d19f6e84a577d53c830c47b45027da37c3fc0de/1794338116208139193/runtime/fault-miniupnpd.log": "de05c3baebe9159756d052838d5f3671199c800493776ab0da8de3c91c4a848c",
+    "runs/bbe451eede988d7bb697a566a27e5d3f9545fab20bab39e437df9b70f4f0f1a4/1794338131127916341/error.json": "4e4d49823d0f81516e0d939205a51cdc40b0304a2e59ea7c0d86cdb5548507fb",
+    "runs/bbe451eede988d7bb697a566a27e5d3f9545fab20bab39e437df9b70f4f0f1a4/1794338131127916341/runtime/lifecycle.json": "d2e8e255d0e9c0d39683eaff80c090348b3d4712be9424310affb0d1f49b37d1",
+    "runs/bbe451eede988d7bb697a566a27e5d3f9545fab20bab39e437df9b70f4f0f1a4/1794338131127916341/runtime/fault-miniupnpd.log": "c4bd9d2742095f0457903f8eb87d2008174cb324baee1550e54aca510e63dbac",
+    "runs/e2dbf60e321c94c4020bb0f6e72c1864d6218b7307ed2e64cc7a91329abaae02/1794338133255195455/error.json": "4e4d49823d0f81516e0d939205a51cdc40b0304a2e59ea7c0d86cdb5548507fb",
+    "runs/e2dbf60e321c94c4020bb0f6e72c1864d6218b7307ed2e64cc7a91329abaae02/1794338133255195455/runtime/lifecycle.json": "0cef4ad3d2ae678c21a2d13c48f0687717bdad3487cc6bf892bd58f4de356f34",
+    "runs/e2dbf60e321c94c4020bb0f6e72c1864d6218b7307ed2e64cc7a91329abaae02/1794338133255195455/runtime/fault-miniupnpd.log": "2f814dd3d17abeeedc1ea38d11255ee6256cc72264674c8351f954a5a454caa0",
+    "runs/e9706e1c307ffba8008dd034b727deceac447cd1b5f888d4622c69e223d37cd8/1794341270417233331/error.json": "aa429eb31dd8a16857080aa008cd3047dd3a9ede8ee02d4e9bc9df3c8b7ffe84",
+    "runs/e9706e1c307ffba8008dd034b727deceac447cd1b5f888d4622c69e223d37cd8/1794341270417233331/runtime/lifecycle.json": "582d15682406b05ff1cb9aa607f02235834b99ebb202abec15bd9cffbcfc7145",
+    "runs/2a92e349dba0d5e4b30a5369c91e8e56e0e89969798e2d55cb0b513ac959655c/1794347270917228101/error.json": "4e4d49823d0f81516e0d939205a51cdc40b0304a2e59ea7c0d86cdb5548507fb",
+    "runs/2a92e349dba0d5e4b30a5369c91e8e56e0e89969798e2d55cb0b513ac959655c/1794347270917228101/runtime/lifecycle.json": "058f72459a4300ada0a0cb051346a42aa620e09126f25f8a7c2f94bbf3fe3798",
+    "runs/2a92e349dba0d5e4b30a5369c91e8e56e0e89969798e2d55cb0b513ac959655c/1794347270917228101/runtime/fault-miniupnpd.log": "c5f303822977f1c2f1137e8067e97db04aeeb79b7b07f650ad65dbff8f60eb2f",
+    "runs/6481aa3b2575c848a6b636f481ddc4aa2f41515cfa0cbb389ad766abe3b30fbe/1794347272867720342/error.json": "4e4d49823d0f81516e0d939205a51cdc40b0304a2e59ea7c0d86cdb5548507fb",
+    "runs/6481aa3b2575c848a6b636f481ddc4aa2f41515cfa0cbb389ad766abe3b30fbe/1794347272867720342/runtime/lifecycle.json": "e3b68d3cf82aec40ffefdf34175a04ce1f7589bada456a9f641a18dc77518a5b",
+    "runs/6481aa3b2575c848a6b636f481ddc4aa2f41515cfa0cbb389ad766abe3b30fbe/1794347272867720342/runtime/fault-miniupnpd.log": "7a363526a542b5b02c90deff52344af0133a3cb66b8da6a2270e2bb54a00c35e",
+    "runs/75f98000f1b5c71396f293d5a6e4ab8bf309ad4ea9d4dac035a0c049e2994ab0/1794347274775188643/error.json": "4e4d49823d0f81516e0d939205a51cdc40b0304a2e59ea7c0d86cdb5548507fb",
+    "runs/75f98000f1b5c71396f293d5a6e4ab8bf309ad4ea9d4dac035a0c049e2994ab0/1794347274775188643/runtime/lifecycle.json": "b5ddf9b2b36ad159f0569824db41db8a9877ce6100aecf9c7b5dab59d581c801",
+    "runs/75f98000f1b5c71396f293d5a6e4ab8bf309ad4ea9d4dac035a0c049e2994ab0/1794347274775188643/runtime/fault-miniupnpd.log": "1f52650122aa2ee5be674bbd7bc0f4eda44286a7e2841ca0b96cc5f8580d5be6"
+  },
+  "validation_scope": "Frozen hashes, replayed mutation identities, saved scanner intent, status and owned cleanup. Saved findings were not relabeled.",
+  "retest": {
+    "directory": "Reports/v3-campaign-errors-retest-20261111",
+    "manifest_hash": "b8f94819779bf33f6e350423deb9ecfcf020f126c9b68bb6c5eae7fc509cda94",
+    "implementation_hash": "aa926cce93e65dbeb8410a47d0e68f9216cac76ad37ed9db217608643ed345dc",
+    "cases": 12,
+    "baseline_contexts": 6,
+    "status": "prepared",
+    "live_attempts": 0,
+    "live_execution_blocker": "Mininet requires root; sudo -n reports that a password is required.",
+    "source_evidence_preserved": true,
+    "copied_inputs_byte_identical": true
+  },
+  "tests": {
+    "v3": 68,
+    "v3_scanner": 33,
+    "verifier": 68,
+    "permutation_engine": 37,
+    "passed_total": 206,
+    "historical_gateway_regressions": 12,
+    "regression_scope": "Offline setup with strict bind checks; live Mininet retest pending."
+  }
+}

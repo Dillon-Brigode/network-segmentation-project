@@ -1,0 +1,244 @@
+[
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-N",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-m",
+      "conntrack",
+      "--ctstate",
+      "INVALID",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-m",
+      "conntrack",
+      "--ctstate",
+      "ESTABLISHED,RELATED",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.0.2.2",
+      "-d",
+      "198.51.100.130",
+      "-p",
+      "tcp",
+      "--dport",
+      "47881",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "tmr1-eth0.10",
+      "-o",
+      "tmr1-eth0.20",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "tmr1-eth0.20",
+      "-o",
+      "tmr1-eth0.10",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "ip",
+      "-j",
+      "-4",
+      "address",
+      "show",
+      "dev",
+      "tmr1-eth0.20"
+    ],
+    "code": 0,
+    "stdout": "[{\"ifindex\":4,\"link\":\"tmr1-eth0\",\"ifname\":\"tmr1-eth0.20\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"198.51.100.1\",\"prefixlen\":24,\"scope\":\"global\",\"label\":\"tmr1-eth0.20\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "ip",
+      "-4",
+      "address",
+      "del",
+      "198.51.100.1/24",
+      "dev",
+      "tmr1-eth0.20"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "ip",
+      "-4",
+      "address",
+      "add",
+      "198.51.100.1/25",
+      "dev",
+      "tmr1-eth0.20"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "ip",
+      "-j",
+      "-4",
+      "address",
+      "show",
+      "dev",
+      "tmr1-eth0.20"
+    ],
+    "code": 0,
+    "stdout": "[{\"ifindex\":4,\"link\":\"tmr1-eth0\",\"ifname\":\"tmr1-eth0.20\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"198.51.100.1\",\"prefixlen\":25,\"scope\":\"global\",\"label\":\"tmr1-eth0.20\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "ip",
+      "-j",
+      "-4",
+      "address",
+      "show",
+      "dev",
+      "tmr1-eth0.20"
+    ],
+    "code": 0,
+    "stdout": "[{\"ifindex\":4,\"link\":\"tmr1-eth0\",\"ifname\":\"tmr1-eth0.20\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"198.51.100.1\",\"prefixlen\":25,\"scope\":\"global\",\"label\":\"tmr1-eth0.20\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "ip",
+      "-4",
+      "address",
+      "del",
+      "198.51.100.1/25",
+      "dev",
+      "tmr1-eth0.20"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "ip",
+      "-4",
+      "address",
+      "add",
+      "198.51.100.1/24",
+      "dev",
+      "tmr1-eth0.20"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "ip",
+      "-j",
+      "-4",
+      "address",
+      "show",
+      "dev",
+      "tmr1-eth0.20"
+    ],
+    "code": 0,
+    "stdout": "[{\"ifindex\":4,\"link\":\"tmr1-eth0\",\"ifname\":\"tmr1-eth0.20\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"198.51.100.1\",\"prefixlen\":24,\"scope\":\"global\",\"label\":\"tmr1-eth0.20\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+    "stderr": ""
+  }
+]

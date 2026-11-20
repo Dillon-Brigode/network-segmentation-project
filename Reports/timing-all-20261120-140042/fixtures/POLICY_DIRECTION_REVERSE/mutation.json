@@ -1,0 +1,27 @@
+{
+  "id": "policy-direction-reverse-1c425d2e0492",
+  "rule": "POLICY_DIRECTION_REVERSE",
+  "category": "firewall",
+  "description": "reverse vlan policy direction from 30->20 to 20->30",
+  "baseline_hash": "360cb7e103735133071ee34a8a9d5ce4f008498d3ad1b5c8282d93f15f083905",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/vlan_policies/3/source_vlan",
+      "expect": 30,
+      "value": 20
+    },
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/vlan_policies/3/destination_vlan",
+      "expect": 20,
+      "value": 30
+    }
+  ],
+  "metadata": {
+    "collection": "vlan_policies",
+    "index": 3
+  }
+}

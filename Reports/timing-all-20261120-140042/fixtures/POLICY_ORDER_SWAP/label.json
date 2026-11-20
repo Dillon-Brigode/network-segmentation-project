@@ -1,0 +1,26 @@
+{
+  "mutation_id": "policy-order-swap-8004ae006da2",
+  "rule": "POLICY_ORDER_SWAP",
+  "baseline_hash": "31a26bbd579085190788e83d44b5375d0b9661d8757379a72908519d12bde163",
+  "scope": "actual_endpoint_ipv4_tcp",
+  "scope_checks": [
+    "protocol.administration"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "protocol.administration",
+      "destination": "protocol.administration",
+      "port": 47443,
+      "verdict": "unexpected_reachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

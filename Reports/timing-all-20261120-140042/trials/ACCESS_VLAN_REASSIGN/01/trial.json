@@ -1,0 +1,50 @@
+{
+  "rule": "ACCESS_VLAN_REASSIGN",
+  "repetition": 1,
+  "directory": "trials/ACCESS_VLAN_REASSIGN/01",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_unreachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 55590.723874702,
+      "activation_confirmed_monotonic": 55590.741724358,
+      "probe_started_monotonic": 55590.780665432,
+      "probe_completed_monotonic": 55592.822664323,
+      "alert_published_monotonic": 55592.831648412,
+      "lower_seconds": 2.08992405400204,
+      "upper_seconds": 2.1077737099985825
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

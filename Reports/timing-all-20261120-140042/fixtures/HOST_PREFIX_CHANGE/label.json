@@ -1,0 +1,26 @@
+{
+  "mutation_id": "host-prefix-change-f56b75378d5d",
+  "rule": "HOST_PREFIX_CHANGE",
+  "baseline_hash": "19243f575f1b748db9831bed14efd4fe781e054a3a4d21da9ed95a713d9fd127",
+  "scope": "actual_endpoint_ipv4_tcp",
+  "scope_checks": [
+    "tcp.sensor1-printer1-tcp-9100"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "tcp.sensor1-printer1-tcp-9100",
+      "destination": "tcp.sensor1-printer1-tcp-9100",
+      "port": 9100,
+      "verdict": "unexpected_unreachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

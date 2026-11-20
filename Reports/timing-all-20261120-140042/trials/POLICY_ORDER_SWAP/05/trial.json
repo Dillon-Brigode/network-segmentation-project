@@ -1,0 +1,50 @@
+{
+  "rule": "POLICY_ORDER_SWAP",
+  "repetition": 5,
+  "directory": "trials/POLICY_ORDER_SWAP/05",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 55959.874573819,
+      "activation_confirmed_monotonic": 55959.878817085,
+      "probe_started_monotonic": 55959.922375705,
+      "probe_completed_monotonic": 55959.963477362,
+      "alert_published_monotonic": 55959.971496464,
+      "lower_seconds": 0.09267937899858225,
+      "upper_seconds": 0.09692264500336023
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

@@ -1,0 +1,50 @@
+{
+  "rule": "TRUNK_VLAN_ADD",
+  "repetition": 3,
+  "directory": "trials/TRUNK_VLAN_ADD/03",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "status": "completed",
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "status": "completed",
+        "verdict": "unexpected_reachability",
+        "positive_controls_passed": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 55629.574272765,
+      "activation_confirmed_monotonic": 55629.578984339,
+      "probe_started_monotonic": 55629.617278037,
+      "probe_completed_monotonic": 55630.077668926,
+      "alert_published_monotonic": 55630.086049433,
+      "lower_seconds": 0.5070650939960615,
+      "upper_seconds": 0.5117766679977649
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "status": "completed",
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

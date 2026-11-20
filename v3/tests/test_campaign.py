@@ -21,7 +21,7 @@ from verifier.topology import ForwardingModel
 from v3 import campaign
 from v3.campaign_runtime import desired_plan
 from v3.catalog import BY_ID
-from v3.fixtures import make_fixture, write_json
+from v3.fixtures import digest, make_fixture, write_json
 from v3.scanner.engine import evaluate as scanner_evaluate
 from v3.scanner.importer import expected
 
@@ -226,6 +226,68 @@ class CampaignTests(unittest.TestCase):
         self.assertEqual(repaired["cases"][0]["implementation_hash"], "previous-runtime-version")
         self.assertEqual(repaired["implementation_history"][-1]["completed_cases_retained"], 1)
         self.assertTrue((self.output / repaired["implementation_history"][-1]["snapshot"] / "source-hashes.json").is_file())
+
+    def error_attempt(self, context, mutant, output, settings, fault=True):
+        if not fault:
+            return self.simulated(context, mutant, output, settings, fault)
+        write_json(output / "runtime/lifecycle.json", {"stage": "stopped", "errors": []})
+        raise RuntimeError("historical setup failure")
+
+    def prepare_retest(self):
+        args = campaign.parser().parse_args(["prepare-retest", "--source", str(self.output),
+                                             "-o", str(Path(self.temp.name) / "retest")])
+        with redirect_stdout(io.StringIO()):
+            return campaign.prepare_retest(args)
+
+    def test_error_retest_copies_exact_cases_preserves_source_and_runs_fresh_control(self):
+        original = self.prepare("--rule", "POLICY_ACTION_FLIP", "--count", "2")
+        first = True
+        def fail_once(context, mutant, output, settings, fault=True):
+            nonlocal first
+            if fault and first:
+                first = False
+                return self.error_attempt(context, mutant, output, settings, fault)
+            return self.simulated(context, mutant, output, settings, fault)
+        self.assertEqual(self.run_campaign(fail_once), 2)
+        source = self.output
+        before = {path: path.read_bytes() for path in source.rglob("*") if path.is_file()}
+        retest = self.prepare_retest()
+        self.assertEqual(len(retest["selected"]), 1)
+        self.assertEqual(retest["settings"], original["settings"])
+        self.assertEqual(retest["selected"][0], original["selected"][0])
+        self.assertEqual(retest["retest_source"]["manifest_hash"], digest(original))
+        for name in ("mutants", "labels", "baselines"):
+            for path in (Path(self.temp.name) / "retest" / name).rglob("*"):
+                if path.is_file():
+                    self.assertEqual(path.read_bytes(), (source / path.relative_to(Path(self.temp.name) / "retest")).read_bytes())
+        self.output = Path(self.temp.name) / "retest"
+        self.calls.clear()
+        self.assertEqual(self.run_campaign(), 0)
+        self.assertEqual(self.calls, [("small-policy_port_replace", False), ("small-policy_port_replace", True)])
+        self.assertEqual({path: path.read_bytes() for path in before}, before)
+
+    def test_error_retest_rejects_changed_frozen_evidence_and_unconfirmed_cleanup(self):
+        manifest = self.prepare()
+        self.assertEqual(self.run_campaign(self.error_attempt), 2)
+        label_path = self.output / "labels" / (manifest["selected"][0]["case_id"] + ".json")
+        original = label_path.read_bytes()
+        expected = campaign.read(label_path)
+        expected["observability"] = "unobservable"
+        write_json(label_path, expected)
+        with self.assertRaisesRegex(ValueError, "Frozen mutation or label changed"):
+            self.prepare_retest()
+        label_path.write_bytes(original)
+        case = campaign.read(self.output / "summary.json")["cases"][0]
+        write_json(self.output / case["attempts"][-1] / "runtime/lifecycle.json", {"stage": "cleanup_failed", "errors": ["busy"]})
+        with self.assertRaisesRegex(ValueError, "cleanup is unconfirmed"):
+            self.prepare_retest()
+        self.assertFalse((Path(self.temp.name) / "retest").exists())
+
+    def test_error_retest_rejects_sources_without_execution_errors(self):
+        self.prepare()
+        with self.assertRaisesRegex(ValueError, "Source must contain execution errors"):
+            self.prepare_retest()
+        self.assertFalse((Path(self.temp.name) / "retest").exists())
 
     def test_firewall_disable_still_builds_wan_using_topology_router(self):
         import importlib.util

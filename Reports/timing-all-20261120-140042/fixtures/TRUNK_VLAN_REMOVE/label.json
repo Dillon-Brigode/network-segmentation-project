@@ -1,0 +1,26 @@
+{
+  "mutation_id": "trunk-vlan-remove-0b7f1db513d6",
+  "rule": "TRUNK_VLAN_REMOVE",
+  "baseline_hash": "111dffe697c507acf5d8aec261bcaa3e476efa62ee9d2030c020e39da5676703",
+  "scope": "actual_endpoint_ipv4_tcp",
+  "scope_checks": [
+    "protocol.application"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "protocol.application",
+      "destination": "protocol.application",
+      "port": 47080,
+      "verdict": "unexpected_unreachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "label": {
+    "mutation_id": "policy-order-swap-8004ae006da2",
+    "rule": "POLICY_ORDER_SWAP",
+    "baseline_hash": "31a26bbd579085190788e83d44b5375d0b9661d8757379a72908519d12bde163",
+    "scope": "actual_endpoint_ipv4_tcp",
+    "scope_checks": [
+      "protocol.administration"
+    ],
+    "observability": "observable",
+    "expected_violations": [
+      {
+        "source": "protocol.administration",
+        "destination": "protocol.administration",
+        "port": 47443,
+        "verdict": "unexpected_reachability"
+      }
+    ],
+    "expected_inconclusive": [],
+    "errors": [],
+    "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+    "limitations": [
+      "A predicted effect is a model hypothesis, not a live result.",
+      "Legacy TCP labels exclude supplementary protocol checks.",
+      "Unobservable means no predicted change in these planned checks, not a harmless fault."
+    ]
+  },
+  "report": {
+    "records": [
+      {
+        "source": "protocol.administration",
+        "destination": "protocol.administration",
+        "port": 47443,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      }
+    ],
+    "errors": [],
+    "metrics": {
+      "total": 1,
+      "inconclusive": 0,
+      "violations": 0
+    }
+  },
+  "detection": {
+    "mutation_id": "policy-order-swap-8004ae006da2",
+    "rule": "POLICY_ORDER_SWAP",
+    "observability": "observable",
+    "outcome": "missed",
+    "expected_violations": 1,
+    "matched": 0,
+    "missed": 1,
+    "inconclusive": 0,
+    "unexpected": 0,
+    "evidence_complete": true,
+    "matched_cells": [],
+    "missed_cells": [
+      {
+        "source": "protocol.administration",
+        "destination": "protocol.administration",
+        "port": 47443,
+        "expected_verdict": "unexpected_reachability",
+        "observed_verdict": "consistent_with_deny"
+      }
+    ],
+    "inconclusive_cells": [],
+    "unexpected_cells": [],
+    "notes": []
+  },
+  "scanner_counts": {
+    "pass": 2
+  },
+  "limitations": [
+    "TCP verdicts are reclassified from raw evidence; protocol verdicts use the v3 scanner's protocol interpretation."
+  ]
+}

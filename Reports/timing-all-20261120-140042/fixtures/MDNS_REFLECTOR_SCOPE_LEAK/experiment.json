@@ -1,0 +1,129 @@
+{
+  "format_version": 3,
+  "kind": "protocol_fixture",
+  "config": "medium",
+  "recipe": {
+    "id": "MDNS_REFLECTOR_SCOPE_LEAK",
+    "family": "mdns",
+    "mechanism": "The reflector also includes a prohibited VLAN",
+    "prerequisites": [
+      "avahi-daemon",
+      "unshare",
+      "mount"
+    ],
+    "native": true
+  },
+  "original_hash": "c1f1109a13f225b45e7bf0ae7dfb9573fcfadae7522dd9610ef557c01a6bd6e7",
+  "fixture_hash": "3c7ff709236f18555ea695c2b2c57e0e7f342f5946422ddba103b0abeb651714",
+  "roles": {
+    "client": {
+      "name": "desktop1",
+      "ip": "192.168.1.11",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "desktop1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth2",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "peer": {
+      "name": "laptop1",
+      "ip": "192.168.1.10",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "laptop1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth1",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "nonmember": {
+      "name": "phone1",
+      "ip": "192.168.1.12",
+      "subnet": "192.168.1.0/24",
+      "vlan": 10,
+      "interface": "phone1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth3",
+      "gateway": "192.168.1.1",
+      "router_interface": "router1-eth0.10"
+    },
+    "server": {
+      "name": "media1",
+      "ip": "192.168.2.11",
+      "subnet": "192.168.2.0/24",
+      "vlan": 20,
+      "interface": "media1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth5",
+      "gateway": "192.168.2.1",
+      "router_interface": "router1-eth0.20"
+    },
+    "alternate": {
+      "name": "nas1",
+      "ip": "192.168.2.10",
+      "subnet": "192.168.2.0/24",
+      "vlan": 20,
+      "interface": "nas1-eth0",
+      "switch": "s1",
+      "switch_port": "s1-eth4",
+      "gateway": "192.168.2.1",
+      "router_interface": "router1-eth0.20"
+    },
+    "restricted": {
+      "name": "guest1",
+      "ip": "192.168.4.10",
+      "subnet": "192.168.4.0/24",
+      "vlan": 40,
+      "interface": "guest1-eth0",
+      "switch": "s2",
+      "switch_port": "s2-eth3",
+      "gateway": "192.168.4.1",
+      "router_interface": "router1-eth1.40"
+    }
+  },
+  "firewall_backend": "iptables",
+  "wan": null,
+  "intent": {
+    "reflection_vlan_pair": [
+      10,
+      20
+    ],
+    "restricted_vlan": 40,
+    "restricted_discovery_allowed": false,
+    "reflected_types": [
+      "_ipp._tcp",
+      "_ssh._tcp"
+    ],
+    "publisher_local_types": [
+      "_ipp._tcp",
+      "_ssh._tcp"
+    ]
+  },
+  "expected_fault_effect": {
+    "class": "MDNS_REFLECTOR_SCOPE_LEAK",
+    "mechanism": "The reflector also includes a prohibited VLAN",
+    "changes_desired_intent": false
+  },
+  "ports": {
+    "application": 47080,
+    "administration": 47443,
+    "multicast": 47001
+  },
+  "multicast_group": "239.252.3.1",
+  "router_interfaces": [
+    "router1-eth0.10",
+    "router1-eth0.20",
+    "router1-eth1.30",
+    "router1-eth1.40"
+  ],
+  "phases": [
+    "baseline",
+    "fault",
+    "restored"
+  ],
+  "purpose": "Fixed runtime assertions; every fault is a permutation-engine mutation of the fixture",
+  "implementation_hash": "f66bf9d554b4a6ec90023036d4dffafdaf4e123cd5c3e79bb76d0abf35a96917",
+  "experiment_hash": "a47183921dd0f3f9f40d5266d60d563b1e3c012254c3950b0f83ee63f1d08a4c"
+}

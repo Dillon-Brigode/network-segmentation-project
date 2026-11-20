@@ -1,0 +1,214 @@
+[
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-N",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-m",
+      "conntrack",
+      "--ctstate",
+      "INVALID",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-m",
+      "conntrack",
+      "--ctstate",
+      "ESTABLISHED,RELATED",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-s",
+      "192.0.2.2",
+      "-d",
+      "198.51.100.130",
+      "-p",
+      "tcp",
+      "--dport",
+      "47881",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-A",
+      "NETFISH_VLAN",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "tmr1-eth0.10",
+      "-o",
+      "tmr1-eth0.20",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-I",
+      "FORWARD",
+      "1",
+      "-i",
+      "tmr1-eth0.20",
+      "-o",
+      "tmr1-eth0.10",
+      "-j",
+      "NETFISH_VLAN"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-R",
+      "NETFISH_VLAN",
+      "3",
+      "-s",
+      "192.0.2.2",
+      "-d",
+      "198.51.100.130",
+      "-p",
+      "tcp",
+      "--dport",
+      "47881",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-C",
+      "NETFISH_VLAN",
+      "-s",
+      "192.0.2.2",
+      "-d",
+      "198.51.100.130",
+      "-p",
+      "tcp",
+      "--dport",
+      "47881",
+      "-j",
+      "DROP"
+    ],
+    "code": 0,
+    "stdout": "DROP  tcp opt -- in * out *  192.0.2.2  -> 198.51.100.130   tcp dpt:47881\n",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-R",
+      "NETFISH_VLAN",
+      "3",
+      "-s",
+      "192.0.2.2",
+      "-d",
+      "198.51.100.130",
+      "-p",
+      "tcp",
+      "--dport",
+      "47881",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "node": "tmr1",
+    "argv": [
+      "iptables",
+      "-w",
+      "-C",
+      "NETFISH_VLAN",
+      "-s",
+      "192.0.2.2",
+      "-d",
+      "198.51.100.130",
+      "-p",
+      "tcp",
+      "--dport",
+      "47881",
+      "-j",
+      "ACCEPT"
+    ],
+    "code": 0,
+    "stdout": "ACCEPT  tcp opt -- in * out *  192.0.2.2  -> 198.51.100.130   tcp dpt:47881\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "id": "policy-vlan-endpoint-replace-6fa2e70fb97c",
+  "rule": "POLICY_VLAN_ENDPOINT_REPLACE",
+  "category": "firewall",
+  "description": "change vlan policy source_vlan from 30 to 10",
+  "baseline_hash": "31a26bbd579085190788e83d44b5375d0b9661d8757379a72908519d12bde163",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/vlan_policies/2/source_vlan",
+      "expect": 30,
+      "value": 10
+    }
+  ],
+  "metadata": {
+    "collection": "vlan_policies",
+    "index": 2,
+    "field": "source_vlan",
+    "from": 30,
+    "to": 10
+  }
+}

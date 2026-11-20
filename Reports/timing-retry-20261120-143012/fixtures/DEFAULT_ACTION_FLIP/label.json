@@ -1,0 +1,26 @@
+{
+  "mutation_id": "default-action-flip-c9ef2a3d21f4",
+  "rule": "DEFAULT_ACTION_FLIP",
+  "baseline_hash": "35a0a5058a9ab6de358adfef83a445f5d8d85ad0b9bc522e525fdbc354882455",
+  "scope": "actual_endpoint_ipv4_tcp",
+  "scope_checks": [
+    "tcp.doorbell1-media1-tcp-8200"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "tcp.doorbell1-media1-tcp-8200",
+      "destination": "tcp.doorbell1-media1-tcp-8200",
+      "port": 8200,
+      "verdict": "unexpected_reachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

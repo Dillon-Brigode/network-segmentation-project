@@ -1,0 +1,50 @@
+{
+  "rule": "HAIRPIN_SOURCE_SCOPE_BYPASS",
+  "repetition": 1,
+  "directory": "trials/HAIRPIN_SOURCE_SCOPE_BYPASS/01",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 57690.405618049,
+      "activation_confirmed_monotonic": 57691.441497992,
+      "probe_started_monotonic": 57691.564465177,
+      "probe_completed_monotonic": 57691.604212416,
+      "alert_published_monotonic": 57691.613545806,
+      "lower_seconds": 0.17204781400505453,
+      "upper_seconds": 1.2079277570010163
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

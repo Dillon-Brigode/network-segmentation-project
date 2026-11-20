@@ -1,0 +1,26 @@
+{
+  "id": "trunk-vlan-replace-50bdb77a4582",
+  "rule": "TRUNK_VLAN_REPLACE",
+  "category": "layer2",
+  "description": "replace vlan 20 with vlan 40 on trunk s2 to router1",
+  "baseline_hash": "69882255de5320a42856024d4573f3dd0385df8d207d2c58ad977debc549b535",
+  "operations": [
+    {
+      "file": "links.json",
+      "op": "replace",
+      "path": "/links/11/node2_switch_port/allowed_vlans",
+      "expect": [
+        20
+      ],
+      "value": [
+        40
+      ]
+    }
+  ],
+  "metadata": {
+    "switch": "s2",
+    "peer": "router1",
+    "removed_vlan": 20,
+    "added_vlan": 40
+  }
+}

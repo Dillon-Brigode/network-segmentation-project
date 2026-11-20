@@ -85,11 +85,18 @@ values in a real export that the parser does not expect.
 - The single gateway becomes the router, with an internal switch standing in
   for its LAN ports; UniFi switches become switches; access points become
   switches whose wireless clients attach as access ports in their VLAN.
-  Uplinks come from each device's `uplink` record or LLDP neighbours.
-- Port profiles decide tagging: native-only profiles are access ports; `All`
-  and customized profiles are trunks; disabled profiles drop the port.
+  A device that reports `is_access_point: true` counts as an AP even when
+  its model can act as a gateway. Uplinks come from each device's `uplink`
+  record or LLDP neighbours. A reported wireless uplink uses logical ports
+  and records its VLAN carriage as a modeling assumption.
+- Port profiles and exported per-port settings determine tagging. Native-only
+  ports are access ports, and `All` and customized ports can be trunks.
+  Disabled ports are excluded. The topology model treats missing profiles
+  as `All`.
 - Clients with an IPv4 address inside a modeled network and a modeled switch
   port or access point become hosts; the rest are skipped with a reason.
+  When a wired client's uplink points to another client on a confirmed physical
+  port, the two hosts connect through a modeled bridge on that port.
 - Classic firewall: enabled `LAN_IN` and `GUEST_IN` rules in `rule_index`
   order with network, address, and group endpoints and the implicit final
   accept. Guest and isolated networks receive deny rules toward every other
@@ -148,16 +155,16 @@ left out of the bundle. The UniFi backend does not map protocol services yet.
 
 ## Validation status
 
-Both backends follow each platform's documented configuration format and have
-been exercised only on the synthetic sample exports, which were written by
-hand. No real controller export or firewall backup has been imported. The
-first real one should be checked against its `decisions` table and field
-names; `check-unifi` automates the field-name part for UniFi. The collector
-has been tested only against a stand-in server that mimics both login flows,
-not a real controller. Two checks do hold on the samples: the refactored UniFi backend writes
-the same bundle as the original importer, and the pfSense sample and the UniFi
-zone-based sample, which describe the same site, produce identical decision
-matrices.
+Both backends have synthetic export tests. The pfSense sample and the UniFi
+zone-based sample describe the same site and produce identical decision
+matrices. The UniFi collector also retrieved an export from Network 11.0.99
+that exercised AP role detection, wireless uplinks, and client attachments
+behind a virtual switch. The importer assembled its topology and reported
+unsupported policy rules for review.
+
+Use `check-unifi` to compare fields on a new controller, then verify
+representative entries in `decisions` against actual forwarding before
+relying on a new import.
 
 ## Python API
 

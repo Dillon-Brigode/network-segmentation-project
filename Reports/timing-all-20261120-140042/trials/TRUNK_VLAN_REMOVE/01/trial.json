@@ -1,0 +1,50 @@
+{
+  "rule": "TRUNK_VLAN_REMOVE",
+  "repetition": 1,
+  "directory": "trials/TRUNK_VLAN_REMOVE/01",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_unreachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 55608.706784522,
+      "activation_confirmed_monotonic": 55608.720289859,
+      "probe_started_monotonic": 55608.760548102,
+      "probe_completed_monotonic": 55610.80201667,
+      "alert_published_monotonic": 55610.810667489,
+      "lower_seconds": 2.090377630003786,
+      "upper_seconds": 2.103882966999663
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "expected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

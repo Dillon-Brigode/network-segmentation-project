@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-11-11T22:36:24.262345+00:00",
+  "programs": {
+    "ip": "/usr/sbin/ip",
+    "iptables": "/usr/sbin/iptables",
+    "iptables-legacy": "/usr/sbin/iptables-legacy",
+    "iptables-legacy-save": "/usr/sbin/iptables-legacy-save",
+    "iptables-save": "/usr/sbin/iptables-save",
+    "miniupnpd": "/usr/sbin/miniupnpd",
+    "mnexec": "/usr/bin/mnexec",
+    "ovs-appctl": "/usr/bin/ovs-appctl",
+    "ovs-vsctl": "/usr/bin/ovs-vsctl"
+  },
+  "ovs": {
+    "reachable": true,
+    "detail": "",
+    "bridges": []
+  },
+  "recipes": {
+    "UPNP_UNTRUSTED_CLIENT_MAPPING": {
+      "ready": true,
+      "reasons": [],
+      "feature_checks": "Daemon options, kernel multicast and OVS capabilities are checked during setup"
+    },
+    "IGMP_NONMEMBER_FLOOD": {
+      "ready": true,
+      "reasons": [],
+      "feature_checks": "Daemon options, kernel multicast and OVS capabilities are checked during setup"
+    }
+  },
+  "ready": true,
+  "scanner": {
+    "namespace_program": "/usr/bin/nsenter",
+    "ready": true
+  }
+}

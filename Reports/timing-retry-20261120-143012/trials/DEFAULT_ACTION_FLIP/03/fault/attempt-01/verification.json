@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "label": {
+    "mutation_id": "default-action-flip-c9ef2a3d21f4",
+    "rule": "DEFAULT_ACTION_FLIP",
+    "baseline_hash": "35a0a5058a9ab6de358adfef83a445f5d8d85ad0b9bc522e525fdbc354882455",
+    "scope": "actual_endpoint_ipv4_tcp",
+    "scope_checks": [
+      "tcp.doorbell1-media1-tcp-8200"
+    ],
+    "observability": "observable",
+    "expected_violations": [
+      {
+        "source": "tcp.doorbell1-media1-tcp-8200",
+        "destination": "tcp.doorbell1-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "unexpected_reachability"
+      }
+    ],
+    "expected_inconclusive": [],
+    "errors": [],
+    "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+    "limitations": [
+      "A predicted effect is a model hypothesis, not a live result.",
+      "Legacy TCP labels exclude supplementary protocol checks.",
+      "Unobservable means no predicted change in these planned checks, not a harmless fault."
+    ]
+  },
+  "report": {
+    "records": [
+      {
+        "source": "tcp.doorbell1-media1-tcp-8200",
+        "destination": "tcp.doorbell1-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "unexpected_reachability",
+        "expected": "deny",
+        "outcome": "connected"
+      }
+    ],
+    "errors": [],
+    "metrics": {
+      "total": 1,
+      "inconclusive": 0,
+      "violations": 1
+    }
+  },
+  "detection": {
+    "mutation_id": "default-action-flip-c9ef2a3d21f4",
+    "rule": "DEFAULT_ACTION_FLIP",
+    "observability": "observable",
+    "outcome": "detected",
+    "expected_violations": 1,
+    "matched": 1,
+    "missed": 0,
+    "inconclusive": 0,
+    "unexpected": 0,
+    "evidence_complete": true,
+    "matched_cells": [
+      {
+        "source": "tcp.doorbell1-media1-tcp-8200",
+        "destination": "tcp.doorbell1-media1-tcp-8200",
+        "port": 8200,
+        "verdict": "unexpected_reachability"
+      }
+    ],
+    "missed_cells": [],
+    "inconclusive_cells": [],
+    "unexpected_cells": [],
+    "notes": []
+  },
+  "scanner_counts": {
+    "pass": 1,
+    "violation": 1
+  },
+  "limitations": [
+    "TCP verdicts are reclassified from raw evidence; protocol verdicts use the v3 scanner's protocol interpretation."
+  ]
+}

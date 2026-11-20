@@ -16,6 +16,14 @@ python3 -m verifier import-unifi EXPORT_DIR --deployment deployment.json -o BUND
 
 `python3 -m verifier.experiment ...` remains available for the first command.
 
+## Verify a physical UniFi lab run
+
+The [UniFi lab runner](../v3/UNIFI_LAB.md) invokes `verifier.unifi_lab` after
+scanner v3 writes its TCP evidence. `verification.json` records the verifier's
+classification against frozen scanner intent, while the lab's `summary.json`
+combines verified results with paths left untested during VLAN setup or policy
+planning.
+
 ## Verify one scanner run
 
 From the repository root:

@@ -1,0 +1,50 @@
+{
+  "rule": "IGMP_NONMEMBER_FLOOD",
+  "repetition": 2,
+  "directory": "trials/IGMP_NONMEMBER_FLOOD/02",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 57515.790169061,
+      "activation_confirmed_monotonic": 57516.793736289,
+      "probe_started_monotonic": 57516.794978274,
+      "probe_completed_monotonic": 57522.044645821,
+      "alert_published_monotonic": 57522.054530201,
+      "lower_seconds": 5.260793911998917,
+      "upper_seconds": 6.264361139998073
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

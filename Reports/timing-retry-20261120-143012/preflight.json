@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-11-20T19:30:13.112383+00:00",
+  "programs": {
+    "igmpproxy": "/usr/sbin/igmpproxy",
+    "ip": "/usr/sbin/ip",
+    "iptables": "/usr/sbin/iptables",
+    "iptables-save": "/usr/sbin/iptables-save",
+    "mnexec": "/usr/bin/mnexec",
+    "ovs-appctl": "/usr/bin/ovs-appctl",
+    "ovs-vsctl": "/usr/bin/ovs-vsctl"
+  },
+  "ovs": {
+    "reachable": true,
+    "detail": "",
+    "bridges": []
+  },
+  "recipes": {
+    "IGMP_NONMEMBER_FLOOD": {
+      "ready": true,
+      "reasons": [],
+      "feature_checks": "Daemon options, kernel multicast and OVS capabilities are checked during setup"
+    },
+    "IGMP_INTERVLAN_FORWARD_LEAK": {
+      "ready": true,
+      "reasons": [],
+      "feature_checks": "Daemon options, kernel multicast and OVS capabilities are checked during setup"
+    },
+    "HAIRPIN_SOURCE_SCOPE_BYPASS": {
+      "ready": true,
+      "reasons": [],
+      "feature_checks": "Daemon options, kernel multicast and OVS capabilities are checked during setup"
+    },
+    "HAIRPIN_WRONG_BACKEND": {
+      "ready": true,
+      "reasons": [],
+      "feature_checks": "Daemon options, kernel multicast and OVS capabilities are checked during setup"
+    }
+  },
+  "ready": true,
+  "scanner": {
+    "namespace_program": "/usr/bin/nsenter",
+    "ready": true
+  }
+}

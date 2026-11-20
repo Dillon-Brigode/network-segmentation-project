@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "label": {
+    "mutation_id": "firewall-disable-02edded46166",
+    "rule": "FIREWALL_DISABLE",
+    "baseline_hash": "ae6adce0da053065902303cd082664ed12fda29a8dcc6bc8b6ab4b15120b2a6f",
+    "scope": "actual_endpoint_ipv4_tcp",
+    "scope_checks": [
+      "tcp.guest1-nas1-tcp-8000"
+    ],
+    "observability": "observable",
+    "expected_violations": [
+      {
+        "source": "tcp.guest1-nas1-tcp-8000",
+        "destination": "tcp.guest1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "unexpected_reachability"
+      }
+    ],
+    "expected_inconclusive": [],
+    "errors": [],
+    "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+    "limitations": [
+      "A predicted effect is a model hypothesis, not a live result.",
+      "Legacy TCP labels exclude supplementary protocol checks.",
+      "Unobservable means no predicted change in these planned checks, not a harmless fault."
+    ]
+  },
+  "report": {
+    "records": [
+      {
+        "source": "tcp.guest1-nas1-tcp-8000",
+        "destination": "tcp.guest1-nas1-tcp-8000",
+        "port": 8000,
+        "verdict": "consistent_with_deny",
+        "expected": "deny",
+        "outcome": "timeout"
+      }
+    ],
+    "errors": [],
+    "metrics": {
+      "total": 1,
+      "inconclusive": 0,
+      "violations": 0
+    }
+  },
+  "detection": {
+    "mutation_id": "firewall-disable-02edded46166",
+    "rule": "FIREWALL_DISABLE",
+    "observability": "observable",
+    "outcome": "missed",
+    "expected_violations": 1,
+    "matched": 0,
+    "missed": 1,
+    "inconclusive": 0,
+    "unexpected": 0,
+    "evidence_complete": true,
+    "matched_cells": [],
+    "missed_cells": [
+      {
+        "source": "tcp.guest1-nas1-tcp-8000",
+        "destination": "tcp.guest1-nas1-tcp-8000",
+        "port": 8000,
+        "expected_verdict": "unexpected_reachability",
+        "observed_verdict": "consistent_with_deny"
+      }
+    ],
+    "inconclusive_cells": [],
+    "unexpected_cells": [],
+    "notes": []
+  },
+  "scanner_counts": {
+    "pass": 2
+  },
+  "limitations": [
+    "TCP verdicts are reclassified from raw evidence; protocol verdicts use the v3 scanner's protocol interpretation."
+  ]
+}

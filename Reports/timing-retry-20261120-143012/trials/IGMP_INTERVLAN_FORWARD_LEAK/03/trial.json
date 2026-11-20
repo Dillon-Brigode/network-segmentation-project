@@ -1,0 +1,50 @@
+{
+  "rule": "IGMP_INTERVLAN_FORWARD_LEAK",
+  "repetition": 3,
+  "directory": "trials/IGMP_INTERVLAN_FORWARD_LEAK/03",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 57634.534786,
+      "activation_confirmed_monotonic": 57635.738562958,
+      "probe_started_monotonic": 57635.739910642,
+      "probe_completed_monotonic": 57640.941264292,
+      "alert_published_monotonic": 57640.950503019,
+      "lower_seconds": 5.211940060995403,
+      "upper_seconds": 6.415717019001022
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

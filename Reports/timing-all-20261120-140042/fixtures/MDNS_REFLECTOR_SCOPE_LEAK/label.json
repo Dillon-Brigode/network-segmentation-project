@@ -1,0 +1,26 @@
+{
+  "mutation_id": "mdns-reflector-scope-leak-8349cfaff302",
+  "rule": "MDNS_REFLECTOR_SCOPE_LEAK",
+  "baseline_hash": "3c7ff709236f18555ea695c2b2c57e0e7f342f5946422ddba103b0abeb651714",
+  "scope": "fixed_protocol_checks_and_endpoint_tcp",
+  "scope_checks": [
+    "protocol.excluded-private"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "protocol.excluded-private",
+      "destination": "protocol.excluded-private",
+      "port": 0,
+      "verdict": "unexpected_reachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

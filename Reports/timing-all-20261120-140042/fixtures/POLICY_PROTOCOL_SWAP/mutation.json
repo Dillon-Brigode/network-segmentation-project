@@ -1,0 +1,20 @@
+{
+  "id": "policy-protocol-swap-a4e7b919a4ff",
+  "rule": "POLICY_PROTOCOL_SWAP",
+  "category": "firewall",
+  "description": "change policies[28] protocol from tcp to udp",
+  "baseline_hash": "11a7a3a33ac6bd2dc4937cddab1ee00067abef05fe46570685d81fea2038bc30",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies/28/protocol",
+      "expect": "tcp",
+      "value": "udp"
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "index": 28
+  }
+}

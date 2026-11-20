@@ -1,0 +1,26 @@
+{
+  "mutation_id": "hairpin-wrong-backend-b80037ae57da",
+  "rule": "HAIRPIN_WRONG_BACKEND",
+  "baseline_hash": "3e8318d59c697e782a61eee7197b2f2b3e1e3ded8b0749d84c141fb668706883",
+  "scope": "fixed_protocol_checks_and_endpoint_tcp",
+  "scope_checks": [
+    "protocol.trusted-reflection"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "protocol.trusted-reflection",
+      "destination": "protocol.trusted-reflection",
+      "port": 48080,
+      "verdict": "unexpected_unreachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}

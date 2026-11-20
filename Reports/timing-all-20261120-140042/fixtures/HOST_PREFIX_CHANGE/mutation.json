@@ -1,0 +1,21 @@
+{
+  "id": "host-prefix-change-f56b75378d5d",
+  "rule": "HOST_PREFIX_CHANGE",
+  "category": "layer3",
+  "description": "change sensor1 prefix length from /24 to /23",
+  "baseline_hash": "19243f575f1b748db9831bed14efd4fe781e054a3a4d21da9ed95a713d9fd127",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/nodes/6/ip",
+      "expect": "192.168.3.11/24",
+      "value": "192.168.3.11/23"
+    }
+  ],
+  "metadata": {
+    "host": "sensor1",
+    "from_prefix": 24,
+    "to_prefix": 23
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "label": {
+    "mutation_id": "host-gateway-wrong-8cf4f37c4ebf",
+    "rule": "HOST_GATEWAY_WRONG",
+    "baseline_hash": "ae6adce0da053065902303cd082664ed12fda29a8dcc6bc8b6ab4b15120b2a6f",
+    "scope": "actual_endpoint_ipv4_tcp",
+    "scope_checks": [
+      "tcp.camera1-printer1-tcp-9100"
+    ],
+    "observability": "observable",
+    "expected_violations": [
+      {
+        "source": "tcp.camera1-printer1-tcp-9100",
+        "destination": "tcp.camera1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "unexpected_unreachability"
+      }
+    ],
+    "expected_inconclusive": [],
+    "errors": [],
+    "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+    "limitations": [
+      "A predicted effect is a model hypothesis, not a live result.",
+      "Legacy TCP labels exclude supplementary protocol checks.",
+      "Unobservable means no predicted change in these planned checks, not a harmless fault."
+    ]
+  },
+  "report": {
+    "records": [
+      {
+        "source": "tcp.camera1-printer1-tcp-9100",
+        "destination": "tcp.camera1-printer1-tcp-9100",
+        "port": 9100,
+        "verdict": "expected_reachability",
+        "expected": "allow",
+        "outcome": "connected"
+      }
+    ],
+    "errors": [],
+    "metrics": {
+      "total": 1,
+      "inconclusive": 0,
+      "violations": 0
+    }
+  },
+  "detection": {
+    "mutation_id": "host-gateway-wrong-8cf4f37c4ebf",
+    "rule": "HOST_GATEWAY_WRONG",
+    "observability": "observable",
+    "outcome": "missed",
+    "expected_violations": 1,
+    "matched": 0,
+    "missed": 1,
+    "inconclusive": 0,
+    "unexpected": 0,
+    "evidence_complete": true,
+    "matched_cells": [],
+    "missed_cells": [
+      {
+        "source": "tcp.camera1-printer1-tcp-9100",
+        "destination": "tcp.camera1-printer1-tcp-9100",
+        "port": 9100,
+        "expected_verdict": "unexpected_unreachability",
+        "observed_verdict": "expected_reachability"
+      }
+    ],
+    "inconclusive_cells": [],
+    "unexpected_cells": [],
+    "notes": []
+  },
+  "scanner_counts": {
+    "pass": 2
+  },
+  "limitations": [
+    "TCP verdicts are reclassified from raw evidence; protocol verdicts use the v3 scanner's protocol interpretation."
+  ]
+}

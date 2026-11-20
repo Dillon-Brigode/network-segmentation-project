@@ -3,6 +3,16 @@
 Build Mininet networks from JSON, run traffic between Linux hosts, and explore
 how topology and policy changes affect reachability.
 
+The [Netfish campaign review](Reports/README.md) documents the 2,500-case v3
+evaluation, the completed 12-case live retest, and how to reproduce the
+reports from saved evidence.
+
+The [UniFi quickstart](v3/UNIFI_LAB.md) covers VM networking, read-only
+controller access, VLAN discovery, and a one-command run on a physical network.
+
+The [Mininet timing campaign](v3/TIMING_CAMPAIGN.md) measures fault-to-alert
+latency for representative fixtures across all 30 mutation classes.
+
 ## Examples
 
 | Example | Topology | Policy behavior |

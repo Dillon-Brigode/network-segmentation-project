@@ -1,0 +1,23 @@
+{
+  "id": "policy-host-endpoint-replace-dae72c15ce02",
+  "rule": "POLICY_HOST_ENDPOINT_REPLACE",
+  "category": "firewall",
+  "description": "change host policy destination from nas1 to printer1",
+  "baseline_hash": "84cbca7f642bc33c925704fccaa66770301a42d8a8b7ce5f161a2406e6ca7662",
+  "operations": [
+    {
+      "file": "policies.json",
+      "op": "replace",
+      "path": "/policies/1/destination",
+      "expect": "nas1",
+      "value": "printer1"
+    }
+  ],
+  "metadata": {
+    "collection": "policies",
+    "index": 1,
+    "field": "destination",
+    "from": "nas1",
+    "to": "printer1"
+  }
+}

@@ -308,6 +308,54 @@ class DeploymentAndNamingTests(unittest.TestCase):
         self.assertEqual(importer._switch_port(device, 5, "p5"), {"mode": "trunk", "allowed_vlans": [1, 20, 30, 40]})
         self.assertTrue(any("pc-gone" in w for w in importer.report.warnings))
 
+    def test_direct_port_settings_preserve_native_only_links(self):
+        importer = UnifiImporter(export("zone-based"), DEPLOYMENT)
+        importer.map_networks()
+        device = Device("x", "cc:00:00:00:00:01", "Test", "test", "switch",
+                        {"port_overrides": [{"port_idx": 2, "native_networkconf_id": "n-cam",
+                                             "tagged_vlan_mgmt": "block_all"}]})
+        self.assertEqual(importer._switch_port(device, 2, "p2"), {"mode": "access", "vlan": 30})
+
+
+class TopologyAttachmentTests(unittest.TestCase):
+    def test_gateway_model_can_be_an_ap_with_a_mesh_child(self):
+        data = export("zone-based")
+        access_point = next(row for row in data["device"] if row.get("name") == "Living Room AP")
+        access_point.update({"type": "udm", "is_access_point": True})
+        data["device"].append({
+            "mac": "cc:00:00:00:00:01", "name": "Mesh AP", "type": "uap",
+            "uplink": {"uplink_mac": access_point["mac"], "type": "wireless"},
+        })
+        data["device"].append({
+            "mac": "cc:00:00:00:00:02", "name": "Unknown wired port", "type": "uap",
+            "uplink": {"uplink_mac": access_point["mac"], "type": "wire"},
+        })
+        bundle, report = run(data)
+        self.assertEqual([d["unifi_name"] for d in report.devices if d["role"] == "gateway"], ["Dream Machine"])
+        mesh_link = next(link for link in bundle.links["links"] if link["node1"] == "Mesh-AP")
+        self.assertEqual(mesh_link["node2"], "ap1")
+        self.assertGreaterEqual(mesh_link["node2_port"], 0)
+        self.assertIn("Unknown wired port", {d["name"] for d in report.skipped_devices})
+        self.assertTrue(any("wireless uplink" in warning for warning in report.warnings))
+
+    def test_virtual_client_uses_its_confirmed_parent_client_port(self):
+        data = export("zone-based")
+        parent = next(row for row in data["sta"] if row.get("name") == "NAS")
+        guest = {"mac": "cc:00:00:00:00:01", "name": "VM", "ip": "192.168.20.222", "network_id": "n-iot",
+                 "is_wired": True, "sw_mac": parent["mac"], "last_uplink_mac": parent["mac"],
+                 "last_uplink_remote_port": parent["sw_port"]}
+        unmatched = {**guest, "mac": "cc:00:00:00:00:02", "name": "Unknown VM", "ip": "192.168.20.223",
+                     "last_uplink_remote_port": parent["sw_port"] + 1}
+        data["sta"].extend((guest, unmatched))
+        bundle, report = run(data)
+        hosts = {h["source_name"]: h for h in report.hosts}
+        same_bridge = hosts["NAS"]["attached_to"]
+        self.assertEqual(hosts["VM"]["attached_to"], same_bridge)
+        self.assertEqual(hosts["VM"]["vlan"], 20)
+        uplink = next(link for link in bundle.links["links"] if link["node1"] == same_bridge)
+        self.assertEqual((uplink["node2"], uplink["node2_port"]), ("office", 3))
+        self.assertIn("Unknown VM", {c["label"] for c in report.skipped_clients})
+
 
 class CliTests(unittest.TestCase):
     def cli(self, *args):

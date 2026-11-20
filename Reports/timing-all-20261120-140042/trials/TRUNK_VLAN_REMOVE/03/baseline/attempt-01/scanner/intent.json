@@ -1,0 +1,183 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "host.laptop1": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804938
+      }
+    },
+    "host.desktop1": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804940
+      }
+    },
+    "host.phone1": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804942
+      }
+    },
+    "host.nas1": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804944
+      }
+    },
+    "host.media1": {
+      "ip": "192.168.2.11",
+      "interface": "media1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804946
+      }
+    },
+    "host.printer1": {
+      "ip": "192.168.2.12",
+      "interface": "printer1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804948
+      }
+    },
+    "host.thermo1": {
+      "ip": "192.168.3.10",
+      "interface": "thermo1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804950
+      }
+    },
+    "host.doorbell1": {
+      "ip": "192.168.3.11",
+      "interface": "doorbell1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804952
+      }
+    },
+    "host.guest1": {
+      "ip": "192.168.4.10",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804954
+      }
+    },
+    "host.guest2": {
+      "ip": "192.168.4.11",
+      "interface": "guest2-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804956
+      }
+    },
+    "fixture.client": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804940
+      }
+    },
+    "fixture.peer": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804938
+      }
+    },
+    "fixture.nonmember": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804942
+      }
+    },
+    "fixture.server": {
+      "ip": "192.168.2.11",
+      "interface": "media1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804946
+      }
+    },
+    "fixture.alternate": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804944
+      }
+    },
+    "fixture.restricted": {
+      "ip": "192.168.4.10",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 804954
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "protocol.health-server-47080",
+      "kind": "tcp",
+      "source": "fixture.server",
+      "host": "192.168.2.11",
+      "port": 47080,
+      "expect": true,
+      "identity": "server",
+      "controls": [],
+      "classes": [],
+      "timeout": 2,
+      "duration": 3
+    },
+    {
+      "id": "protocol.application",
+      "kind": "tcp",
+      "source": "fixture.client",
+      "host": "192.168.2.11",
+      "port": 47080,
+      "expect": true,
+      "identity": "server",
+      "controls": [
+        "protocol.health-server-47080"
+      ],
+      "classes": [
+        "POLICY_PORT_REPLACE"
+      ],
+      "timeout": 2,
+      "duration": 3
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "workers": 4,
+    "min_free_mib": 2048
+  },
+  "origin": {
+    "baseline_hash": "111dffe697c507acf5d8aec261bcaa3e476efa62ee9d2030c020e39da5676703",
+    "role_hosts": {
+      "client": "desktop1",
+      "peer": "laptop1",
+      "nonmember": "phone1",
+      "server": "media1",
+      "alternate": "nas1",
+      "restricted": "guest1"
+    },
+    "scope": "All declared non-fixture TCP services from actual endpoints, plus explicit protocol checks"
+  }
+}

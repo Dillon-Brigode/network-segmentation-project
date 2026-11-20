@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "label": {
+    "mutation_id": "mdns-reflector-scope-leak-8349cfaff302",
+    "rule": "MDNS_REFLECTOR_SCOPE_LEAK",
+    "baseline_hash": "3c7ff709236f18555ea695c2b2c57e0e7f342f5946422ddba103b0abeb651714",
+    "scope": "fixed_protocol_checks_and_endpoint_tcp",
+    "scope_checks": [
+      "protocol.excluded-private"
+    ],
+    "observability": "observable",
+    "expected_violations": [
+      {
+        "source": "protocol.excluded-private",
+        "destination": "protocol.excluded-private",
+        "port": 0,
+        "verdict": "unexpected_reachability"
+      }
+    ],
+    "expected_inconclusive": [],
+    "errors": [],
+    "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+    "limitations": [
+      "A predicted effect is a model hypothesis, not a live result.",
+      "Legacy TCP labels exclude supplementary protocol checks.",
+      "Unobservable means no predicted change in these planned checks, not a harmless fault."
+    ]
+  },
+  "report": {
+    "records": [
+      {
+        "source": "protocol.excluded-private",
+        "destination": "protocol.excluded-private",
+        "port": 0,
+        "verdict": "unexpected_reachability",
+        "expected": "deny",
+        "outcome": "connected"
+      }
+    ],
+    "errors": [],
+    "metrics": {
+      "total": 1,
+      "inconclusive": 0,
+      "violations": 1
+    }
+  },
+  "detection": {
+    "mutation_id": "mdns-reflector-scope-leak-8349cfaff302",
+    "rule": "MDNS_REFLECTOR_SCOPE_LEAK",
+    "observability": "observable",
+    "outcome": "detected",
+    "expected_violations": 1,
+    "matched": 1,
+    "missed": 0,
+    "inconclusive": 0,
+    "unexpected": 0,
+    "evidence_complete": true,
+    "matched_cells": [
+      {
+        "source": "protocol.excluded-private",
+        "destination": "protocol.excluded-private",
+        "port": 0,
+        "verdict": "unexpected_reachability"
+      }
+    ],
+    "missed_cells": [],
+    "inconclusive_cells": [],
+    "unexpected_cells": [],
+    "notes": []
+  },
+  "scanner_counts": {
+    "pass": 3,
+    "violation": 1
+  },
+  "limitations": [
+    "TCP verdicts are reclassified from raw evidence; protocol verdicts use the v3 scanner's protocol interpretation."
+  ]
+}

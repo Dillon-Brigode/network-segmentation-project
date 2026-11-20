@@ -1,0 +1,38 @@
+{
+  "format_version": 1,
+  "intent_hash": "09e57cbc28f6f6f57a828ecc9a50b69466a5c5b052c22b356819a68546052e72",
+  "status": "completed",
+  "records": [
+    {
+      "id": "health",
+      "expected": "allow",
+      "source": "tmserver",
+      "destination": "198.51.100.130",
+      "port": 47881,
+      "status": "pass",
+      "verdict": "expected_reachability",
+      "outcome": "connected",
+      "reason": "A new TCP connection succeeded as allowed.",
+      "scanner_status": "pass",
+      "evidence_file": "checks/health.json"
+    },
+    {
+      "id": "test-path",
+      "expected": "allow",
+      "source": "tmclient",
+      "destination": "198.51.100.130",
+      "port": 47881,
+      "status": "violation",
+      "verdict": "unexpected_unreachability",
+      "outcome": "network_unreachable",
+      "reason": "The connection failed although a local control reached the service.",
+      "scanner_status": "violation",
+      "evidence_file": "checks/test-path.json"
+    }
+  ],
+  "counts": {
+    "pass": 1,
+    "violation": 1
+  },
+  "errors": []
+}

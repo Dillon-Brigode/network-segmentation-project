@@ -1,0 +1,24 @@
+{
+  "policies": [
+    {
+      "source": "laptop1",
+      "destination": "camera1",
+      "protocol": "icmp",
+      "action": "allow"
+    },
+    {
+      "source": "camera1",
+      "destination": "nas1",
+      "protocol": "tcp",
+      "port": 8000,
+      "action": "allow"
+    },
+    {
+      "source": "guest1",
+      "destination": "printer1",
+      "protocol": "tcp",
+      "port": 9100,
+      "action": "deny"
+    }
+  ]
+}

@@ -16,16 +16,17 @@ import sys
 from typing import Any
 
 from .common import PROTOCOLS, UNMODELED_PROTOCOLS, ParseError
-from .unifi import AP_TYPES, EGRESS_RULESETS, GATEWAY_TYPES, INGRESS_RULESETS, SWITCH_TYPES, load_export
+from .unifi import AP_TYPES, EGRESS_RULESETS, GATEWAY_TYPES, INGRESS_RULESETS, SWITCH_TYPES, device_role, load_export
 
 KNOWN_PROTOCOLS = frozenset(PROTOCOLS) | UNMODELED_PROTOCOLS
 # file -> fields the parser reads; a trailing "?" marks fields that only some rows carry.
 FIELDS = {
     "networkconf": ["_id", "name", "purpose", "ip_subnet?", "vlan?", "vlan_enabled?", "enabled?",
                     "network_isolation_enabled?"],
-    "device": ["mac", "type", "name?", "uplink?", "port_table?", "port_overrides?"],
+    "device": ["mac", "type", "name?", "is_access_point?", "uplink?", "port_table?", "port_overrides?"],
     "portconf": ["_id", "name", "forward", "native_networkconf_id?", "tagged_vlan_mgmt?", "excluded_networkconf_ids?"],
-    "sta": ["mac", "ip?", "network_id?", "is_wired?", "sw_mac?", "sw_port?", "ap_mac?"],
+    "sta": ["mac", "ip?", "network_id?", "is_wired?", "sw_mac?", "sw_port?", "ap_mac?",
+            "last_uplink_mac?", "last_uplink_remote_port?"],
     "user": ["mac", "name?", "fixed_ip?", "use_fixedip?", "network_id?"],
     "firewallrule": ["ruleset", "rule_index", "action", "protocol", "enabled", "src_networkconf_id?",
                      "src_networkconf_type?", "src_address?", "dst_networkconf_id?", "dst_networkconf_type?",
@@ -90,7 +91,7 @@ def check_export(directory: str | Path) -> dict[str, Any]:
                          for field, values in unknown.items()]
         files[name] = entry
     notes = []
-    gateways = [row for row in export["device"] if row.get("type") in GATEWAY_TYPES]
+    gateways = [row for row in export["device"] if device_role(row) == "gateway"]
     if len(gateways) != 1:
         notes.append(f"{len(gateways)} gateway devices found; the import needs exactly one adopted gateway, so only the "
                      "network and firewall fields can be checked from this export")

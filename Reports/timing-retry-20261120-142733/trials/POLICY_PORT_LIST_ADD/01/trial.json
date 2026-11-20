@@ -1,0 +1,50 @@
+{
+  "rule": "POLICY_PORT_LIST_ADD",
+  "repetition": 1,
+  "directory": "trials/POLICY_PORT_LIST_ADD/01",
+  "status": "detected",
+  "baseline": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "fault": {
+    "status": "detected",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "unexpected_reachability",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ],
+    "timing": {
+      "activation_started_monotonic": 57283.105255257,
+      "activation_confirmed_monotonic": 57283.108723145,
+      "probe_started_monotonic": 57283.148068721,
+      "probe_completed_monotonic": 57283.18963137,
+      "alert_published_monotonic": 57283.197913921,
+      "lower_seconds": 0.08919077600148739,
+      "upper_seconds": 0.0926586639980087
+    },
+    "alert_attempt": 1
+  },
+  "restored": {
+    "status": "confirmed",
+    "attempts": [
+      {
+        "number": 1,
+        "verdict": "consistent_with_deny",
+        "positive_controls_passed": true,
+        "evidence_complete": true
+      }
+    ]
+  },
+  "cleanup_confirmed": true
+}

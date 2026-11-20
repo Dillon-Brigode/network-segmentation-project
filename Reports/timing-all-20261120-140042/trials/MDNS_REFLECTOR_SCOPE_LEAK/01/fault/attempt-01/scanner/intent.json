@@ -1,0 +1,216 @@
+{
+  "schema": "netfish.scanner/v3",
+  "endpoints": {
+    "host.laptop1": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870656
+      }
+    },
+    "host.desktop1": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870658
+      }
+    },
+    "host.phone1": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870660
+      }
+    },
+    "host.nas1": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870662
+      }
+    },
+    "host.media1": {
+      "ip": "192.168.2.11",
+      "interface": "media1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870664
+      }
+    },
+    "host.printer1": {
+      "ip": "192.168.2.12",
+      "interface": "printer1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870666
+      }
+    },
+    "host.thermo1": {
+      "ip": "192.168.3.10",
+      "interface": "thermo1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870668
+      }
+    },
+    "host.doorbell1": {
+      "ip": "192.168.3.11",
+      "interface": "doorbell1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870670
+      }
+    },
+    "host.guest1": {
+      "ip": "192.168.4.10",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870672
+      }
+    },
+    "host.guest2": {
+      "ip": "192.168.4.11",
+      "interface": "guest2-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870674
+      }
+    },
+    "fixture.client": {
+      "ip": "192.168.1.11",
+      "interface": "desktop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870658
+      }
+    },
+    "fixture.peer": {
+      "ip": "192.168.1.10",
+      "interface": "laptop1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870656
+      }
+    },
+    "fixture.nonmember": {
+      "ip": "192.168.1.12",
+      "interface": "phone1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870660
+      }
+    },
+    "fixture.server": {
+      "ip": "192.168.2.11",
+      "interface": "media1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870664
+      }
+    },
+    "fixture.alternate": {
+      "ip": "192.168.2.10",
+      "interface": "nas1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870662
+      }
+    },
+    "fixture.restricted": {
+      "ip": "192.168.4.10",
+      "interface": "guest1-eth0",
+      "transport": {
+        "kind": "pid",
+        "pid": 870672
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "protocol.publisher-public",
+      "kind": "mdns",
+      "source": "fixture.server",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "nf3-b39d211fd00d4316-public._ipp._tcp.local",
+      "expect": true,
+      "controls": [],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "protocol.publisher-private",
+      "kind": "mdns",
+      "source": "fixture.server",
+      "types": [
+        "_ssh._tcp.local"
+      ],
+      "instance": "nf3-b39d211fd00d4316-private._ssh._tcp.local",
+      "expect": true,
+      "controls": [],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "protocol.allowed-public",
+      "kind": "mdns",
+      "source": "fixture.client",
+      "types": [
+        "_ipp._tcp.local"
+      ],
+      "instance": "nf3-b39d211fd00d4316-public._ipp._tcp.local",
+      "expect": true,
+      "controls": [
+        "protocol.publisher-public"
+      ],
+      "duration": 3,
+      "classes": [],
+      "timeout": 2
+    },
+    {
+      "id": "protocol.excluded-private",
+      "kind": "mdns",
+      "source": "fixture.restricted",
+      "types": [
+        "_ssh._tcp.local"
+      ],
+      "instance": "nf3-b39d211fd00d4316-private._ssh._tcp.local",
+      "expect": false,
+      "controls": [
+        "protocol.publisher-private",
+        "protocol.allowed-public"
+      ],
+      "duration": 3,
+      "classes": [
+        "MDNS_REFLECTOR_SCOPE_LEAK"
+      ],
+      "timeout": 2
+    }
+  ],
+  "settings": {
+    "max_concurrent_probes": 500,
+    "max_new_connections_per_second": 100,
+    "workers": 4,
+    "min_free_mib": 2048
+  },
+  "origin": {
+    "baseline_hash": "3c7ff709236f18555ea695c2b2c57e0e7f342f5946422ddba103b0abeb651714",
+    "role_hosts": {
+      "client": "desktop1",
+      "peer": "laptop1",
+      "nonmember": "phone1",
+      "server": "media1",
+      "alternate": "nas1",
+      "restricted": "guest1"
+    },
+    "scope": "All declared non-fixture TCP services from actual endpoints, plus explicit protocol checks"
+  }
+}

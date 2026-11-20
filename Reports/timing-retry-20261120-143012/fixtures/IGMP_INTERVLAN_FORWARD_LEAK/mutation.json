@@ -1,0 +1,41 @@
+{
+  "id": "igmp-intervlan-forward-leak-c04151d87378",
+  "rule": "IGMP_INTERVLAN_FORWARD_LEAK",
+  "category": "multicast",
+  "description": "make vlan 40 an igmp proxy downstream on router1",
+  "baseline_hash": "f323538d13bf6a64aef1b20039bc6f98bf7888ba5673cb77bb58d935c79477b0",
+  "operations": [
+    {
+      "file": "network.json",
+      "op": "replace",
+      "path": "/protocol_services/igmp_proxy/downstream",
+      "expect": [
+        {
+          "vlan": 10,
+          "whitelist": [
+            "239.252.3.1/32"
+          ]
+        }
+      ],
+      "value": [
+        {
+          "vlan": 10,
+          "whitelist": [
+            "239.252.3.1/32"
+          ]
+        },
+        {
+          "vlan": 40,
+          "whitelist": [
+            "239.252.3.1/32"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "router": "router1",
+    "added_vlan": 40,
+    "upstream_vlan": 20
+  }
+}

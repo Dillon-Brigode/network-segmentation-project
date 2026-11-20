@@ -1,0 +1,26 @@
+{
+  "mutation_id": "policy-port-list-remove-45075737b040",
+  "rule": "POLICY_PORT_LIST_REMOVE",
+  "baseline_hash": "360cb7e103735133071ee34a8a9d5ce4f008498d3ad1b5c8282d93f15f083905",
+  "scope": "actual_endpoint_ipv4_tcp",
+  "scope_checks": [
+    "tcp.desktop1-nas1-tcp-8000"
+  ],
+  "observability": "observable",
+  "expected_violations": [
+    {
+      "source": "tcp.desktop1-nas1-tcp-8000",
+      "destination": "tcp.desktop1-nas1-tcp-8000",
+      "port": 8000,
+      "verdict": "unexpected_unreachability"
+    }
+  ],
+  "expected_inconclusive": [],
+  "errors": [],
+  "basis": "Configuration-only forwarding model for actual-endpoint TCP; metadata/recipe scope for protocol checks",
+  "limitations": [
+    "A predicted effect is a model hypothesis, not a live result.",
+    "Legacy TCP labels exclude supplementary protocol checks.",
+    "Unobservable means no predicted change in these planned checks, not a harmless fault."
+  ]
+}
