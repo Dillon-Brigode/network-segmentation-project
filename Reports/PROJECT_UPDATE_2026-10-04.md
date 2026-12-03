@@ -7,7 +7,7 @@
 ## Milestones — accomplished since the last update
 
 - **Testbeds and fault generation:** We now have small, medium, and large JSON-defined Mininet configurations and a permutation engine with 22 mutation rule families covering VLANs, addressing, and firewall policy. It generates 128, 192, and 581 individual mutations, respectively, while preserving the baseline. These are test cases, not distinct fault classes.
-- **Scanner prototype:** We implemented `scanner_1.0` with inventory mode for local ARP discovery and TCP service checks, and segmentation mode for cross-VLAN TCP measurements. The lab integration creates one trunk-connected observer with an isolated network namespace per VLAN, managed TCP test listeners, readiness checks, and cleanup.
+- **Scanner prototype:** We implemented `scanner_v1` with inventory mode for local ARP discovery and TCP service checks, and segmentation mode for cross-VLAN TCP measurements. The lab integration creates one trunk-connected observer with an isolated network namespace per VLAN, managed TCP test listeners, readiness checks, and cleanup.
 - **Initial comparison and reporting:** The CLI can preserve original policy separately from a mutated configuration using `--intent`. JSON reports distinguish unexpected connectivity, unexpected unreachability, results consistent with denial, and inconclusive measurements. Missing local service-health evidence prevents unsuccessful probes from being treated as confirmed isolation.
 - **Verification:** All 36 automated tests pass: 27 scanner, six permutation-engine, and three policy-compiler tests. These include a real loopback TCP check and mocked lab/ARP tests; they do not establish live inter-VLAN forwarding correctness.
 

@@ -48,16 +48,16 @@ limits or sends traffic to physical equipment.
 Reproduce from the repository root:
 
 ```bash
-python3 -B "batch config/benchmark_scanner.py" --engine legacy
-python3 -B "batch config/benchmark_scanner.py" --engine async
-python3 -B "batch config/benchmark_scanner.py" --engine async \
+python3 -B "scanner_v2/benchmark_scanner.py" --engine legacy
+python3 -B "scanner_v2/benchmark_scanner.py" --engine async
+python3 -B "scanner_v2/benchmark_scanner.py" --engine async \
   --max-new-connections-per-second 10000
-python3 -B "batch config/benchmark_scanner.py" --engine legacy --delay 0 --probes 250
-python3 -B "batch config/benchmark_scanner.py" --engine async --delay 0 --probes 250
-python3 -B "batch config/benchmark_scanner.py" --engine async --delay 0 --probes 250 \
+python3 -B "scanner_v2/benchmark_scanner.py" --engine legacy --delay 0 --probes 250
+python3 -B "scanner_v2/benchmark_scanner.py" --engine async --delay 0 --probes 250
+python3 -B "scanner_v2/benchmark_scanner.py" --engine async --delay 0 --probes 250 \
   --max-new-connections-per-second 10000
-python3 -B "batch config/benchmark_scanner.py" --engine legacy --delay .2 --probes 40 --interval .05
-python3 -B "batch config/benchmark_scanner.py" --engine async --delay .2 --probes 40 --interval .05
+python3 -B "scanner_v2/benchmark_scanner.py" --engine legacy --delay .2 --probes 40 --interval .05
+python3 -B "scanner_v2/benchmark_scanner.py" --engine async --delay .2 --probes 40 --interval .05
 ```
 
 `-o FILE` saves each measurement. These benchmarks require permission to create

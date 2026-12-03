@@ -293,7 +293,7 @@ Adds a routed VLAN to a NAT reflection's `source_vlans`.
 
 Retargets a NAT reflection to another host that declares the same protocol and port. Hosts in the original backend's VLAN come first.
 
-These rules change configuration only. Something must still turn the section into running daemon or firewall state. The v3 harness does this: `v3/fixtures.py` writes the section into each protocol fixture and picks the matching engine mutant, and `v3/templates.py` renders avahi, MiniUPnPd, igmpproxy, OVS and NAT state from whichever bundle a stage uses. The existing builder does not read `protocol_services`. The v2 batch runner generates only `firewall`, `layer2` and `layer3` rules, because it observes TCP reachability alone, and it rejects a `--rule` that names a protocol-service rule.
+These rules change configuration only. Something must still turn the section into running daemon or firewall state. The v3 harness does this: `netfish/fixtures.py` writes the section into each protocol fixture and picks the matching engine mutant, and `netfish/templates.py` renders avahi, MiniUPnPd, igmpproxy, OVS and NAT state from whichever bundle a stage uses. The existing builder does not read `protocol_services`. The v2 batch runner generates only `firewall`, `layer2` and `layer3` rules, because it observes TCP reachability alone, and it rejects a `--rule` that names a protocol-service rule.
 
 ## Usage
 
@@ -309,7 +309,7 @@ python3 -m permutation_engine rules
 
 ```bash
 python3 -m permutation_engine generate \
-  "config/medium network" \
+  "networks/medium" \
   -o /tmp/medium-mutations.json
 ```
 
@@ -323,7 +323,7 @@ Use `--rule` more than once to select specific rules:
 
 ```bash
 python3 -m permutation_engine generate \
-  "config/medium network" \
+  "networks/medium" \
   --rule ACCESS_VLAN_REASSIGN \
   --rule TRUNK_VLAN_REMOVE \
   --rule POLICY_ACTION_FLIP \
@@ -336,7 +336,7 @@ For development or smoke tests:
 
 ```bash
 python3 -m permutation_engine generate \
-  "config/large network" \
+  "networks/large" \
   --max-per-rule 5 \
   -o /tmp/sample-mutations.json
 ```
@@ -357,7 +357,7 @@ python3 -m permutation_engine show \
 
 ```bash
 python3 -m permutation_engine apply \
-  "config/medium network" \
+  "networks/medium" \
   /tmp/medium-mutations.json \
   access-vlan-reassign-232e14d8f197 \
   -o /tmp/netfish-mutant
@@ -386,7 +386,7 @@ sudo python3 /path/to/network-segmentation-project-main/examples/mutation-setup-
 ```python
 from permutation_engine import PermutationEngine
 
-engine = PermutationEngine.from_directory("config/medium network")
+engine = PermutationEngine.from_directory("networks/medium")
 manifest = engine.generate()
 
 for mutation in manifest.mutations:

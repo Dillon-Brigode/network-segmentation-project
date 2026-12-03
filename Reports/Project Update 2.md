@@ -32,9 +32,9 @@ Names: Elliott Simpson, Dillon Brigode, Ian Stanton
 
 The PDF retains the network-diagram page from Project Update 1. Diagram sources:
 
-- [Large network](config/large%20network/network.puml)
-- [Medium network](config/medium%20network/network.puml)
-- [Small network](config/small%20network/network.puml)
+- [Large network](../networks/large/network.puml)
+- [Medium network](../networks/medium/network.puml)
+- [Small network](../networks/small/network.puml)
 
 ## TESTBENCH
 
@@ -50,8 +50,8 @@ All shell commands below run from the repository root. Python excerpts require t
 ### Code 1: Creates a scan plan without starting Mininet
 
 ```bash
-python3 -B scanner_1.0/scanner.py plan \
-  "config/small network" \
+python3 -B scanner_v1/scanner.py plan \
+  "networks/small" \
   -o /tmp/netfish-scan-plan.json
 ```
 
@@ -61,7 +61,7 @@ Explanation: the plan contains three VLAN workers and eight seed hosts for the s
 
 ```bash
 python3 -B -m permutation_engine generate \
-  "config/small network" \
+  "networks/small" \
   --rule DEFAULT_ACTION_FLIP \
   --max-per-rule 1 \
   -o /tmp/netfish-default-flip.json
@@ -141,14 +141,14 @@ Explanation: `expected` comes from baseline policy; `local_ok` means inventory s
 These are planned live validation commands, not completed experiment results. `/tmp/netfish-mutant` must first contain a mutation applied by the permutation engine. Use new or empty results directories.
 
 ```bash
-sudo python3 -B scanner_1.0/scanner.py lab \
-  "config/small network" \
+sudo python3 -B scanner_v1/scanner.py lab \
+  "networks/small" \
   --mode both \
   -o /tmp/netfish-baseline-results
 
-sudo python3 -B scanner_1.0/scanner.py lab \
+sudo python3 -B scanner_v1/scanner.py lab \
   /tmp/netfish-mutant \
-  --intent "config/small network" \
+  --intent "networks/small" \
   --mode both \
   -o /tmp/netfish-mutant-results
 ```
@@ -159,7 +159,7 @@ Explanation: inventory runs before segmentation to establish local service healt
 
 ```bash
 python3 -B -m unittest discover \
-  -s scanner_1.0/tests -p 'test_*.py' -v
+  -s scanner_v1/tests -p 'test_*.py' -v
 ```
 
 Explanation: 27 scanner tests pass. Together with six permutation-engine tests and three existing policy tests, the verified total is 36. Coverage includes real loopback TCP and mocked ARP/lab lifecycle tests. Live VLAN forwarding and mutation detection rates still require evaluation.

@@ -43,7 +43,7 @@ reported separately.
 
 The reference is [Midsemester Status and Next Steps](MIDSEMESTER_NEXT_STEPS.md),
 prepared October 26. Its proposed filenames were design suggestions; the team
-implemented the newer probe/runtime work under `v3/` and the verification and
+implemented the newer probe/runtime work under `netfish/` and the verification and
 parsing work under `verifier/` and `parsers/`.
 
 | Midsemester workstream | Status in Update 3 | Completed work and remaining acceptance checks |
@@ -93,7 +93,7 @@ registering a class does not make it applicable to every configuration.
 
 | Evidence set | Recorded result | Interpretation |
 | --- | --- | --- |
-| [Fixed-recipe scanner validation](../v3/scanner/VALIDATION.md) | 30/30 fault cases detected: ten recipes on each of three networks; 90 scanner phase runs. | Baseline → fault → restored phases had the expected outcomes. This is ten distinct recipes, not 30 distinct fault classes. |
+| [Fixed-recipe scanner validation](../netfish/scanner/VALIDATION.md) | 30/30 fault cases detected: ten recipes on each of three networks; 90 scanner phase runs. | Baseline → fault → restored phases had the expected outcomes. This is ten distinct recipes, not 30 distinct fault classes. |
 | [Fixed-recipe campaign evaluation](v3-scanner-standard-001-evaluation/campaign.md) | 30 detected fault cases; 60 clean baseline/restored runs with zero false alerts. | Zero alerts in these retained controls is an observation within this fixture scope. |
 | [Earlier TCP campaign evaluation](netfish-all-fast.e8WNUL-evaluation/campaign.md) | 32 matching detections and 43 confirmed no-effect cases among 75 mutations; four clean controls with zero false alerts. | Dedicated-observer TCP scope differs from the current actual-endpoint campaign. No-effect cases are not detections or automatic misses. |
 
@@ -205,8 +205,8 @@ Equivalent renderers configure MiniUPnPd, multicast forwarding/snooping, and
 kernel NAT. The desired baseline policy remains separate from the engine's
 mutated runtime configuration.
 
-Sources: [fixture construction](../v3/fixtures.py),
-[scenario execution](../v3/scenarios.py), [renderers](../v3/templates.py).
+Sources: [fixture construction](../netfish/fixtures.py),
+[scenario execution](../netfish/scenarios.py), [renderers](../netfish/templates.py).
 
 ### Code 3: Probe from the actual endpoint namespaces
 
@@ -227,9 +227,9 @@ namespace PIDs and fresh publisher names; it does not receive a changed
 allow/deny expectation for the fault phase. The portable scanner also supports
 namespace names, local endpoints, and SSH transports without building a lab.
 
-Sources: [scanner fixture bridge](../v3/scanner/fixture.py),
-[endpoint transports](../v3/scanner/transport.py),
-[actual-endpoint intent importer](../v3/scanner/importer.py).
+Sources: [scanner fixture bridge](../netfish/scanner/fixture.py),
+[endpoint transports](../netfish/scanner/transport.py),
+[actual-endpoint intent importer](../netfish/scanner/importer.py).
 
 ### Code 4: Keep service failure distinct from a path violation
 
@@ -251,7 +251,7 @@ connection requires healthy positive controls before the scanner attributes
 the discrepancy to reachability. Missing controls or collection errors remain
 inconclusive instead of being treated as successful isolation.
 
-Source: [scanner collection and classification](../v3/scanner/engine.py).
+Source: [scanner collection and classification](../netfish/scanner/engine.py).
 
 ### Code 5: Match the expected discrepancy, not any unrelated finding
 
@@ -332,8 +332,8 @@ configuration-derived label and retains matching, missing, and extra effects.
 This integration is working-tree code, separate from the earlier pushed
 component implementations.
 
-Sources: [campaign runner](../v3/campaign.py),
-[fresh-lab execution](../v3/campaign_runtime.py),
+Sources: [campaign runner](../netfish/campaign.py),
+[fresh-lab execution](../netfish/campaign_runtime.py),
 [verification adapter](../verifier/v3_campaign.py).
 
 ## E. Reproduction and evidence needed for the final report
@@ -341,14 +341,14 @@ Sources: [campaign runner](../v3/campaign.py),
 Preparation starts no network and uses a new directory:
 
 ```bash
-python3 -B -m v3.campaign prepare \
+python3 -B -m netfish.campaign prepare \
   -o Reports/update3-new-campaign --count 2500
 ```
 
 The existing background campaign can be monitored without starting another lab:
 
 ```bash
-python3 -B -m v3.campaign status \
+python3 -B -m netfish.campaign status \
   -o Reports/v3-campaign-2500-20261109
 ```
 
@@ -383,4 +383,4 @@ teardown and must not be labeled time-to-detect. Native-export decisions and a
 real finding require manual device validation; an injected Mininet fault does
 not substitute for that finding.
 
-Further operating details: [VM campaign runbook](../v3/CAMPAIGN.md).
+Further operating details: [VM campaign runbook](../docs/CAMPAIGN.md).

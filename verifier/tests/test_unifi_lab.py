@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from v3.scanner.model import digest
+from netfish.scanner.model import digest
 from verifier.unifi_lab import verify
 
 

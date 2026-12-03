@@ -16,7 +16,7 @@ agrees with live behavior, including endpoint placement, firewall forwarding,
 service discovery, multicast, and NAT. The generated campaign used the small,
 medium, and large Mininet topologies. Each topology had ten contexts, one for
 each fixed v3 recipe. Each context preserved a baseline configuration, an
-experiment specification, and a scanner plan. [Project proposal](InfoSec%20Proposal.pdf) · [V3 fixture documentation](../v3/README.md)
+experiment specification, and a scanner plan. [Project proposal](InfoSec%20Proposal.pdf) · [V3 fixture documentation](../netfish/README.md)
 
 | Testbed | Base hosts | Base switches | VLANs | Generated mutation instances | Distinct bundles | Selected |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -45,7 +45,7 @@ topology groups. Each chosen case applied one mutation to one baseline.
    names. Generic checks tested reachability to declared TCP listeners, with
    local service checks as positive controls. The fixed checks covered firewall
    port and rule-order behavior, mDNS, UPnP, IGMP, and hairpin NAT.
-   [Campaign runtime](../v3/campaign_runtime.py) · [Scanner](../v3/scanner/README.md)
+   [Campaign runtime](../netfish/campaign_runtime.py) · [Scanner](../netfish/scanner/README.md)
 3. **Match the observations.** The verifier independently classified saved
    generic TCP results and consumed the scanner's verdicts for fixed recipe
    checks. It matched the specific check IDs and verdicts predicted by each
@@ -175,7 +175,7 @@ setup. The helpers tried to bind to addresses from the preserved baseline
 after the mutant had changed the router addresses. Both failure paths stopped
 before scanner startup. The repair reads the helper bind address from the
 installed router VLAN interface, while the scanner still tests the frozen
-desired behavior. [Error investigation](V3_CAMPAIGN_ERROR_REPORT_2026-11-11.md) · [Historical case and evidence audit](V3_CAMPAIGN_ERROR_AUDIT_2026-11-11.json) · [Runtime repair](../v3/campaign_runtime.py)
+desired behavior. [Error investigation](V3_CAMPAIGN_ERROR_REPORT_2026-11-11.md) · [Historical case and evidence audit](V3_CAMPAIGN_ERROR_AUDIT_2026-11-11.json) · [Runtime repair](../netfish/campaign_runtime.py)
 
 The earlier error report describes the pre-run checkpoint. The separate live
 retest **finished November 11 at 5:42 p.m. EST** with six clean baselines,
@@ -203,8 +203,8 @@ with incomplete scoped evidence. [Retest summary](v3-campaign-errors-retest-2026
 | Evidence | Recorded result | Study scope |
 | --- | --- | --- |
 | [Earlier v2 evaluation](netfish-all-fast.e8WNUL-evaluation/campaign.md) | 32 detections and 43 confirmed no-effect cases across 75 mutations. Four clean controls with zero alerts. | Dedicated-observer TCP probes. Includes the 1,000-host testbed. |
-| [V3 fixture development](../v3/VALIDATION.md) | All ten recipes demonstrated on three testbeds across pilots and corrective runs. A later section-rendering rerun logged 15 passes and 15 prerequisite blocks on WSL. | Fixture feasibility, setup and recovery evidence. |
-| [V3 scanner validation](../v3/scanner/VALIDATION.md) | 30 fixed-recipe detections in 90 phase runs. All 60 baseline and restoration phases were clean. | Ten recipes on three testbeds, with baseline, fault, and restoration observations for each recipe. |
+| [V3 fixture development](../netfish/VALIDATION.md) | All ten recipes demonstrated on three testbeds across pilots and corrective runs. A later section-rendering rerun logged 15 passes and 15 prerequisite blocks on WSL. | Fixture feasibility, setup and recovery evidence. |
+| [V3 scanner validation](../netfish/scanner/VALIDATION.md) | 30 fixed-recipe detections in 90 phase runs. All 60 baseline and restoration phases were clean. | Ten recipes on three testbeds, with baseline, fault, and restoration observations for each recipe. |
 | [Generated V3 campaign](v3-campaign-2500-20261109/evaluations/1794347392077893636/campaign.md) | 2,500 selected bundles across 30 classes, with an [exact follow-up retest](v3-campaign-errors-retest-20261111/evaluations/1794436930135462697/campaign.md) of the 12 setup failures. | Actual-endpoint TCP and fixed checks. Fresh lab builds for each case. |
 
 The generated campaign establishes detection on 28 classes under these
@@ -212,7 +212,7 @@ fixtures and labels. The deterministic selection, fixed probe roles, declared
 services, and shared baselines limit generalization to other configurations.
 The label identifies the injected mutation for evaluation. A similar live
 discrepancy could have several causes, and configuration-derived labels can
-disagree with forwarding or probe behavior. [Verifier scope](../verifier/README.md) · [Campaign method](../v3/CAMPAIGN.md#what-runs-and-what-is-verified)
+disagree with forwarding or probe behavior. [Verifier scope](../verifier/README.md) · [Campaign method](../docs/CAMPAIGN.md#what-runs-and-what-is-verified)
 
 The 2,488 completed original fault trials took a median of **19.127 seconds**
 per trial, including lab construction, probing, and teardown. Medians were
@@ -225,7 +225,7 @@ An in-place Mininet campaign measured fault activation to verified alert for
 45 qualifying trials for the remaining nine classes. The combined evidence
 contains **five measurements per class**, with a verified baseline, fault alert,
 restored baseline, and cleanup for each qualifying trial.
-[First timing run](timing-all-20261120-140042/latency_by_class.csv) · [Timing retry](timing-retry-20261120-143012/latency_by_class.csv) · [Timing method](../v3/TIMING_CAMPAIGN.md#read-the-results)
+[First timing run](timing-all-20261120-140042/latency_by_class.csv) · [Timing retry](timing-retry-20261120-143012/latency_by_class.csv) · [Timing method](../docs/TIMING_CAMPAIGN.md#read-the-results)
 
 The physical UniFi study exercised all nine LAN VLANs. Netfish observed 53 TCP
 passes, 17 timeouts on paths expected to allow a connection, and two inconclusive
@@ -248,7 +248,7 @@ complete mutant under `mutants/<case_id>/`. The case's attempt directory has
 the raw `scanner/checks/` evidence, `scanner/results.json`, the verifier's
 matched and unexpected cells in `verification.json`, and the lab's cleanup
 record in `runtime/lifecycle.json`. Failed setup attempts record `error.json`.
-[Evidence layout and VM runbook](../v3/CAMPAIGN.md#evidence-layout)
+[Evidence layout and VM runbook](../docs/CAMPAIGN.md#evidence-layout)
 
 From the repository root, the following commands read saved evidence and write
 fresh reports to a temporary directory. They require Python and the checked-out
@@ -282,4 +282,4 @@ byte. The review used retained live evidence and offline verification.
 
 The focused campaign and gateway regression suites (30 tests), verifier
 suite (68), and permutation engine suite (37) passed during the review.
-[Campaign tests](../v3/tests/test_campaign.py) · [Gateway regressions](../v3/tests/test_campaign_gateway_errors.py) · [Verifier tests](../verifier/tests/) · [Permutation tests](../permutation_engine/tests/)
+[Campaign tests](../netfish/tests/test_campaign.py) · [Gateway regressions](../netfish/tests/test_campaign_gateway_errors.py) · [Verifier tests](../verifier/tests/) · [Permutation tests](../permutation_engine/tests/)

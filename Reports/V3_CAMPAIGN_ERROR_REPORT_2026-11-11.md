@@ -87,8 +87,8 @@ generated gateway mutation. The new regression suite covers that gap.
 
 ## Repair
 
-[Scenario helpers](../v3/scenarios.py) now obtain their local gateway address
-through `helper_gateway()`. The [campaign implementation](../v3/campaign_runtime.py)
+[Scenario helpers](../netfish/scenarios.py) now obtain their local gateway address
+through `helper_gateway()`. The [campaign implementation](../netfish/campaign_runtime.py)
 resolves that address from the active bundle using the router and the role's
 router VLAN interface. A missing interface produces an explicit setup error.
 The fixed baseline/fault/recovery runner retains its original binding behavior
@@ -105,11 +105,11 @@ and summary files are preserved.
 Run the focused regression suite from the repository root:
 
 ```bash
-python3 -B -m unittest v3.tests.test_campaign_gateway_errors -v
+python3 -B -m unittest netfish.tests.test_campaign_gateway_errors -v
 ```
 
-The [test module](../v3/tests/test_campaign_gateway_errors.py) uses a
-[12-case historical fixture](../v3/tests/fixtures/campaign_gateway_errors.json).
+The [test module](../netfish/tests/test_campaign_gateway_errors.py) uses a
+[12-case historical fixture](../netfish/tests/fixtures/campaign_gateway_errors.json).
 It recreates each mutation with the real engine, verifies the exact original
 case and label hashes, and runs real scenario preparation/configuration against
 a runtime that rejects nonlocal binds. Each case first reproduces the failure
@@ -146,14 +146,14 @@ Run the already-prepared retest from an interactive VM terminal:
 
 ```bash
 cd /home/dev/info-sec-netfish
-sudo /usr/bin/python3 -u -B -m v3.campaign run \
+sudo /usr/bin/python3 -u -B -m netfish.campaign run \
   -o Reports/v3-campaign-errors-retest-20261111
 ```
 
 Check progress and the final evaluation path:
 
 ```bash
-python3 -B -m v3.campaign status \
+python3 -B -m netfish.campaign status \
   -o Reports/v3-campaign-errors-retest-20261111
 ```
 
@@ -165,7 +165,7 @@ second preparation is needed.
 For a future independent copy, use a new output directory:
 
 ```bash
-python3 -B -m v3.campaign prepare-retest \
+python3 -B -m netfish.campaign prepare-retest \
   --source Reports/v3-campaign-2500-20261109 \
   -o Reports/my-v3-error-retest
 ```

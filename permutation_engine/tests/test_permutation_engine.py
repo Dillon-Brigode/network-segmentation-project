@@ -15,9 +15,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class PermutationEngineTests(unittest.TestCase):
     def test_repository_configs_generate_valid_mutations(self):
-        for name in ("small network", "medium network", "large network"):
+        for name in ("small", "medium", "large"):
             with self.subTest(name=name):
-                engine = PermutationEngine.from_directory(ROOT / "config" / name)
+                engine = PermutationEngine.from_directory(ROOT / "networks" / name)
                 result = engine.generate(max_per_rule=4)
                 self.assertGreater(len(result.mutations), 0)
                 self.assertTrue(
@@ -31,7 +31,7 @@ class PermutationEngineTests(unittest.TestCase):
                     validate_bundle(mutated)
 
     def test_baseline_is_not_modified(self):
-        engine = PermutationEngine.from_directory(ROOT / "config" / "medium network")
+        engine = PermutationEngine.from_directory(ROOT / "networks" / "medium")
         original = engine.baseline.baseline_hash()
         result = engine.generate(
             ["ACCESS_VLAN_REASSIGN", "DEFAULT_ACTION_FLIP"],
@@ -42,7 +42,7 @@ class PermutationEngineTests(unittest.TestCase):
         self.assertEqual(engine.baseline.baseline_hash(), original)
 
     def test_manifest_round_trip_and_apply(self):
-        engine = PermutationEngine.from_directory(ROOT / "config" / "small network")
+        engine = PermutationEngine.from_directory(ROOT / "networks" / "small")
         result = engine.generate(["ACCESS_VLAN_REASSIGN"], max_per_rule=1)
         self.assertEqual(len(result.mutations), 1)
         with tempfile.TemporaryDirectory() as directory:
@@ -158,7 +158,7 @@ class PermutationEngineTests(unittest.TestCase):
             validate_bundle(engine.apply(mutation))
 
     def test_patch_precondition_detects_changed_baseline(self):
-        engine = PermutationEngine.from_directory(ROOT / "config" / "small network")
+        engine = PermutationEngine.from_directory(ROOT / "networks" / "small")
         result = engine.generate(["ACCESS_VLAN_REASSIGN"], max_per_rule=1)
         mutation = result.mutations[0]
         changed = engine.baseline.clone()
@@ -167,7 +167,7 @@ class PermutationEngineTests(unittest.TestCase):
             mutation.apply(changed)
 
     def test_generated_manifest_is_json_serializable(self):
-        engine = PermutationEngine.from_directory(ROOT / "config" / "small network")
+        engine = PermutationEngine.from_directory(ROOT / "networks" / "small")
         result = engine.generate(max_per_rule=1)
         encoded = json.dumps(result.to_dict())
         self.assertIn("baseline_hash", encoded)
@@ -175,7 +175,7 @@ class PermutationEngineTests(unittest.TestCase):
 
 
 def small_with_protocol_services() -> ConfigBundle:
-    bundle = ConfigBundle.load(ROOT / "config" / "small network")
+    bundle = ConfigBundle.load(ROOT / "networks" / "small")
     bundle.network["protocol_services"] = {
         "mdns_reflector": {
             "router": "router1",
@@ -209,10 +209,10 @@ def small_with_protocol_services() -> ConfigBundle:
 class ProtocolServiceDiscoveryTests(unittest.TestCase):
     def test_repository_configs_have_no_protocol_services_and_stable_counts(self):
         # Pinned to the counts documented in permutation_engine/README.md.
-        for name, count in (("small network", 128), ("medium network", 192),
-                            ("large network", 581)):
+        for name, count in (("small", 128), ("medium", 192),
+                            ("large", 581)):
             with self.subTest(name=name):
-                engine = PermutationEngine.from_directory(ROOT / "config" / name)
+                engine = PermutationEngine.from_directory(ROOT / "networks" / name)
                 self.assertFalse(engine.model.has_protocol_services)
                 self.assertIsNone(engine.model.mdns_reflector)
                 self.assertEqual(engine.model.nat_reflections, [])
@@ -278,7 +278,7 @@ class ProtocolServiceDiscoveryTests(unittest.TestCase):
         self.assertFalse(SemanticModel.build(bundle).has_protocol_services)
 
     def test_section_does_not_change_existing_rule_output(self):
-        plain = PermutationEngine.from_directory(ROOT / "config" / "small network")
+        plain = PermutationEngine.from_directory(ROOT / "networks" / "small")
         extended = PermutationEngine(small_with_protocol_services())
         self.assertNotEqual(plain.baseline_hash, extended.baseline_hash)
         from permutation_engine.rules import RULES
@@ -436,7 +436,7 @@ class ProtocolRuleTests(unittest.TestCase):
         self.assertEqual(set(categories.values()), {"mdns", "upnp", "multicast", "nat"})
 
     def test_protocol_rules_do_nothing_without_the_section(self):
-        engine = PermutationEngine.from_directory(ROOT / "config" / "large network")
+        engine = PermutationEngine.from_directory(ROOT / "networks" / "large")
         result = engine.generate(list(PROTOCOL_RULES))
         self.assertEqual((result.mutations, result.rejected_candidates), ([], 0))
 

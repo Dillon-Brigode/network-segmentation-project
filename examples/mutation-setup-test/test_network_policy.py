@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class PolicyTests(unittest.TestCase):
     def setUp(self):
-        folder = ROOT / 'config' / 'large network'
+        folder = ROOT / 'networks' / 'large'
         self.network = json.loads((folder / 'network.json').read_text())
         self.links = json.loads((folder / 'links.json').read_text())
         self.policy = json.loads((folder / 'policies.json').read_text())

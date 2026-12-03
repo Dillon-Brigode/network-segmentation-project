@@ -4,7 +4,7 @@ from collections import Counter
 from pathlib import Path
 import json
 
-from v3.scanner.model import digest
+from netfish.scanner.model import digest
 
 from .classify import OUTCOMES, classify
 

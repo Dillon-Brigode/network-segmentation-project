@@ -19,7 +19,7 @@ First check the software:
 cd /home/dev/info-sec-netfish
 python3 -B -m unittest discover -s examples/mutation-setup-test -p 'test_*.py' -v
 python3 -B -m unittest discover -s permutation_engine/tests -p 'test_*.py' -v
-python3 -B -m unittest discover -s scanner_1.0/tests -p 'test_*.py' -v
+python3 -B -m unittest discover -s scanner_v1/tests -p 'test_*.py' -v
 python3 -B -m unittest discover -s verifier/tests -p 'test_*.py' -v
 ```
 
@@ -31,10 +31,10 @@ Create a unique experiment directory and preserve the baseline configuration:
 
 ```bash
 NETFISH_RUN="$(mktemp -d /tmp/netfish-verify.XXXXXX)"
-cp -a "config/small network" "$NETFISH_RUN/intent"
+cp -a "networks/small" "$NETFISH_RUN/intent"
 printf 'Experiment directory: %s\n' "$NETFISH_RUN"
 
-python3 -B scanner_1.0/scanner.py plan "$NETFISH_RUN/intent" \
+python3 -B scanner_v1/scanner.py plan "$NETFISH_RUN/intent" \
   -o "$NETFISH_RUN/baseline-plan.json"
 ```
 
@@ -46,7 +46,7 @@ data, not evidence that packets can pass.
 Measure the unmodified baseline and independently verify the saved observations:
 
 ```bash
-sudo /usr/bin/python3 -B scanner_1.0/scanner.py lab "$NETFISH_RUN/intent" \
+sudo /usr/bin/python3 -B scanner_v1/scanner.py lab "$NETFISH_RUN/intent" \
   --intent "$NETFISH_RUN/intent" --mode both --no-arp \
   -o "$NETFISH_RUN/baseline-scan"
 
@@ -94,7 +94,7 @@ python3 -B -m permutation_engine apply "$NETFISH_RUN/intent" \
   "$NETFISH_RUN/mutations.json" "$NETFISH_MUTATION_ID" \
   -o "$NETFISH_RUN/mutant-config"
 
-sudo /usr/bin/python3 -B scanner_1.0/scanner.py lab "$NETFISH_RUN/mutant-config" \
+sudo /usr/bin/python3 -B scanner_v1/scanner.py lab "$NETFISH_RUN/mutant-config" \
   --intent "$NETFISH_RUN/intent" --mode both --no-arp \
   -o "$NETFISH_RUN/mutant-scan"
 

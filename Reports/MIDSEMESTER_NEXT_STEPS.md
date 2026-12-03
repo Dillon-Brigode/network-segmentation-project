@@ -11,7 +11,7 @@ existing files, proposed additions, and acceptance checks. It is a planning
 document: the proposed modules and capabilities below have not been implemented
 by creating this document.
 
-Implementation extensions belong under `batch config/`. Preserve the v1
+Implementation extensions belong under `scanner_v2/`. Preserve the v1
 permutation engine and v1 verifier unchanged. Existing v1 files referenced below
 are design references and reusable components, not edit targets. Proposed
 filenames are suggestions and do not imply those files currently exist.
@@ -136,15 +136,15 @@ detection, honest measurement, and validated evidence take priority.
 | --- | --- |
 | [permutation_engine/rules.py](../permutation_engine/rules.py) | `policy_port_replace`, `policy_order_swap`, their applicability conditions, and the existing registry |
 | [permutation_engine/model.py](../permutation_engine/model.py) | Host/VLAN membership and declared service-port discovery |
-| [planning_v2.py](<../batch config/planning_v2.py>) | Dedicated observer placement, source identities, target selection, and frozen baseline scope |
-| [lab_v2.py](<../batch config/lab_v2.py>) | Access to original Mininet nodes and worker namespaces |
-| [scanner_v2.py](<../batch config/scanner_v2.py>) | Source-job construction and collection |
-| [Small policies](<../config/small network/policies.json>), [medium policies](<../config/medium network/policies.json>), [large policies](<../config/large network/policies.json>) | Existing rule forms and opportunities for explicit fixtures |
-| [test_scanner_v2.py](<../batch config/tests/test_scanner_v2.py>) | Current planning, lifecycle, and simulated full-scope integration coverage |
+| [planning_v2.py](<../scanner_v2/planning_v2.py>) | Dedicated observer placement, source identities, target selection, and frozen baseline scope |
+| [lab_v2.py](<../scanner_v2/lab_v2.py>) | Access to original Mininet nodes and worker namespaces |
+| [scanner_v2.py](<../scanner_v2/scanner_v2.py>) | Source-job construction and collection |
+| [Small policies](<../networks/small/policies.json>), [medium policies](<../networks/medium/policies.json>), [large policies](<../networks/large/policies.json>) | Existing rule forms and opportunities for explicit fixtures |
+| [test_scanner_v2.py](<../scanner_v2/tests/test_scanner_v2.py>) | Current planning, lifecycle, and simulated full-scope integration coverage |
 
 ### Implementation thinking
 
-Create versioned fixture copies under a proposed `batch config/fixtures/`
+Create versioned fixture copies under a proposed `scanner_v2/fixtures/`
 directory instead of rewriting the baselines used by earlier reports. Retain
 their `network.json`, `links.json`, and `policies.json` structure where possible.
 Each changed fixture gets a new baseline hash and regenerated mutation manifest.
@@ -180,18 +180,18 @@ Expectation evaluation for host rules also needs the v2 verifier work in Step 3.
 | --- | --- |
 | [permutation_engine/engine.py](../permutation_engine/engine.py) | Baseline preservation, accepted mutations, validation, and deterministic generation |
 | [permutation_engine/mutation.py](../permutation_engine/mutation.py) | Stable identifiers, patch metadata, and baseline hashes |
-| [lab_v2.py](<../batch config/lab_v2.py>) | Testbed setup, service lifecycle, and owned-resource cleanup |
-| [run_batch.py](<../batch config/run_batch.py>) | Preparation, case execution, partial results, and suite stopping conditions |
+| [lab_v2.py](<../scanner_v2/lab_v2.py>) | Testbed setup, service lifecycle, and owned-resource cleanup |
+| [run_batch.py](<../scanner_v2/run_batch.py>) | Preparation, case execution, partial results, and suite stopping conditions |
 | [network_policy.py](../examples/mutation-setup-test/network_policy.py) | Existing IPv4 forwarding policy compiler and its current limits |
 
 ### Proposed additions
 
-- `batch config/mutations_v2.py`: additional case generation and a v2 registry
+- `scanner_v2/mutations_v2.py`: additional case generation and a v2 registry
   that reuses the existing engine without editing it.
-- `batch config/faults_v2.py`: fault preparation, injection, activation checks,
+- `scanner_v2/faults_v2.py`: fault preparation, injection, activation checks,
   and cleanup hooks.
-- `batch config/protocol_lab_v2.py`: protocol services and runtime test fixtures.
-- `batch config/coverage_plan_v2.json`: the class definitions and applicability
+- `scanner_v2/protocol_lab_v2.py`: protocol services and runtime test fixtures.
+- `scanner_v2/coverage_plan_v2.json`: the class definitions and applicability
   matrix agreed by the team.
 
 The proposal names protocol families, not eight specific new fault definitions.
@@ -233,16 +233,16 @@ by altering the expected-result file.
 
 | Existing file | What to inspect |
 | --- | --- |
-| [scanner_v2.py](<../batch config/scanner_v2.py>) | Inventory-before-segmentation ordering and evidence collection |
-| [execution_v2.py](<../batch config/execution_v2.py>) | Bounded concurrency, cancellation, subprocess ownership, and ordered result saving |
-| [scanner_1.0/probes.py](../scanner_1.0/probes.py) | Existing job validation, TCP probing, outcomes, and timestamps; read-only reference |
-| [scanner_1.0/reporting.py](../scanner_1.0/reporting.py) | Service controls and comparison scope; read-only reference |
+| [scanner_v2.py](<../scanner_v2/scanner_v2.py>) | Inventory-before-segmentation ordering and evidence collection |
+| [execution_v2.py](<../scanner_v2/execution_v2.py>) | Bounded concurrency, cancellation, subprocess ownership, and ordered result saving |
+| [scanner_v1/probes.py](../scanner_v1/probes.py) | Existing job validation, TCP probing, outcomes, and timestamps; read-only reference |
+| [scanner_v1/reporting.py](../scanner_v1/reporting.py) | Service controls and comparison scope; read-only reference |
 | [verifier/compare.py](../verifier/compare.py), [classify.py](../verifier/classify.py), [results.py](../verifier/results.py) | Current validation, TCP classification, and evidence/result schema; read-only references |
 
 ### Proposed additions and behavior
 
-Add `batch config/probes_v2.py`, `batch config/observations_v2.py`, and
-`batch config/verifier_v2.py`. Reuse established TCP behavior where possible,
+Add `scanner_v2/probes_v2.py`, `scanner_v2/observations_v2.py`, and
+`scanner_v2/verifier_v2.py`. Reuse established TCP behavior where possible,
 while defining explicit representations for protocol-specific observations.
 
 Records should identify the trial, source endpoint and VLAN, destination,
@@ -279,15 +279,15 @@ partial evidence.
 
 | Existing file | What to inspect |
 | --- | --- |
-| [run_batch.py](<../batch config/run_batch.py>) | `prepare`, `run_case`, `save_summary`, the smoke assertion, and when verification currently runs |
+| [run_batch.py](<../scanner_v2/run_batch.py>) | `prepare`, `run_case`, `save_summary`, the smoke assertion, and when verification currently runs |
 | [verifier/metrics.py](../verifier/metrics.py) | Agreement/coverage metrics and the explicit distinction from detector recall |
-| [runtime_v2.py](<../batch config/runtime_v2.py>) | Resource snapshots and lifecycle timestamps |
+| [runtime_v2.py](<../scanner_v2/runtime_v2.py>) | Resource snapshots and lifecycle timestamps |
 | [verifier/experiment.py](../verifier/experiment.py) | Offline verification and artifact loading; read-only reference |
 
 ### Proposed additions
 
-Add `batch config/labels_v2.py` for expected fault effects and
-`batch config/evaluation_v2.py` for campaign aggregation. Proposed evidence files
+Add `scanner_v2/labels_v2.py` for expected fault effects and
+`scanner_v2/evaluation_v2.py` for campaign aggregation. Proposed evidence files
 include `injection.json` and `timing.json` within each case directory.
 
 **Expected-effect labels:** Record which discrepancy or property the injected
@@ -331,9 +331,9 @@ trace back to a manifest entry and saved evidence.
 | Existing file | What to inspect |
 | --- | --- |
 | [permutation_engine/model.py](../permutation_engine/model.py) | Existing normalized lab configuration and semantic model; read-only reference |
-| [planning_v2.py](<../batch config/planning_v2.py>) | Current dependence on a complete Mininet-style topology |
-| [scanner_v2.py](<../batch config/scanner_v2.py>) | Coordination and collection boundaries |
-| [execution_v2.py](<../batch config/execution_v2.py>) | Worker-launch interface that a live adapter could implement |
+| [planning_v2.py](<../scanner_v2/planning_v2.py>) | Current dependence on a complete Mininet-style topology |
+| [scanner_v2.py](<../scanner_v2/scanner_v2.py>) | Coordination and collection boundaries |
+| [execution_v2.py](<../scanner_v2/execution_v2.py>) | Worker-launch interface that a live adapter could implement |
 | [Proposal](<InfoSec Proposal.pdf>) | Real prosumer parser, active probing, and home-lab evaluation commitments |
 
 ### Proposed additions and scope
@@ -342,9 +342,9 @@ Choose one platform the team can actually export and evaluate, such as pfSense
 or UniFi. A documented firewall/VLAN subset is sufficient to start; supporting
 every feature on several platforms is not necessary for the first live study.
 
-Proposed modules are `batch config/import_config_v2.py`,
-`batch config/intent_v2.py`, a platform-specific file under
-`batch config/parsers/`, and `batch config/live_backend_v2.py`.
+Proposed modules are `scanner_v2/import_config_v2.py`,
+`scanner_v2/intent_v2.py`, a platform-specific file under
+`scanner_v2/parsers/`, and `scanner_v2/live_backend_v2.py`.
 
 The importer should preserve supported interface/zone assignments, source and
 destination objects, protocols, ports, rule ordering, and default decisions.
@@ -373,16 +373,16 @@ report without invoking the Mininet builder.
 
 ### Files to inspect
 
-- [run_batch.py](<../batch config/run_batch.py>) for suite selection and case isolation.
-- [Batch README](<../batch config/README.md>) for current commands and limitations.
-- [V2 test files](<../batch config/tests/>) for the current regression coverage.
+- [run_batch.py](<../scanner_v2/run_batch.py>) for suite selection and case isolation.
+- [Batch README](<../scanner_v2/README.md>) for current commands and limitations.
+- [V2 test files](<../scanner_v2/tests/>) for the current regression coverage.
 - The saved [all-configuration summary](netfish-all-fast.e8WNUL/summary.json) and
   [super-large child summary](netfish-all-fast.e8WNUL/super-large-network/summary.json) as examples
   of the existing artifact structure.
 
 ### Experiment plan
 
-Create a proposed `batch config/evaluation_plan.json` that records the selected
+Create a proposed `scanner_v2/evaluation_plan.json` that records the selected
 fixtures, class applicability, mutation IDs, repetitions, clean controls,
 concurrency, timeouts, trial ordering, and selection seed where sampling is used.
 
@@ -430,7 +430,7 @@ without conflating repetitions or discrepancy cells with unique mutations.
 ### Files to inspect
 
 - [Proposal](<InfoSec Proposal.pdf>) for the final success criteria.
-- [Repository README](../README.md) and [batch README](<../batch config/README.md>)
+- [Repository README](../README.md) and [batch README](<../scanner_v2/README.md>)
   for CLI documentation.
 - [Scanner verification runbook](SCANNER_VERIFICATION.md) for the existing
   baseline/fault demonstration.
@@ -452,7 +452,7 @@ do not manufacture a finding or claim success from an inconclusive observation.
 
 ### Proposed reporting additions
 
-- `batch config/report_v2.py`: generate tables and figures from saved labeled results.
+- `scanner_v2/report_v2.py`: generate tables and figures from saved labeled results.
 - `Reports/FINAL_REPORT.md`: methods, evaluation results, limitations, and reproduction instructions.
 - `Reports/LIVE_NETWORK_FINDINGS.md`: the live study and validated discrepancies.
 
@@ -507,14 +507,14 @@ Run the existing v2 automated checks:
 
 ```bash
 cd /home/dev/info-sec-netfish
-python3 -B -m unittest discover -s "batch config/tests" -p 'test_*.py' -v
+python3 -B -m unittest discover -s "scanner_v2/tests" -p 'test_*.py' -v
 ```
 
 Run one instance per applicable existing class on the original three testbeds:
 
 ```bash
 NETFISH_STANDARD="$(mktemp -d "$PWD/Reports/netfish-standard.XXXXXX")"
-sudo /usr/bin/python3 -u -B "batch config/run_batch.py" batch standard \
+sudo /usr/bin/python3 -u -B "scanner_v2/run_batch.py" batch standard \
   --max-per-rule 1 --workers 8 --min-free-mib 6144 \
   -o "$NETFISH_STANDARD"
 ```
@@ -523,8 +523,8 @@ Run the bounded full-topology scale demonstration:
 
 ```bash
 NETFISH_SCALE="$(mktemp -d "$PWD/Reports/netfish-super-smoke.XXXXXX")"
-sudo /usr/bin/python3 -u -B "batch config/run_batch.py" smoke \
-  "config/super large network" \
+sudo /usr/bin/python3 -u -B "scanner_v2/run_batch.py" smoke \
+  "networks/super-large" \
   --workers 8 --max-live-hosts 1000 --min-free-mib 6144 \
   -o "$NETFISH_SCALE"
 ```

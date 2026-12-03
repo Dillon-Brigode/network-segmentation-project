@@ -22,10 +22,10 @@ from verifier import campaign
 from verifier import __main__ as cli
 
 ROOT = Path(__file__).resolve().parents[2]
-SMALL = ROOT / "config" / "small network"
+SMALL = ROOT / "networks" / "small"
 RETAINED = ROOT / "Reports" / "netfish-all-fast.e8WNUL"
 RETAINED_V3 = ROOT / "Reports" / "v3-scanner-standard-001"
-_SPEC = importlib.util.spec_from_file_location("batch_v2_for_campaign", ROOT / "batch config" / "run_batch.py")
+_SPEC = importlib.util.spec_from_file_location("batch_v2_for_campaign", ROOT / "scanner_v2" / "run_batch.py")
 batch = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(batch)
 
@@ -77,7 +77,7 @@ class SyntheticBatchTests(unittest.TestCase):
     def test_detected_missed_and_no_effect_are_distinguished(self):
         report = campaign.evaluate(self.output)
         self.assertEqual(report["kind"], "v2_batch")
-        self.assertEqual(report["configuration"], "small network")
+        self.assertEqual(report["configuration"], "small")
         cases = self.by_rule(report)
         self.assertEqual(cases["DEFAULT_ACTION_FLIP"]["outcome"], "detected")
         self.assertEqual(cases["TRUNK_VLAN_REMOVE"]["outcome"], "missed")

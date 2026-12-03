@@ -7,7 +7,7 @@ permutation engine configuration loader. It does not start Mininet, send
 traffic, or apply mutations to live networks.
 
 ```bash
-python3 -m verifier experiment RUN_DIR --intent "config/small network" -o OUT
+python3 -m verifier experiment RUN_DIR --intent "networks/small" -o OUT
 python3 -m verifier label BATCH_DIR -o labels.json
 python3 -m verifier diff BASELINE/report.json CASE/report.json
 python3 -m verifier campaign BATCH_DIR -o EVALUATION_DIR
@@ -18,7 +18,7 @@ python3 -m verifier import-unifi EXPORT_DIR --deployment deployment.json -o BUND
 
 ## Verify a physical UniFi lab run
 
-The [UniFi lab runner](../v3/UNIFI_LAB.md) invokes `verifier.unifi_lab` after
+The [UniFi lab runner](../docs/UNIFI_LAB.md) invokes `verifier.unifi_lab` after
 scanner v3 writes its TCP evidence. `verification.json` records the verifier's
 classification against frozen scanner intent, while the lab's `summary.json`
 combines verified results with paths left untested during VLAN setup or policy
@@ -30,7 +30,7 @@ From the repository root:
 
 ```bash
 python3 -m verifier experiment /tmp/scanner-run \
-  --intent "config/small network" \
+  --intent "networks/small" \
   --mutation-id optional-mutation-id \
   -o /tmp/verification
 ```
@@ -170,7 +170,7 @@ A violation on an unrelated cell never counts as detecting the injected fault.
 
 ## Campaign evaluation
 
-The [generated v3 campaign](../v3/CAMPAIGN.md) is also supported. It preserves
+The [generated v3 campaign](../docs/CAMPAIGN.md) is also supported. It preserves
 actual-endpoint TCP and protocol intent, configuration-derived expected-effect
 labels, raw scanner evidence, and resumable per-case attempts. Its adapter
 reuses the forwarding model, classifier, detection matcher, and report tables;
@@ -240,7 +240,7 @@ from verifier.detection import match_detection
 from verifier.campaign import evaluate, write_campaign
 from parsers import parse_config
 
-report = run_experiment("/tmp/scanner-run", intent_directory="config/small network")
+report = run_experiment("/tmp/scanner-run", intent_directory="networks/small")
 report.write("/tmp/verification")
 
 baseline, plan, manifest = load_batch_inputs("Reports/netfish-all-fast.e8WNUL/small-network")

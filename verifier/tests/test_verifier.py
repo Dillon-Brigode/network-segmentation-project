@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def plan_for(directory=None):
-    bundle = ConfigBundle.load(directory or ROOT / "config" / "small network")
+    bundle = ConfigBundle.load(directory or ROOT / "networks" / "small")
     model = SemanticModel.build(bundle)
     sources = []
     for ref in model.router_vlans:
@@ -203,7 +203,7 @@ class ComparisonTests(unittest.TestCase):
                 compare(plan, [], [])
 
     def test_preserved_baseline_hash_and_policy_checks(self):
-        intent = ConfigBundle.load(ROOT / "config" / "small network")
+        intent = ConfigBundle.load(ROOT / "networks" / "small")
         compare(self.plan, [], [], intent=intent)
         self.plan["policy"]["inter_vlan_default_action"] = "allow"
         with self.assertRaisesRegex(ValueError, "hash/policy"):
@@ -214,14 +214,14 @@ class ComparisonTests(unittest.TestCase):
             compare(self.plan, [], [], intent=intent)
 
     def test_baseline_observer_collision_rejected(self):
-        intent = ConfigBundle.load(ROOT / "config" / "small network")
+        intent = ConfigBundle.load(ROOT / "networks" / "small")
         self.local["address"] = self.target["ip"] + "/24"
         with self.assertRaisesRegex(ValueError, "collides"):
             compare(self.plan, [], [], intent=intent)
 
     def test_all_repository_vlan_configs_validate(self):
         for size in ("small", "medium", "large"):
-            folder = ROOT / "config" / f"{size} network"
+            folder = ROOT / "networks" / size
             report = compare(plan_for(folder), [], [], intent=ConfigBundle.load(folder))
             self.assertGreater(report.metrics["total"], 0)
             self.assertEqual(report.metrics["total"], report.metrics["missing"])

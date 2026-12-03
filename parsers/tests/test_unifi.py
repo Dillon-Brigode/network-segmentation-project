@@ -24,7 +24,7 @@ from parsers.unifi import Device, ImportError_, UnifiImporter, import_unifi, loa
 ROOT = Path(__file__).resolve().parents[2]
 SAMPLE = ROOT / "examples" / "unifi-sample-export"
 DEPLOYMENT = json.loads((SAMPLE / "deployment.json").read_text())
-_SPEC = importlib.util.spec_from_file_location("planning_v2_for_unifi", ROOT / "batch config" / "planning_v2.py")
+_SPEC = importlib.util.spec_from_file_location("planning_v2_for_unifi", ROOT / "scanner_v2" / "planning_v2.py")
 planning_v2 = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(planning_v2)
 

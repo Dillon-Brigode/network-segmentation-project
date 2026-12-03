@@ -75,7 +75,7 @@ Parses the JSON configuration files and dynamically instantiates the network in 
 The builder reads configuration from the current working directory. It also
 supports explicit link port numbers, switch access/trunk VLAN settings, router
 VLAN subinterfaces, and optional firewall enforcement. These are used by the
-[large-network example](../../config/large%20network/README.md); this small
+[large-network example](../../networks/large/README.md); this small
 example retains its original untagged links and routed connectivity.
 
 ### `network_policy.py`

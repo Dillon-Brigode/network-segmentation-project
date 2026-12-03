@@ -25,9 +25,9 @@ from verifier.topology import ForwardingModel, Observer, PortMode, link_carries,
 from verifier import __main__ as cli
 
 ROOT = Path(__file__).resolve().parents[2]
-SMALL = ROOT / "config" / "small network"
+SMALL = ROOT / "networks" / "small"
 RETAINED = ROOT / "Reports" / "netfish-all-fast.e8WNUL"
-_SPEC = importlib.util.spec_from_file_location("planning_v2", ROOT / "batch config" / "planning_v2.py")
+_SPEC = importlib.util.spec_from_file_location("planning_v2", ROOT / "scanner_v2" / "planning_v2.py")
 planning_v2 = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(planning_v2)
 VIOLATIONS = {"unexpected_reachability", "unexpected_unreachability"}
@@ -269,9 +269,9 @@ class LabelScenarioTests(unittest.TestCase):
         self.assertTrue(all(label.category in TCP_SCOPE_CATEGORIES for label in labels))
 
     def test_every_generated_mutation_on_core_configs_labels_without_model_errors(self):
-        for name in ("small network", "medium network", "large network"):
-            engine = PermutationEngine.from_directory(ROOT / "config" / name)
-            plan = planning_v2.make_plan(ROOT / "config" / name)
+        for name in ("small", "medium", "large"):
+            engine = PermutationEngine.from_directory(ROOT / "networks" / name)
+            plan = planning_v2.make_plan(ROOT / "networks" / name)
             labels = label_manifest(engine.baseline, plan, engine.generate(max_per_rule=2).mutations)
             with self.subTest(name=name):
                 self.assertTrue(labels)

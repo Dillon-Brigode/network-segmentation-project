@@ -9,9 +9,9 @@ import unittest
 from network_policy import compile_policy
 
 ROOT = Path(__file__).resolve().parents[2]
-FOLDER = ROOT / "config" / "super large network"
+FOLDER = ROOT / "networks" / "super-large"
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scanner_1.0"))
+sys.path.insert(0, str(ROOT / "scanner_v1"))
 from permutation_engine.model import ConfigBundle, SemanticModel
 from permutation_engine.validator import validate_bundle
 from planning import make_plan
